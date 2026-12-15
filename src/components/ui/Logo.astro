@@ -1,5 +1,5 @@
 ---
-import { LOGO_PATH, LOGO_RATIO, LOGO_VIEWBOX } from './logo';
+import { LOGO_ACCENT_PATH, LOGO_PATH, LOGO_RATIO, LOGO_VIEWBOX } from './logo';
 
 interface Props {
   /** Rendered height in px; the width follows the mark's ratio. */
@@ -26,5 +26,6 @@ const { height = 24, class: className = '', title } = Astro.props;
   aria-hidden={title ? undefined : 'true'}
   focusable="false"
 >
-  <path fill="currentColor" fill-rule="evenodd" d={LOGO_PATH}></path>
+  <path fill="currentColor" d={LOGO_PATH}></path>
+  <path class="fill-gold-600" d={LOGO_ACCENT_PATH}></path>
 </svg>

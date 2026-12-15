@@ -184,20 +184,20 @@
 }
 
 /*
- * The arodoo brand palette, from the old arodoo.com: a deep green identity with a light-green
- * signal, a soft mint surface, and gold and blue accents for the product family.
- * Contrast on white: arodoo-green 11.6:1, arodoo-dark 15.9:1; light-green is decoration only.
+ * The arodoo brand palette (public/arodoo_brand.html and the product's logo): the DGA green
+ * scale as identity, gold as the logo's accent, lavender as the second accent.
+ * Contrast on white: arodoo-green (saudi-700) 6.6:1, arodoo-dark 15:1; light is decoration only.
  */
 :root {
-  --color-arodoo-green: #004523;
-  --color-arodoo-dark: #002711;
-  --color-arodoo-light: #05c169;
-  --color-arodoo-soft: #cbf1df;
-  --color-arodoo-mist: #f8f9fa;
-  --color-arodoo-line: #eaeded;
-  --color-arodoo-gold: #d4af37;
-  --color-arodoo-blue: #003f88;
-  --color-arodoo-glow: rgb(95 191 132 / 0.45);
+  --color-arodoo-green: var(--color-saudi-700);
+  --color-arodoo-dark: var(--color-saudi-950);
+  --color-arodoo-light: var(--color-saudi-400);
+  --color-arodoo-soft: var(--color-saudi-100);
+  --color-arodoo-mist: var(--color-saudi-25);
+  --color-arodoo-line: var(--color-saudi-100);
+  --color-arodoo-gold: var(--color-gold-600);
+  --color-arodoo-blue: var(--color-lavender-600);
+  --color-arodoo-glow: rgb(84 192 138 / 0.45);
   /* The Arab map (ArabMap.astro): faint borders and lines; offices and packets are the signal. */
   --color-map-border: var(--color-arodoo-green);
   --color-map-line: var(--color-arodoo-green);

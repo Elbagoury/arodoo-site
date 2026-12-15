@@ -143,6 +143,17 @@ describe('home page', () => {
     expect(href(screen.getAllByRole('link', { name: 'arodoo Core' })[0]!)).toBe('/en/products/core/');
   });
 
+  test('lists the apps, each linking to its product, with a switch to imagine life without arodoo', async () => {
+    const { screen } = await visit(Home, '/en/');
+    const apps = screen.getByRole('list', { name: en.apps.label });
+    expect(within(apps).getAllByRole('listitem')).toHaveLength(18);
+    expect(href(within(apps).getByRole('link', { name: en.apps.accounting }))).toBe('/en/products/core/');
+    expect(href(within(apps).getByRole('link', { name: en.apps.pos }))).toBe('/en/products/pos/');
+    expect(href(within(apps).getByRole('link', { name: en.apps.invoicing }))).toBe('/en/e-invoicing/');
+    expect(screen.getByRole('switch', { name: en.apps.without })).toBeTruthy();
+    expect(href(screen.getByRole('link', { name: en.apps.viewAll }))).toBe('/en/products/');
+  });
+
   test('the language switch links to the same page in the other language', async () => {
     const arabic = await visit(Home, '/');
     expect(href(arabic.screen.getAllByRole('link', { name: 'English' })[0]!)).toBe('/en/');

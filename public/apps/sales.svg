@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="sales-b1">
+      <path d="M14 28H26A2 2 0 0 1 28 30V50A8 8 0 0 1 20 58H8A2 2 0 0 1 6 56V36A8 8 0 0 1 14 28Z"/>
+    </clipPath>
+    <clipPath id="sales-b2">
+      <path d="M29 17H41A2 2 0 0 1 43 19V50A8 8 0 0 1 35 58H23A2 2 0 0 1 21 56V25A8 8 0 0 1 29 17Z"/>
+    </clipPath>
+  </defs>
+  <path d="M14 28H26A2 2 0 0 1 28 30V50A8 8 0 0 1 20 58H8A2 2 0 0 1 6 56V36A8 8 0 0 1 14 28Z" fill="#80519F"/>
+  <path d="M29 17H41A2 2 0 0 1 43 19V50A8 8 0 0 1 35 58H23A2 2 0 0 1 21 56V25A8 8 0 0 1 29 17Z" fill="#F5BD02"/>
+  <path d="M44 6H56A2 2 0 0 1 58 8V50A8 8 0 0 1 50 58H38A2 2 0 0 1 36 56V14A8 8 0 0 1 44 6Z" fill="#25935F"/>
+  <g clip-path="url(#sales-b1)">
+    <path d="M29 17H41A2 2 0 0 1 43 19V50A8 8 0 0 1 35 58H23A2 2 0 0 1 21 56V25A8 8 0 0 1 29 17Z" fill="#532D75"/>
+  </g>
+  <g clip-path="url(#sales-b2)">
+    <path d="M44 6H56A2 2 0 0 1 58 8V50A8 8 0 0 1 50 58H38A2 2 0 0 1 36 56V14A8 8 0 0 1 44 6Z" fill="#166A45"/>
+  </g>
+</svg>
