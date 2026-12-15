@@ -286,7 +286,7 @@ describe('docs', () => {
 describe('section listings', () => {
   test('industries, products and tools list their entries', async () => {
     expect((await visit(Industries, '/industries/')).screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(9);
-    expect((await visit(Products, '/en/products/')).screen.getAllByRole('link', { name: 'Nour AI' }).map(href)).toContain('/en/products/nour-ai/');
+    expect((await visit(Products, '/en/products/')).screen.getAllByRole('link', { name: 'Arab AI' }).map(href)).toContain('/en/products/nour-ai/');
     expect(href((await visit(Tools, '/en/tools/')).screen.getByRole('link', { name: /Which wave/ }))).toBe('/en/tools/zatca-wave-checker/');
   });
 
