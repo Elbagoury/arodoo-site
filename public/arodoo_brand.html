@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Monogram SVG Brand Studio — Saudi Platforms Code (DGA)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sa: {
+              25: '#F7FDF9',
+              50: '#F3FCF6',
+              100: '#DFF6E7',
+              200: '#B8EACB',
+              300: '#88D8AD',
+              400: '#54C08A',
+              500: '#25935F',
+              600: '#1B8354',
+              700: '#166A45',
+              800: '#14573A',
+              900: '#104631',
+              950: '#092A1E',
+            },
+            gold: {
+              50: '#FFFEF2',
+              100: '#FFFCE6',
+              200: '#FCF3BD',
+              300: '#FAE996',
+              400: '#F7D54D',
+              500: '#F5BD02',
+              600: '#DBA102',
+            },
+            lavender: {
+              50: '#F9F5FA',
+              100: '#F2E9F5',
+              200: '#E1CCE8',
+              300: '#CCADD9',
+              400: '#A57BBA',
+              500: '#80519F',
+              600: '#6D428F',
+              700: '#532D75',
+              800: '#3D1D5E',
+              900: '#281047',
+              950: '#16072E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Executive precision dot-grid backgrounds */
+    .stage-grid-light {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.10) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .stage-grid-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    /* Custom subtle scrollbars for code viewer */
+    .code-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    /* Smooth blueprint dash animation */
+    @keyframes dashDrift {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .blueprint-dash {
+      animation: dashDrift 12s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-sa-200 selection:text-sa-950 min-h-screen flex flex-col">
+
+  <!-- Toast Notifications Container (Zero alert() usage) -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Executive Header -->
+  <header class="bg-white border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <!-- Mini Brand Emblem -->
+          <div class="w-12 h-12 rounded-2xl bg-sa-950 border border-sa-800 flex items-center justify-center shrink-0 shadow-md">
+            <svg viewBox="0 0 220 160" class="w-8 h-6">
+              <path d="M 22 140 L 76 20 L 105 20 L 129.75 75 L 100.75 75 L 90.5 52.22 L 77.1 82 L 152 82 A 18 18 0 0 0 152 46 L 125.7 46 L 114 20 L 152 20 A 44 44 0 0 1 178.58 99.06 L 197 140 L 168 140 L 153.6 108 L 65.4 108 L 51 140 Z" fill="#54C08A"/>
+              <path d="M 118.75 115 L 147.75 115 L 159 140 L 130 140 Z" fill="#F5BD02"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-sa-50 border border-sa-200 text-sa-800 text-[11px] font-semibold mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sa-500"></span>
+              Saudi Platforms Code (DGA) • Brand Vector System
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              AR Monogram SVG Brand Studio
+            </h1>
+            <p class="mt-1 text-sm text-slate-600 max-w-2xl">
+              Precision geometric reconstruction (<span class="font-mono text-xs text-slate-700">65.8°</span> parallel diagonals, concentric <span class="font-mono text-xs text-slate-700">R=18/44</span> bowl, <span class="font-mono text-xs text-slate-700">7px/9px</span> negative-space cuts) engineered for 1-color, duo-tone, and 3-part interlock brand marks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Header Actions -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#variants-section" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center gap-2">
+            <svg class="w-4 h-4 text-sa-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            6 Curated Variants
+          </a>
+          <button onclick="downloadAllVariants()" class="px-4 py-2.5 rounded-xl bg-sa-600 hover:bg-sa-700 active:bg-sa-800 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-sa-600/20 transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+            </svg>
+            Download All 6 SVGs
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-12">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: HERO INTERACTIVE CUSTOMIZER & GEOMETRIC INSPECTOR        -->
+    <!-- =================================================================== -->
+    <section aria-label="Interactive AR Monogram Studio" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 7 Cols: Central Stage + Scale Strip + Live SVG Source -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Stage Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <!-- Stage Top Bar: Mode Switcher + Blueprint Overlay Toggle -->
+          <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+            <!-- Construction Mode Selector -->
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-200/70 border border-slate-200" role="group">
+              <button type="button" onclick="setStudioMode('ligature')" data-mode-btn="ligature" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">
+                2-Part Ligature
+              </button>
+              <button type="button" onclick="setStudioMode('interlock')" data-mode-btn="interlock" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                3-Part Interlock
+              </button>
+              <button type="button" onclick="setStudioMode('badge')" data-mode-btn="badge" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                Squircle Badge
+              </button>
+            </div>
+
+            <!-- Blueprint & Grid Controls -->
+            <div class="flex items-center gap-2">
+              <button type="button" id="blueprint-btn" onclick="toggleBlueprint()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-sa-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                </svg>
+                <span>Blueprint Overlay</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Central Interactive Canvas Stage -->
+          <div id="hero-stage-surface" class="relative h-80 sm:h-96 flex items-center justify-center p-8 transition-colors duration-300 stage-grid-dark" style="background-color: #092A1E;">
+            <!-- Top-Left Spec Badge -->
+            <div id="stage-spec-pill" class="absolute top-4 left-4 px-2.5 py-1 rounded-lg font-mono text-[11px] backdrop-blur-md border transition-colors">
+              viewBox="0 0 220 160"
+            </div>
+
+            <!-- Top-Right Quick Surface Presets -->
+            <div class="absolute top-4 right-4 flex items-center gap-1.5 bg-black/20 backdrop-blur-md p-1 rounded-xl border border-white/10">
+              <button type="button" onclick="applySurfaceQuick('#FFFFFF', 'White')" class="w-5 h-5 rounded-lg bg-white border border-slate-300 hover:scale-110 transition-transform" title="Surface: Pure White #FFFFFF"></button>
+              <button type="button" onclick="applySurfaceQuick('#F7FDF9', 'SA 25')" class="w-5 h-5 rounded-lg bg-[#F7FDF9] border border-sa-300 hover:scale-110 transition-transform" title="Surface: SA 25 #F7FDF9"></button>
+              <button type="button" onclick="applySurfaceQuick('#092A1E', 'SA 950')" class="w-5 h-5 rounded-lg bg-[#092A1E] border border-sa-500 hover:scale-110 transition-transform" title="Surface: SA 950 #092A1E"></button>
+              <button type="button" onclick="applySurfaceQuick('#16072E', 'Lavender 950')" class="w-5 h-5 rounded-lg bg-[#16072E] border border-lavender-400 hover:scale-110 transition-transform" title="Surface: Lavender 950 #16072E"></button>
+            </div>
+
+            <!-- Main Rendered SVG Wrapper -->
+            <div id="hero-svg-container" class="w-full max-w-md flex items-center justify-center transition-transform duration-300">
+              <!-- Populated dynamically by renderStudio() -->
+            </div>
+
+            <!-- Bottom Blueprint Legend (Visible when Blueprint is ON) -->
+            <div id="blueprint-legend" class="hidden absolute bottom-3.5 inset-x-4 flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono px-3 py-1.5 rounded-xl bg-slate-950/85 text-slate-200 border border-white/15 backdrop-blur-md">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-cyan-400 inline-block"></span>Slope dx/dy = 0.45 (65.8°)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border border-amber-400 inline-block"></span>Bowl (152,64) R18 / R44</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-1.5 bg-rose-400/80 inline-block"></span>7px H / 9px Diag Cuts</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Multi-Scale Legibility Strip (128px, 64px, 32px, 16px) -->
+          <div class="px-5 py-4 border-t border-slate-200/80 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Optical Scale Strip</span>
+              <span class="text-xs text-slate-500">Live legibility test down to 16px browser favicon</span>
+            </div>
+            <div id="scale-strip-surface" class="flex items-end justify-around sm:justify-end gap-5 px-4 py-2.5 rounded-2xl border border-slate-200/80 transition-colors" style="background-color: #092A1E;">
+              <div class="flex flex-col items-center gap-1.5">
+                <div id="scale-128" class="h-14 flex items-center justify-center"></div>
+                <span class="scale-label font-mono text-[10px]">128w</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <div id="scale-64" class="h-8 flex items-center justify-center"></div>
+                <span class="scale-label font-mono text-[10px]">64w</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <div id="scale-32" class="h-5 flex items-center justify-center"></div>
+                <span class="scale-label font-mono text-[10px]">32w</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <div id="scale-16" class="h-4 flex items-center justify-center"></div>
+                <span class="scale-label font-mono text-[10px]">16px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Clean SVG Code Viewer & Export Bar -->
+        <div class="bg-slate-900 rounded-3xl border border-slate-800 shadow-lg overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              </span>
+              <span id="live-filename-label" class="font-mono text-xs text-slate-300 font-medium ml-1">ar-custom-monogram.svg</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sa-300 border border-slate-700">Zero Seams • Pure Vector</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyCurrentStudioSvg()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs border border-slate-700 transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-sa-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                Copy SVG
+              </button>
+              <button type="button" onclick="downloadCurrentStudioSvg()" class="px-3.5 py-1.5 rounded-xl bg-sa-500 hover:bg-sa-400 text-sa-950 font-bold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                </svg>
+                Download .svg
+              </button>
+            </div>
+          </div>
+          <pre id="live-svg-code" class="p-5 font-mono text-xs leading-relaxed overflow-x-auto code-scroll text-slate-200 max-h-64"></pre>
+        </div>
+
+      </div>
+
+      <!-- Right 5 Cols: Live Color Token Assignment & Palette Matrix -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-6">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-lg font-bold text-slate-900">Live Token Customizer</h2>
+            <button type="button" onclick="resetDefaultStudio()" class="text-xs font-semibold text-sa-700 hover:text-sa-900 underline underline-offset-2">
+              Reset Default
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            1. Select a target vector zone below &rarr; 2. Click any DGA palette swatch to assign color (or click the copy icon to grab HEX).
+          </p>
+        </div>
+
+        <!-- Step 1: Selectable Target Zones -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Active Target Zone</div>
+          <div id="target-zones-grid" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated dynamically by renderTargetZones() -->
+          </div>
+        </div>
+
+        <!-- Step 2: Official DGA Color System Swatches -->
+        <div class="space-y-5 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">2. Click Swatch to Color Active Zone</span>
+            <span id="active-zone-indicator" class="text-[11px] font-semibold text-sa-700 bg-sa-50 px-2 py-0.5 rounded-md border border-sa-200">
+              Target: Main AR Ligature
+            </span>
+          </div>
+
+          <!-- Primary SA Green (12 Tokens) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sa-500"></span>
+                Primary — SA Green
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">SA 25 – SA 950</span>
+            </div>
+            <div id="palette-sa" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 gap-1.5"></div>
+          </div>
+
+          <!-- Secondary Gold (7 Tokens) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                Secondary — Gold
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">Gold 50 – Gold 600</span>
+            </div>
+            <div id="palette-gold" class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-1.5"></div>
+          </div>
+
+          <!-- Secondary Lavender (11 Tokens) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-lavender-500"></span>
+                Secondary — Lavender
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">Lav 50 – Lav 950</span>
+            </div>
+            <div id="palette-lavender" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 gap-1.5"></div>
+          </div>
+
+          <!-- Neutral Pure White Utility Swatch -->
+          <div class="pt-1 flex items-center justify-between gap-2">
+            <button type="button" onclick="assignColorToActiveZone('White', '#FFFFFF')" class="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:border-slate-400 bg-white text-xs font-semibold text-slate-700 flex items-center justify-center gap-2 transition-all">
+              <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-300"></span>
+              Pure White <span class="font-mono text-[10px] text-slate-400">#FFFFFF</span>
+            </button>
+            <button type="button" onclick="copyHexDirect('#FFFFFF', 'Pure White')" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-mono text-slate-500" title="Copy #FFFFFF">
+              Copy #FFF
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: FULL CLICK-TO-COPY DGA TOKEN SWATCH REFERENCE BAR        -->
+    <!-- =================================================================== -->
+    <section aria-label="Complete Color System Reference Bar" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="font-display text-base font-bold text-slate-900">Official Saudi Platforms Code (DGA) Token Reference Bar</h2>
+          <p class="text-xs text-slate-500">Click any color token below to immediately copy its exact HEX code to your clipboard.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400">30 Verified System Tokens</span>
+      </div>
+
+      <div id="reference-swatch-bar" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: 6 READY-TO-EXPORT CURATED BRAND VARIANTS GRID            -->
+    <!-- =================================================================== -->
+    <section id="variants-section" aria-labelledby="variants-heading" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sa-600">Production Asset Pack</span>
+          <h2 id="variants-heading" class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">
+            6 Curated AR Monogram Brand Variants
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Ready-to-ship SVG brand marks spanning Light Corporate, Dark Executive, 3-Part Architectural Interlock, Tonal Emerald, Lavender Accent, and App Squircle Icon.
+          </p>
+        </div>
+
+        <button type="button" onclick="downloadAllVariants()" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-sa-700 text-white font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+          </svg>
+          Download All 6 SVGs
+        </button>
+      </div>
+
+      <div id="variants-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by renderCuratedVariants() -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: ARCHITECTURAL GEOMETRY SPECIFICATION FOOTER CARD         -->
+    <!-- =================================================================== -->
+    <section class="bg-sa-950 text-white rounded-3xl p-6 sm:p-8 border border-sa-800 shadow-xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="md:col-span-1">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-sa-300">Vector Engineering</span>
+          <h3 class="font-display text-lg font-bold mt-1 text-white">Mathematical Spec</h3>
+          <p class="text-xs text-sa-200/80 mt-1.5 leading-relaxed">
+            Reconstructed from raw raster reference into pure coordinate geometry with zero Bézier guesswork or sub-pixel gaps.
+          </p>
+        </div>
+        <div class="bg-sa-900/60 rounded-2xl p-4 border border-sa-800">
+          <div class="font-mono text-sm font-bold text-gold-400">65.8° (dx/dy = 0.45)</div>
+          <div class="text-xs font-semibold text-white mt-1">Parallel Diagonal Discipline</div>
+          <p class="text-[11px] text-sa-200/75 mt-1">All outer legs, inner A counter, upper notch cut, R leg, and disconnected lower foot share identical parallel slope.</p>
+        </div>
+        <div class="bg-sa-900/60 rounded-2xl p-4 border border-sa-800">
+          <div class="font-mono text-sm font-bold text-sa-300">26px Bar / R18–R44 Bowl</div>
+          <div class="text-xs font-semibold text-white mt-1">Optical Stroke Weight</div>
+          <p class="text-[11px] text-sa-200/75 mt-1">29px horizontal leg width pairs optically with 26px horizontal bars and concentric semicircular bowl at (152, 64).</p>
+        </div>
+        <div class="bg-sa-900/60 rounded-2xl p-4 border border-sa-800">
+          <div class="font-mono text-sm font-bold text-lavender-300">7px H / 9px Diagonal Cuts</div>
+          <div class="text-xs font-semibold text-white mt-1">Negative-Space Stencil Locks</div>
+          <p class="text-[11px] text-sa-200/75 mt-1">Consistent stencil breathing gaps preserve crisp separation from billboard scale down to 16×16px favicons.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-sa-600"></span>
+        <span><strong>AR Monogram SVG Brand Studio</strong> • Saudi Platforms Code (DGA) Palette Compliant</span>
+      </div>
+      <div class="font-mono text-[11px]">viewBox="0 0 220 160" • Crisp Zero-Seam Paths</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT MATHEMATICAL VECTOR PATH CONSTANTS (viewBox="0 0 220 160")
+    // =========================================================================
+    const PATHS = {
+      // Unified Continuous AR Ligature Path (Zero internal seams)
+      unifiedLigature: 'M 22 140 L 76 20 L 105 20 L 129.75 75 L 100.75 75 L 90.5 52.22 L 77.1 82 L 152 82 A 18 18 0 0 0 152 46 L 125.7 46 L 114 20 L 152 20 A 44 44 0 0 1 178.58 99.06 L 197 140 L 168 140 L 153.6 108 L 65.4 108 L 51 140 Z',
+
+      // Split 3-Part Paths (Crossbar+R renders first, tucking behind A's left leg to eliminate sub-pixel seams)
+      splitRAndBar: 'M 68 82 L 152 82 A 18 18 0 0 0 152 46 L 125.7 46 L 114 20 L 152 20 A 44 44 0 0 1 178.58 99.06 L 197 140 L 168 140 L 153.6 108 L 56.3 108 Z',
+      splitAArch:   'M 22 140 L 76 20 L 105 20 L 129.75 75 L 100.75 75 L 90.5 52.22 L 51 140 Z',
+
+      // Disconnected Lower-Right Foot of A (Parallelogram Slash)
+      lowerSlash:   'M 118.75 115 L 147.75 115 L 159 140 L 130 140 Z'
+    };
+
+    // =========================================================================
+    // 2. OFFICIAL SAUDI PLATFORMS CODE (DGA) COLOR SYSTEM TOKENS
+    // =========================================================================
+    const DGA_PALETTES = {
+      sa: [
+        { name: 'SA 25',  hex: '#F7FDF9', darkText: true },
+        { name: 'SA 50',  hex: '#F3FCF6', darkText: true },
+        { name: 'SA 100', hex: '#DFF6E7', darkText: true },
+        { name: 'SA 200', hex: '#B8EACB', darkText: true },
+        { name: 'SA 300', hex: '#88D8AD', darkText: true },
+        { name: 'SA 400', hex: '#54C08A', darkText: true },
+        { name: 'SA 500', hex: '#25935F', darkText: false },
+        { name: 'SA 600', hex: '#1B8354', darkText: false },
+        { name: 'SA 700', hex: '#166A45', darkText: false },
+        { name: 'SA 800', hex: '#14573A', darkText: false },
+        { name: 'SA 900', hex: '#104631', darkText: false },
+        { name: 'SA 950', hex: '#092A1E', darkText: false }
+      ],
+      gold: [
+        { name: 'Gold 50',  hex: '#FFFEF2', darkText: true },
+        { name: 'Gold 100', hex: '#FFFCE6', darkText: true },
+        { name: 'Gold 200', hex: '#FCF3BD', darkText: true },
+        { name: 'Gold 300', hex: '#FAE996', darkText: true },
+        { name: 'Gold 400', hex: '#F7D54D', darkText: true },
+        { name: 'Gold 500', hex: '#F5BD02', darkText: true },
+        { name: 'Gold 600', hex: '#DBA102', darkText: true }
+      ],
+      lavender: [
+        { name: 'Lavender 50',  hex: '#F9F5FA', darkText: true },
+        { name: 'Lavender 100', hex: '#F2E9F5', darkText: true },
+        { name: 'Lavender 200', hex: '#E1CCE8', darkText: true },
+        { name: 'Lavender 300', hex: '#CCADD9', darkText: true },
+        { name: 'Lavender 400', hex: '#A57BBA', darkText: false },
+        { name: 'Lavender 500', hex: '#80519F', darkText: false },
+        { name: 'Lavender 600', hex: '#6D428F', darkText: false },
+        { name: 'Lavender 700', hex: '#532D75', darkText: false },
+        { name: 'Lavender 800', hex: '#3D1D5E', darkText: false },
+        { name: 'Lavender 900', hex: '#281047', darkText: false },
+        { name: 'Lavender 950', hex: '#16072E', darkText: false }
+      ]
+    };
+
+    // Quick lookup map by hex or token name
+    const TOKEN_BY_HEX = { '#FFFFFF': 'White' };
+    Object.values(DGA_PALETTES).flat().forEach(t => {
+      TOKEN_BY_HEX[t.hex.toUpperCase()] = t.name;
+    });
+
+    // =========================================================================
+    // 3. INTERACTIVE STUDIO STATE
+    // =========================================================================
+    const studioState = {
+      mode: 'ligature',      // 'ligature' | 'interlock' | 'badge'
+      showBlueprint: false,
+      activeZone: 'primary', // 'primary' | 'secondary' | 'slash' | 'surface'
+      colors: {
+        primary:   { name: 'SA 400',   hex: '#54C08A' }, // Main Ligature OR A Arch
+        secondary: { name: 'SA 500',   hex: '#25935F' }, // R + Crossbar (used in 3-part mode)
+        slash:     { name: 'Gold 400', hex: '#F7D54D' }, // Lower A Parallelogram Slash
+        surface:   { name: 'SA 950',   hex: '#092A1E' }  // Stage Surface OR Badge Squircle Fill
+      }
+    };
+
+    // =========================================================================
+    // 4. CURATED 6 READY-TO-EXPORT BRAND VARIANTS
+    // =========================================================================
+    const CURATED_VARIANTS = [
+      {
+        id: 'flagship-duotone',
+        filename: 'ar-flagship-duotone.svg',
+        title: 'Flagship Corporate Duo-Tone',
+        subtitle: 'Primary Light-Mode Identity Mark',
+        mode: 'ligature',
+        previewBg: '#F7FDF9',
+        darkPreview: false,
+        tokens: [
+          { role: 'AR Ligature', name: 'SA 500', hex: '#25935F' },
+          { role: 'Lower Slash', name: 'Gold 500', hex: '#F5BD02' }
+        ],
+        colors: {
+          primary: '#25935F',
+          slash: '#F5BD02'
+        }
+      },
+      {
+        id: 'dark-executive',
+        filename: 'ar-dark-executive.svg',
+        title: 'Dark Executive Reference',
+        subtitle: 'Engineered for SA 950 Dark Surfaces',
+        mode: 'ligature',
+        previewBg: '#092A1E',
+        darkPreview: true,
+        tokens: [
+          { role: 'AR Ligature', name: 'SA 50', hex: '#F3FCF6' },
+          { role: 'Lower Slash', name: 'Gold 400', hex: '#F7D54D' },
+          { role: 'Surface', name: 'SA 950', hex: '#092A1E' }
+        ],
+        colors: {
+          primary: '#F3FCF6',
+          slash: '#F7D54D'
+        }
+      },
+      {
+        id: 'triad-interlock',
+        filename: 'ar-triad-interlock.svg',
+        title: 'Triad System Interlock',
+        subtitle: '3-Part Architectural Palette Showcase',
+        mode: 'interlock',
+        previewBg: '#FFFFFF',
+        darkPreview: false,
+        tokens: [
+          { role: 'A Arch', name: 'SA 600', hex: '#1B8354' },
+          { role: 'R + Crossbar', name: 'Lavender 500', hex: '#80519F' },
+          { role: 'Lower Slash', name: 'Gold 500', hex: '#F5BD02' }
+        ],
+        colors: {
+          primary: '#1B8354',
+          secondary: '#80519F',
+          slash: '#F5BD02'
+        }
+      },
+      {
+        id: 'tonal-emerald',
+        filename: 'ar-tonal-emerald.svg',
+        title: 'Tonal Emerald Hierarchy',
+        subtitle: 'Monochromatic 3-Depth SA Green',
+        mode: 'interlock',
+        previewBg: '#F3FCF6',
+        darkPreview: false,
+        tokens: [
+          { role: 'A Arch', name: 'SA 700', hex: '#166A45' },
+          { role: 'R + Crossbar', name: 'SA 500', hex: '#25935F' },
+          { role: 'Lower Slash', name: 'SA 300', hex: '#88D8AD' }
+        ],
+        colors: {
+          primary: '#166A45',
+          secondary: '#25935F',
+          slash: '#88D8AD'
+        }
+      },
+      {
+        id: 'lavender-gold',
+        filename: 'ar-lavender-gold.svg',
+        title: 'Lavender & Gold Executive',
+        subtitle: 'Secondary Accent Brand Expression',
+        mode: 'ligature',
+        previewBg: '#F9F5FA',
+        darkPreview: false,
+        tokens: [
+          { role: 'AR Ligature', name: 'Lavender 600', hex: '#6D428F' },
+          { role: 'Lower Slash', name: 'Gold 500', hex: '#F5BD02' }
+        ],
+        colors: {
+          primary: '#6D428F',
+          slash: '#F5BD02'
+        }
+      },
+      {
+        id: 'platform-icon',
+        filename: 'ar-platform-icon.svg',
+        title: 'Platform App Squircle Icon',
+        subtitle: '160×160 Rounded Launcher Tile (rx=36)',
+        mode: 'badge',
+        previewBg: '#DFF6E7',
+        darkPreview: false,
+        tokens: [
+          { role: 'Squircle Tile', name: 'SA 900', hex: '#104631' },
+          { role: 'AR Ligature', name: 'SA 400', hex: '#54C08A' },
+          { role: 'Lower Slash', name: 'Gold 500', hex: '#F5BD02' }
+        ],
+        colors: {
+          surface: '#104631',
+          primary: '#54C08A',
+          slash: '#F5BD02'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 5. PURE SVG GENERATOR ENGINE (CLEAN EXPORT & BLUEPRINT OVERLAY)
+    // =========================================================================
+    function buildCleanSvg({ mode, primaryHex, secondaryHex, slashHex, badgeBgHex }) {
+      if (mode === 'badge') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
+  <rect width="160" height="160" rx="36" fill="${badgeBgHex}"/>
+  <g transform="translate(15.35, 33.2) scale(0.59)">
+    <path d="${PATHS.unifiedLigature}" fill="${primaryHex}"/>
+    <path d="${PATHS.lowerSlash}" fill="${slashHex}"/>
+  </g>
+</svg>`;
+      }
+
+      if (mode === 'interlock') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="220" height="160" fill="none">
+  <path d="${PATHS.splitRAndBar}" fill="${secondaryHex}"/>
+  <path d="${PATHS.splitAArch}" fill="${primaryHex}"/>
+  <path d="${PATHS.lowerSlash}" fill="${slashHex}"/>
+</svg>`;
+      }
+
+      // Default: 'ligature' (Unified continuous AR path + lower slash)
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="220" height="160" fill="none">
+  <path d="${PATHS.unifiedLigature}" fill="${primaryHex}"/>
+  <path d="${PATHS.lowerSlash}" fill="${slashHex}"/>
+</svg>`;
+    }
+
+    /**
+     * Generates the SVG with optional mathematical construction blueprint guides
+     * for the interactive hero stage.
+     */
+    function buildStageSvg() {
+      const { mode, showBlueprint, colors } = studioState;
+      const blueprintLayer = showBlueprint ? getBlueprintOverlayMarkup(isHexDark(colors.surface.hex)) : '';
+
+      if (mode === 'badge') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="w-56 h-56 sm:w-64 sm:h-64 drop-shadow-xl" fill="none">
+  <rect width="160" height="160" rx="36" fill="${colors.surface.hex}"/>
+  <g transform="translate(15.35, 33.2) scale(0.59)">
+    <path d="${PATHS.unifiedLigature}" fill="${colors.primary.hex}"/>
+    <path d="${PATHS.lowerSlash}" fill="${colors.slash.hex}"/>
+    ${showBlueprint ? getBlueprintOverlayMarkup(isHexDark(colors.surface.hex)) : ''}
+  </g>
+</svg>`;
+      }
+
+      const pathsMarkup = mode === 'interlock'
+        ? `<path d="${PATHS.splitRAndBar}" fill="${colors.secondary.hex}"/>
+  <path d="${PATHS.splitAArch}" fill="${colors.primary.hex}"/>
+  <path d="${PATHS.lowerSlash}" fill="${colors.slash.hex}"/>`
+        : `<path d="${PATHS.unifiedLigature}" fill="${colors.primary.hex}"/>
+  <path d="${PATHS.lowerSlash}" fill="${colors.slash.hex}"/>`;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" class="w-full max-w-[360px] h-auto" fill="none">
+  ${pathsMarkup}
+  ${blueprintLayer}
+</svg>`;
+    }
+
+    function getBlueprintOverlayMarkup(onDark) {
+      const cyanStroke = onDark ? '#22D3EE' : '#0284C7';
+      const goldStroke = onDark ? '#FBBF24' : '#D97706';
+      const roseFill   = onDark ? 'rgba(251, 113, 133, 0.42)' : 'rgba(225, 29, 72, 0.30)';
+      const roseStroke = onDark ? '#FB7185' : '#E11D48';
+
+      return `
+  <!-- Mathematical Construction Blueprint Overlay -->
+  <g pointer-events="none">
+    <!-- Top & Baseline Horizontal Guides (y=20, y=140) -->
+    <line x1="8" y1="20" x2="212" y2="20" stroke="${cyanStroke}" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="3 3"/>
+    <line x1="8" y1="140" x2="212" y2="140" stroke="${cyanStroke}" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="3 3"/>
+
+    <!-- 65.8° Parallel Slope Guides (dx/dy = 0.45) -->
+    <line x1="17.5" y1="150" x2="80.5" y2="10" stroke="${cyanStroke}" stroke-width="1" stroke-dasharray="4 3" class="blueprint-dash"/>
+    <line x1="46.5" y1="150" x2="96" y2="40" stroke="${cyanStroke}" stroke-opacity="0.65" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <line x1="100.5" y1="10" x2="163.5" y2="150" stroke="${cyanStroke}" stroke-width="1" stroke-dasharray="4 3" class="blueprint-dash"/>
+    <line x1="109.5" y1="10" x2="132" y2="60" stroke="${cyanStroke}" stroke-opacity="0.8" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+    <!-- Concentric Semicircular R-Bowl Guides at Center (152, 64): R=18 & R=44 -->
+    <circle cx="152" cy="64" r="18" stroke="${goldStroke}" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+    <circle cx="152" cy="64" r="44" stroke="${goldStroke}" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <circle cx="152" cy="64" r="2.2" fill="${goldStroke}"/>
+    <line x1="152" y1="16" x2="152" y2="112" stroke="${goldStroke}" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="2 2"/>
+
+    <!-- Negative-Space Cut Indicators: 7px Horizontal Gaps & 9px Diagonal Notch -->
+    <rect x="98" y="75" width="36" height="7" fill="${roseFill}" stroke="${roseStroke}" stroke-width="0.6"/>
+    <rect x="115" y="108" width="38" height="7" fill="${roseFill}" stroke="${roseStroke}" stroke-width="0.6"/>
+    <polygon points="105,20 114,20 125.7,46 116.7,46" fill="${roseFill}" stroke="${roseStroke}" stroke-width="0.6"/>
+  </g>`;
+    }
+
+    // =========================================================================
+    // 6. STUDIO UI RENDERING & INTERACTIVITY
+    // =========================================================================
+    function isHexDark(hex) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance < 0.52;
+    }
+
+    function escapeAndHighlightSvg(svgString) {
+      return svgString
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/(&lt;\/?[a-zA-Z0-9]+)/g, '<span class="text-sa-300">$1</span>')
+        .replace(/([a-zA-Z\-]+)=/g, '<span class="text-amber-300">$1</span>=')
+        .replace(/"([^"]*)"/g, '"<span class="text-emerald-200">$1</span>"');
+    }
+
+    function renderTargetZones() {
+      const container = document.getElementById('target-zones-grid');
+      const { mode, activeZone, colors } = studioState;
+
+      const zones = [
+        {
+          key: 'primary',
+          label: mode === 'interlock' ? 'A Arch (Front)' : 'Main AR Ligature',
+          token: colors.primary,
+          enabled: true
+        },
+        {
+          key: 'secondary',
+          label: 'R + Crossbar',
+          token: colors.secondary,
+          enabled: mode === 'interlock'
+        },
+        {
+          key: 'slash',
+          label: 'Lower A Slash',
+          token: colors.slash,
+          enabled: true
+        },
+        {
+          key: 'surface',
+          label: mode === 'badge' ? 'Squircle Tile Fill' : 'Stage Surface',
+          token: colors.surface,
+          enabled: true
+        }
+      ];
+
+      // Ensure activeZone isn't stuck on disabled 'secondary' when switching out of interlock
+      if (activeZone === 'secondary' && mode !== 'interlock') {
+        studioState.activeZone = 'primary';
+      }
+
+      container.innerHTML = zones.map(z => {
+        if (!z.enabled) {
+          return `
+            <div class="p-2.5 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 opacity-50 flex items-center gap-2.5 cursor-not-allowed" title="Switch to 3-Part Interlock mode to color R + Crossbar separately">
+              <span class="w-7 h-7 rounded-xl border border-slate-300 shrink-0" style="background-color:${z.token.hex}"></span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-500 truncate">${z.label}</div>
+                <div class="text-[10px] text-slate-400">3-Part mode only</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const isSelected = studioState.activeZone === z.key;
+        return `
+          <button type="button" onclick="selectTargetZone('${z.key}')"
+            class="p-2.5 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${
+              isSelected
+                ? 'border-sa-600 bg-sa-50/70 ring-2 ring-sa-500/20 shadow-sm'
+                : 'border-slate-200 bg-white hover:border-slate-300'
+            }">
+            <span class="w-7 h-7 rounded-xl border border-black/15 shrink-0 shadow-inner" style="background-color:${z.token.hex}"></span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-900 truncate">${z.label}</div>
+              <div class="text-[10px] font-mono text-slate-500 truncate">${z.token.name} • ${z.token.hex}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeObj = zones.find(z => z.key === studioState.activeZone);
+      if (activeObj) {
+        document.getElementById('active-zone-indicator').textContent = `Target: ${activeObj.label}`;
+      }
+    }
+
+    function renderStudio() {
+      const { mode, showBlueprint, colors } = studioState;
+
+      // Update Mode Buttons
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-mode-btn') === mode;
+        btn.className = isActive
+          ? 'mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm'
+          : 'mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+      });
+
+      // Update Blueprint Button & Legend
+      const bpBtn = document.getElementById('blueprint-btn');
+      const bpLegend = document.getElementById('blueprint-legend');
+      if (showBlueprint) {
+        bpBtn.className = 'px-3 py-1.5 rounded-xl border border-sa-500 bg-sa-50 text-sa-800 text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm';
+        bpLegend.classList.remove('hidden');
+      } else {
+        bpBtn.className = 'px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm';
+        bpLegend.classList.add('hidden');
+      }
+
+      // Stage Surface Background (In Badge mode, stage uses soft neutral so squircle badge stands out clearly)
+      const stageSurfaceEl = document.getElementById('hero-stage-surface');
+      const stageBgHex = mode === 'badge' ? '#F3FCF6' : colors.surface.hex;
+      const darkStage = isHexDark(stageBgHex);
+
+      stageSurfaceEl.style.backgroundColor = stageBgHex;
+      stageSurfaceEl.className = `relative h-80 sm:h-96 flex items-center justify-center p-8 transition-colors duration-300 ${
+        darkStage ? 'stage-grid-dark' : 'stage-grid-light'
+      }`;
+
+      const specPill = document.getElementById('stage-spec-pill');
+      specPill.textContent = mode === 'badge' ? 'viewBox="0 0 160 160" • rx="36"' : 'viewBox="0 0 220 160"';
+      specPill.className = `absolute top-4 left-4 px-2.5 py-1 rounded-lg font-mono text-[11px] backdrop-blur-md border transition-colors ${
+        darkStage
+          ? 'bg-white/10 text-white/90 border-white/15'
+          : 'bg-slate-900/5 text-slate-700 border-slate-900/10'
+      }`;
+
+      // Render Hero SVG
+      document.getElementById('hero-svg-container').innerHTML = buildStageSvg();
+
+      // Build Clean Production SVG (without blueprint lines)
+      const cleanSvg = buildCleanSvg({
+        mode,
+        primaryHex: colors.primary.hex,
+        secondaryHex: colors.secondary.hex,
+        slashHex: colors.slash.hex,
+        badgeBgHex: colors.surface.hex
+      });
+
+      // Render Scale Strip (128, 64, 32, 16)
+      const scaleSurface = document.getElementById('scale-strip-surface');
+      scaleSurface.style.backgroundColor = stageBgHex;
+      scaleSurface.querySelectorAll('.scale-label').forEach(lbl => {
+        lbl.className = `scale-label font-mono text-[10px] ${darkStage ? 'text-white/70' : 'text-slate-500'}`;
+      });
+
+      const sizes = [
+        { id: 'scale-128', w: mode === 'badge' ? 52 : 76 },
+        { id: 'scale-64',  w: mode === 'badge' ? 32 : 44 },
+        { id: 'scale-32',  w: mode === 'badge' ? 20 : 26 },
+        { id: 'scale-16',  w: mode === 'badge' ? 16 : 16 }
+      ];
+      sizes.forEach(s => {
+        const el = document.getElementById(s.id);
+        el.innerHTML = cleanSvg.replace(/width="\d+" height="\d+"/, `width="${s.w}" style="height:auto; display:block;"`);
+      });
+
+      // Update Live Code Viewer
+      const filename = mode === 'badge'
+        ? 'ar-custom-badge.svg'
+        : mode === 'interlock'
+          ? 'ar-custom-interlock.svg'
+          : 'ar-custom-ligature.svg';
+      document.getElementById('live-filename-label').textContent = filename;
+      document.getElementById('live-svg-code').innerHTML = escapeAndHighlightSvg(cleanSvg);
+
+      // Refresh Target Zone Pills
+      renderTargetZones();
+    }
+
+    function renderCustomizerPalettes() {
+      const renderGroup = (containerId, list) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = list.map(token => `
+          <div class="group relative flex items-center rounded-xl border border-slate-200/90 bg-slate-50/50 hover:border-slate-400 transition-all overflow-hidden">
+            <button type="button"
+              onclick="assignColorToActiveZone('${token.name}', '${token.hex}')"
+              class="flex-1 p-1.5 flex flex-col items-start text-left"
+              title="Apply ${token.name} (${token.hex}) to active zone">
+              <span class="w-full h-6 rounded-lg border border-black/10 mb-1 transition-transform group-hover:scale-[1.03]" style="background-color:${token.hex}"></span>
+              <span class="text-[10px] font-bold text-slate-800 leading-none truncate w-full">${token.name.replace('Lavender ', 'Lav ')}</span>
+              <span class="text-[9px] font-mono text-slate-400 leading-none mt-0.5">${token.hex}</span>
+            </button>
+          </div>
+        `).join('');
+      };
+
+      renderGroup('palette-sa', DGA_PALETTES.sa);
+      renderGroup('palette-gold', DGA_PALETTES.gold);
+      renderGroup('palette-lavender', DGA_PALETTES.lavender);
+    }
+
+    function renderReferenceSwatchBar() {
+      const container = document.getElementById('reference-swatch-bar');
+      const groups = [
+        { title: 'Primary SA Green', items: DGA_PALETTES.sa },
+        { title: 'Secondary Gold', items: DGA_PALETTES.gold },
+        { title: 'Secondary Lavender', items: DGA_PALETTES.lavender }
+      ];
+
+      container.innerHTML = groups.map(g => `
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">${g.title}</div>
+          <div class="flex flex-wrap gap-2">
+            ${g.items.map(t => `
+              <button type="button"
+                onclick="copyHexDirect('${t.hex}', '${t.name}')"
+                class="group inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-slate-200/90 bg-slate-50/60 hover:bg-white hover:border-sa-400 hover:shadow-sm transition-all"
+                title="Click to copy ${t.hex}">
+                <span class="w-4 h-4 rounded-md border border-black/10 shrink-0" style="background-color:${t.hex}"></span>
+                <span class="text-xs font-semibold text-slate-800">${t.name}</span>
+                <span class="font-mono text-[11px] text-slate-400 group-hover:text-sa-700">${t.hex}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. RENDER 6 CURATED BRAND VARIANTS GRID
+    // =========================================================================
+    function getVariantSvg(variant) {
+      return buildCleanSvg({
+        mode: variant.mode,
+        primaryHex: variant.colors.primary,
+        secondaryHex: variant.colors.secondary || variant.colors.primary,
+        slashHex: variant.colors.slash,
+        badgeBgHex: variant.colors.surface || '#104631'
+      });
+    }
+
+    function renderCuratedVariants() {
+      const grid = document.getElementById('variants-grid');
+      grid.innerHTML = CURATED_VARIANTS.map(v => {
+        const svgMarkup = getVariantSvg(v);
+        const stageClass = v.darkPreview ? 'stage-grid-dark' : 'stage-grid-light';
+
+        const tokenPills = v.tokens.map(t => `
+          <button type="button"
+            onclick="copyHexDirect('${t.hex}', '${t.name}')"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/90 transition-colors"
+            title="Click to copy ${t.hex}">
+            <span class="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0" style="background-color:${t.hex}"></span>
+            <span class="text-slate-500">${t.role}:</span>
+            <span class="font-semibold text-slate-800">${t.name}</span>
+            <span class="font-mono text-[10px] text-slate-400">${t.hex}</span>
+          </button>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 pt-5 pb-3 flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-slate-900 text-base">${v.title}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${v.subtitle}</p>
+              </div>
+              <button type="button" onclick="loadVariantIntoStudio('${v.id}')"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-sa-700 bg-sa-50 hover:bg-sa-100 border border-sa-200/80 transition-colors shrink-0"
+                title="Load this preset into Interactive Studio above">
+                Customize &uarr;
+              </button>
+            </div>
+
+            <!-- Surface Preview Stage -->
+            <div class="px-5">
+              <div class="rounded-2xl border ${v.darkPreview ? 'border-sa-800' : 'border-slate-200/80'} h-48 flex items-center justify-center p-6 relative ${stageClass}" style="background-color: ${v.previewBg};">
+                <div class="${v.mode === 'badge' ? 'w-28 h-28' : 'w-48'} flex items-center justify-center">
+                  ${svgMarkup.replace(/width="\d+" height="\d+"/, 'class="w-full h-auto block"')}
+                </div>
+                <span class="absolute bottom-2.5 right-3 font-mono text-[10px] px-2 py-0.5 rounded-md ${
+                  v.darkPreview ? 'bg-black/35 text-sa-200 border border-white/10' : 'bg-white/90 text-slate-500 border border-slate-200/80'
+                }">
+                  ${v.filename}
+                </span>
+              </div>
+            </div>
+
+            <!-- Token Pills & Export Actions -->
+            <div class="px-5 py-4 flex-1 flex flex-col justify-between">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${tokenPills}
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-3.5 border-t border-slate-100">
+                <button type="button" onclick="copyVariantSvg('${v.id}')"
+                  class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-sa-400 hover:bg-sa-50/50 text-slate-700 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  Copy SVG
+                </button>
+                <button type="button" onclick="downloadVariantSvg('${v.id}')"
+                  class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-sa-700 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                  </svg>
+                  Download .svg
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. ACTIONS, CLIPBOARD & DOWNLOAD HELPERS
+    // =========================================================================
+    function setStudioMode(mode) {
+      studioState.mode = mode;
+      renderStudio();
+    }
+
+    function toggleBlueprint() {
+      studioState.showBlueprint = !studioState.showBlueprint;
+      renderStudio();
+    }
+
+    function selectTargetZone(zoneKey) {
+      studioState.activeZone = zoneKey;
+      renderTargetZones();
+    }
+
+    function assignColorToActiveZone(tokenName, hex) {
+      const target = studioState.activeZone;
+      studioState.colors[target] = { name: tokenName, hex };
+      renderStudio();
+      showToast(`Applied ${tokenName} (${hex}) to ${target === 'primary' ? 'AR Mark' : target}`);
+    }
+
+    function applySurfaceQuick(hex, name) {
+      studioState.colors.surface = { name, hex };
+      if (studioState.mode === 'badge') {
+        studioState.mode = 'ligature';
+      }
+      renderStudio();
+    }
+
+    function resetDefaultStudio() {
+      studioState.mode = 'ligature';
+      studioState.showBlueprint = false;
+      studioState.activeZone = 'primary';
+      studioState.colors = {
+        primary:   { name: 'SA 400',   hex: '#54C08A' },
+        secondary: { name: 'SA 500',   hex: '#25935F' },
+        slash:     { name: 'Gold 400', hex: '#F7D54D' },
+        surface:   { name: 'SA 950',   hex: '#092A1E' }
+      };
+      renderStudio();
+      showToast('Reset studio to default Executive Dark preset');
+    }
+
+    function loadVariantIntoStudio(variantId) {
+      const v = CURATED_VARIANTS.find(item => item.id === variantId);
+      if (!v) return;
+
+      studioState.mode = v.mode;
+      studioState.colors.primary = {
+        name: TOKEN_BY_HEX[v.colors.primary.toUpperCase()] || 'Custom',
+        hex: v.colors.primary
+      };
+      if (v.colors.secondary) {
+        studioState.colors.secondary = {
+          name: TOKEN_BY_HEX[v.colors.secondary.toUpperCase()] || 'Custom',
+          hex: v.colors.secondary
+        };
+      }
+      studioState.colors.slash = {
+        name: TOKEN_BY_HEX[v.colors.slash.toUpperCase()] || 'Custom',
+        hex: v.colors.slash
+      };
+      const surfHex = v.mode === 'badge' ? v.colors.surface : v.previewBg;
+      studioState.colors.surface = {
+        name: TOKEN_BY_HEX[surfHex.toUpperCase()] || 'Surface',
+        hex: surfHex
+      };
+
+      renderStudio();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Loaded "${v.title}" into Customizer`);
+    }
+
+    function copyToClipboardRaw(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (message) showToast(message);
+      } catch (e) {
+        showToast('Clipboard copy failed', true);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyHexDirect(hex, tokenName) {
+      copyToClipboardRaw(hex, `Copied ${tokenName} (${hex})`);
+    }
+
+    function copyCurrentStudioSvg() {
+      const { mode, colors } = studioState;
+      const svg = buildCleanSvg({
+        mode,
+        primaryHex: colors.primary.hex,
+        secondaryHex: colors.secondary.hex,
+        slashHex: colors.slash.hex,
+        badgeBgHex: colors.surface.hex
+      });
+      copyToClipboardRaw(svg, 'Copied live custom AR SVG code');
+    }
+
+    function downloadSvgFile(filename, svgContent) {
+      const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadCurrentStudioSvg() {
+      const { mode, colors } = studioState;
+      const filename = document.getElementById('live-filename-label').textContent || 'ar-monogram.svg';
+      const svg = buildCleanSvg({
+        mode,
+        primaryHex: colors.primary.hex,
+        secondaryHex: colors.secondary.hex,
+        slashHex: colors.slash.hex,
+        badgeBgHex: colors.surface.hex
+      });
+      downloadSvgFile(filename, svg);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function copyVariantSvg(variantId) {
+      const v = CURATED_VARIANTS.find(item => item.id === variantId);
+      if (!v) return;
+      copyToClipboardRaw(getVariantSvg(v), `Copied ${v.filename} to clipboard`);
+    }
+
+    function downloadVariantSvg(variantId) {
+      const v = CURATED_VARIANTS.find(item => item.id === variantId);
+      if (!v) return;
+      downloadSvgFile(v.filename, getVariantSvg(v));
+      showToast(`Downloaded ${v.filename}`);
+    }
+
+    function downloadAllVariants() {
+      CURATED_VARIANTS.forEach((v, idx) => {
+        setTimeout(() => {
+          downloadSvgFile(v.filename, getVariantSvg(v));
+        }, idx * 180);
+      });
+      showToast('Downloading all 6 curated AR Monogram SVGs...');
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${
+        isError
+          ? 'bg-rose-950 text-rose-100 border-rose-800'
+          : 'bg-sa-950 text-white border-sa-700'
+      }`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${isError ? 'bg-rose-400' : 'bg-gold-400'}"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // Initialize Application
+    window.onload = function () {
+      renderCustomizerPalettes();
+      renderReferenceSwatchBar();
+      renderStudio();
+      renderCuratedVariants();
+    };
+  </script>
+</body>
+</html>
