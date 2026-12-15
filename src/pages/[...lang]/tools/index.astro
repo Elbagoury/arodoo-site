@@ -1,0 +1,21 @@
+---
+import { languageFromParam, languageParams, localizedPath, translator } from '../../../i18n';
+import SectionIndex from '../../../partials/SectionIndex.astro';
+
+/** The tools listing, with an invitation to suggest the next one. */
+export function getStaticPaths() {
+  return languageParams();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+---
+
+<SectionIndex section="tools" language={language} more={t('tools.open')}>
+  <li>
+    <a href={localizedPath('/register/', language)} class="flex h-full flex-col justify-center rounded-lg border-2 border-dashed border-border p-6 text-ink-muted transition-colors hover:border-primary hover:text-primary-text">
+      <span class="text-lg font-bold">{t('tools.suggestTitle')}</span>
+      <span class="mt-2 text-sm">{t('tools.suggestBody')}</span>
+    </a>
+  </li>
+</SectionIndex>

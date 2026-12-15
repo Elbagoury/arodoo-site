@@ -1,0 +1,24 @@
+---
+import { translator, type LanguageCode } from '../../i18n';
+import { getEntries } from '../../utils/content';
+import EntryCard from '../EntryCard.astro';
+import SectionHead from './SectionHead.astro';
+
+/** The nine products: one platform, one set of data. */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const products = await getEntries('products', language);
+---
+
+<section class="bg-surface py-20 sm:py-24" aria-labelledby="products-heading">
+  <div class="mx-auto max-w-page px-4">
+    <SectionHead id="products-heading" eyebrow={t('home.productsEyebrow')} title={t('home.productsTitle')} lead={t('home.productsLead')} />
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((entry, index) => <li><EntryCard entry={entry} language={language} headingLevel="h3" more={t('home.learnMore')} index={index} /></li>)}
+    </ul>
+  </div>
+</section>

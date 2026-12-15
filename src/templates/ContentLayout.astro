@@ -1,0 +1,144 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { LANGUAGE_META, localizedPath, translator, type LanguageCode } from '../i18n';
+import { counterpartPath, sectionPath, type Entry } from '../utils/content';
+import SiteLayout from './SiteLayout.astro';
+
+/**
+ * One content entry: an article, a glossary term, a product, a doc page.
+ *
+ * The breadcrumb, the title and description, the body in `arodoo-prose`, and, when the body
+ * has sections, a table of contents (sticky beside the text on wide screens, folded above it
+ * on small ones). `src/scripts/toc.ts` marks the section in view, draws the reading progress
+ * and adds a copy-link button to each heading; without it the contents are plain links.
+ *
+ * `hreflang` and the language switch follow the entry: its counterpart when it has one,
+ * otherwise only its own language (the switch then leads to the other language's listing).
+ */
+interface Props {
+  entry: Entry;
+  headings?: MarkdownHeading[];
+  /** The section's name in the breadcrumb. */
+  sectionLabel: string;
+  type?: 'website' | 'article';
+  image?: string;
+}
+
+const { entry, headings = [], sectionLabel, type = 'website', image } = Astro.props;
+const language = entry.language as LanguageCode;
+const t = translator(language);
+const alternates = { [language]: entry.url, ...(entry.counterpart ? { [entry.counterpart.language]: entry.counterpart.url } : {}) };
+const otherLanguage: LanguageCode = language === 'ar' ? 'en' : 'ar';
+const switchTargets = { [language]: entry.url, [otherLanguage]: counterpartPath(entry) };
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const hasAside = Astro.slots.has('aside');
+---
+
+<SiteLayout
+  language={language}
+  title={entry.data.title}
+  description={entry.data.description}
+  type={type}
+  image={image}
+  feeds={entry.section === 'articles'}
+  alternates={alternates}
+  switchTo={switchTargets}
+  width="full"
+>
+  <div class="arodoo-progress fixed inset-x-0 top-0 z-50 h-0.5 bg-arodoo-light" aria-hidden="true" data-progress></div>
+
+  <div
+    class:list={[
+      'mx-auto grid max-w-page gap-10 px-4 py-10 sm:py-14',
+      hasAside ? 'lg:grid-cols-[16rem_minmax(0,1fr)_14rem]' : 'lg:grid-cols-[minmax(0,1fr)_16rem]',
+    ]}
+  >
+    {hasAside ? <aside class="hidden lg:block"><slot name="aside" /></aside> : null}
+
+    <article class="min-w-0 max-w-3xl">
+      <nav aria-label={t('content.breadcrumb')} class="text-sm text-ink-subtle">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href={localizedPath('/', language)} class="hover:text-primary-text">{t('content.home')}</a></li>
+          {
+            /* Pages (terms, privacy…) sit at the root, with no listing of their own. */
+            entry.section !== 'pages' ? (
+              <>
+                <li aria-hidden="true">/</li>
+                <li><a href={sectionPath(entry.section, language)} class="hover:text-primary-text">{sectionLabel}</a></li>
+              </>
+            ) : null
+          }
+        </ol>
+      </nav>
+
+      <header class="mb-8 mt-5">
+        <h1 class="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl" style="view-transition-name: entry-title">
+          {entry.data.title}
+        </h1>
+        <slot name="meta" />
+        {
+          !entry.counterpart ? (
+            <p class="mt-3 text-xs text-ink-subtle">
+              {t('content.otherLanguage', { language: LANGUAGE_META[language].label })}
+            </p>
+          ) : null
+        }
+      </header>
+
+      {hasAside ? <div class="mb-8 lg:hidden"><slot name="aside" /></div> : null}
+
+      {
+        toc.length > 1 ? (
+          <details class="mb-8 rounded-lg border border-border bg-surface p-4 lg:hidden">
+            <summary class="cursor-pointer text-sm font-semibold text-ink">{t('content.toc')}</summary>
+            <ol class="mt-3 space-y-2 text-sm">
+              {toc.map((heading) => (
+                <li class:list={{ 'ps-4': heading.depth === 3 }}>
+                  <a href={`#${heading.slug}`} class="text-ink-muted hover:text-primary-text">
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        ) : null
+      }
+
+      <div class="arodoo-prose" data-prose data-copy-label={t('content.copyLink')} data-copied-label={t('content.linkCopied')}>
+        <slot />
+      </div>
+
+      <slot name="after" />
+    </article>
+
+    {
+      toc.length > 1 ? (
+        <nav aria-label={t('content.toc')} class="hidden lg:block">
+          <div class="sticky top-24">
+            <p class="text-sm font-semibold text-ink">{t('content.toc')}</p>
+            <ol class="mt-3 space-y-2 border-s border-border text-sm" data-toc>
+              {toc.map((heading) => (
+                <li>
+                  <a
+                    href={`#${heading.slug}`}
+                    class:list={[
+                      '-ms-px block border-s-2 border-transparent text-ink-subtle transition-colors hover:text-ink aria-[current=true]:border-primary aria-[current=true]:font-medium aria-[current=true]:text-primary-text',
+                      heading.depth === 3 ? 'ps-6' : 'ps-3',
+                    ]}
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+      ) : null
+    }
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+</SiteLayout>
+
+<script>
+  import '../scripts/toc';
+</script>

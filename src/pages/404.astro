@@ -1,0 +1,43 @@
+---
+import Footer from '../partials/Footer.astro';
+import Navbar from '../partials/Navbar.astro';
+import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_META, localizedPath, translator } from '../i18n';
+import Base from '../templates/Base.astro';
+
+/**
+ * Not found. Cloudflare Pages serves `404.html` for any path with no file, in either
+ * language, so the message is given in both, the default language first.
+ */
+const language = DEFAULT_LANGUAGE;
+const t = translator(language);
+---
+
+<Base language={language} title={t('notFound.title')} description={t('notFound.body')} noindex>
+  <div class="flex min-h-screen flex-col">
+    <Navbar language={language} languageSwitch={false} />
+    <main class="mx-auto w-full max-w-3xl flex-1 space-y-12 px-4 py-16 text-center">
+      {
+        [DEFAULT_LANGUAGE, ...LANGUAGES.filter((code) => code !== DEFAULT_LANGUAGE)].map((code) => {
+          const tr = translator(code);
+          return (
+            <section lang={LANGUAGE_META[code].htmlLang} dir={LANGUAGE_META[code].dir}>
+              {code === DEFAULT_LANGUAGE ? (
+                <h1 class="text-3xl font-bold tracking-tight">{tr('notFound.title')}</h1>
+              ) : (
+                <h2 class="text-2xl font-bold tracking-tight">{tr('notFound.title')}</h2>
+              )}
+              <p class="mt-3 text-ink-muted">{tr('notFound.body')}</p>
+              <a
+                href={localizedPath('/', code)}
+                class="mt-6 inline-block font-medium text-primary-text underline-offset-4 hover:underline"
+              >
+                {tr('notFound.home')}
+              </a>
+            </section>
+          );
+        })
+      }
+    </main>
+    <Footer language={language} />
+  </div>
+</Base>

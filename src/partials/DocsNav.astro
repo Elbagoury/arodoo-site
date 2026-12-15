@@ -1,0 +1,63 @@
+---
+import { translator, type LanguageCode } from '../i18n';
+import { displayName, docsTree, getEntries, sectionPath, type DocsNode } from '../utils/content';
+
+/**
+ * The docs sidebar: each module is a `<details>` (open when it holds the current page) with
+ * its overview and its pages. The current page is marked `aria-current="page"`.
+ */
+interface Props {
+  language: LanguageCode;
+  current?: string;
+}
+
+const { language, current } = Astro.props;
+const t = translator(language);
+const tree = docsTree(await getEntries('docs', language));
+// The docs live under one folder ("technical"); its children are the modules.
+const modules: DocsNode[] = tree.flatMap((root) => (root.entry ? [root] : root.children));
+const holds = (node: DocsNode): boolean => node.entry?.slug === current || node.children.some(holds);
+const link =
+  'block rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink aria-[current=page]:bg-arodoo-soft aria-[current=page]:font-semibold aria-[current=page]:text-primary-text';
+---
+
+<nav aria-label={t('sections.docs')} class="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+  <a href={sectionPath('docs', language)} class={link} aria-current={current === undefined ? 'page' : undefined}>
+    {t('sections.docs')}
+  </a>
+  <ul class="mt-2 space-y-1">
+    {
+      modules.map((module) => (
+        <li>
+          {module.children.length === 0 ? (
+            <a href={module.entry!.url} class={link} aria-current={module.entry!.slug === current ? 'page' : undefined}>
+              {displayName(module.entry!)}
+            </a>
+          ) : (
+            <details open={holds(module)} class="group">
+              <summary class="flex cursor-pointer items-center justify-between rounded-md px-3 py-1.5 text-sm font-semibold text-ink hover:bg-surface-sunken">
+                {module.entry ? displayName(module.entry) : module.slug}
+              </summary>
+              <ul class="ms-3 mt-1 space-y-0.5 border-s border-border ps-2">
+                {module.entry ? (
+                  <li>
+                    <a href={module.entry.url} class={link} aria-current={module.entry.slug === current ? 'page' : undefined}>
+                      {displayName(module.entry)}
+                    </a>
+                  </li>
+                ) : null}
+                {module.children.filter((child) => child.entry).map((child) => (
+                  <li>
+                    <a href={child.entry!.url} class={link} aria-current={child.entry!.slug === current ? 'page' : undefined}>
+                      {displayName(child.entry!)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>

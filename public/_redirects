@@ -1,0 +1,58 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+#
+# Every page is a real file now, so there is no SPA fallback: an unknown path gets 404.html.
+# The first matching rule wins, so specific rules come before the catch-all.
+
+# The sitemap is now an index (written by @astrojs/sitemap).
+/sitemap.xml        /sitemap-index.xml       301
+
+# The blog became the articles. Pages end in "/" so each old address moves in one hop.
+/blog/rss.en.xml    /en/articles/rss.xml     301
+/blog/rss.xml       /articles/rss.xml        301
+/blog               /articles/               301
+/blog/page/:page    /articles/page/:page/    301
+/blog/:slug         /articles/:slug/         301
+# Anything else under /blog (the images).
+/blog/*             /articles/:splat         301
+
+# The old arodoo.com served Arabic under /ar/ and pages under their old names. Its entries
+# had no .html (that suffix only appears in the offline mirror), so /ar/<section>/<slug> is
+# covered by the splat and /en/<section>/<slug> is unchanged. Specific rules
+# first; Cloudflare Pages then adds the trailing slash itself.
+/ar/zatca           /e-invoicing/            301
+/ar/zatca/          /e-invoicing/            301
+/en/zatca/          /en/e-invoicing/         301
+/ar/demo/           /register/               301
+/en/demo/           /en/register/            301
+/en/zatca           /en/e-invoicing/         301
+/ar/demo            /register/               301
+/en/demo            /en/register/            301
+/ar.html            /                        301
+/en.html            /en/                     301
+/ar/pricing.html    /pricing/                301
+/ar/products.html   /products/               301
+/ar/industries.html /industries/             301
+/ar/docs.html       /docs/                   301
+/ar/glossary.html   /glossary/               301
+/ar/articles.html   /articles/               301
+/ar/tools.html      /tools/                  301
+/ar/partners.html   /partners/               301
+/ar/terms.html      /terms/                  301
+/ar/privacy.html    /privacy/                301
+/en/pricing.html    /en/pricing/             301
+/en/products.html   /en/products/            301
+/en/industries.html /en/industries/          301
+/en/docs.html       /en/docs/                301
+/en/glossary.html   /en/glossary/            301
+/en/articles.html   /en/articles/            301
+/en/tools.html      /en/tools/               301
+/en/partners.html   /en/partners/            301
+/en/terms.html      /en/terms/               301
+/en/privacy.html    /en/privacy/             301
+/ar/zatca.html      /e-invoicing/            301
+/en/zatca.html      /en/e-invoicing/         301
+/ar/demo.html       /register/               301
+/en/demo.html       /en/register/            301
+/ar                 /                        301
+# Arabic sections and entries, e.g. /ar/glossary/أساس-الاستحقاق → /glossary/أساس-الاستحقاق.
+/ar/*               /:splat                  301

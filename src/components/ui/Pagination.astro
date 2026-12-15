@@ -1,0 +1,60 @@
+---
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { translator, type LanguageCode } from '../../i18n';
+import { buttonClass } from './Button';
+
+/**
+ * Page navigation for a paged list.
+ *
+ * Real links: each page has its own URL, so it can be bookmarked, shared and crawled. The
+ * current page is marked with `aria-current="page"`. Nothing renders for a single page.
+ */
+interface Props {
+  page: number;
+  totalPages: number;
+  /** The URL of a page number. */
+  hrefFor: (page: number) => string;
+  /** Accessible name of the navigation landmark. */
+  label: string;
+  language: LanguageCode;
+}
+
+const { page, totalPages, hrefFor, label, language } = Astro.props;
+const t = translator(language);
+const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+---
+
+{
+  totalPages > 1 ? (
+    <nav aria-label={label} class="flex flex-wrap items-center justify-center gap-2">
+      {page > 1 ? (
+        <a href={hrefFor(page - 1)} rel="prev" class={buttonClass({ variant: 'secondary' })}>
+          <ChevronLeft size={16} aria-hidden="true" className="rtl:rotate-180" />
+          {t('common.previous')}
+        </a>
+      ) : null}
+
+      <ul class="flex flex-wrap items-center gap-1">
+        {pages.map((number) => (
+          <li>
+            <a
+              href={hrefFor(number)}
+              aria-current={number === page ? 'page' : undefined}
+              aria-label={t('common.pageLabel', { page: number })}
+              class={`${buttonClass({ variant: number === page ? 'primary' : 'ghost' })} min-w-10 tabular-nums`}
+            >
+              {number}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {page < totalPages ? (
+        <a href={hrefFor(page + 1)} rel="next" class={buttonClass({ variant: 'secondary' })}>
+          {t('common.next')}
+          <ChevronRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+        </a>
+      ) : null}
+    </nav>
+  ) : null
+}

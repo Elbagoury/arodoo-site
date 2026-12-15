@@ -1,0 +1,65 @@
+---
+import { COUNTRIES, HUBS, VIEWBOX } from './arabMapData';
+
+/**
+ * The Arab world as a network (country outlines from Natural Earth, built by
+ * scripts/build-arab-map.mjs): faint borders, one node per country, and arodoo's offices in
+ * Riyadh, Cairo and Alexandria as the only large nodes. Every country is wired to its
+ * nearest office and the offices to each other, with packets flowing along each line like
+ * the integrations timeline. The map is never mirrored; geography has no reading direction.
+ * Pure SVG and CSS (`.arodoo-map-*` in global.css); still under reduced motion.
+ */
+interface Props {
+  class?: string;
+  /** The brand mark (footer, listing headers): no packets or rings, so only the hero moves. */
+  still?: boolean;
+}
+
+const { class: className = '', still = false } = Astro.props;
+
+type Point = readonly [number, number];
+const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const hubs = Object.entries(HUBS) as [keyof typeof HUBS, Point][];
+const nearestHub = (point: Point) => hubs.reduce((best, hub) => (distance(hub[1], point) < distance(best[1], point) ? hub : best))[1];
+
+// A country's node sitting on top of an office would only hide it.
+const nodes = COUNTRIES.map(({ node }) => node).filter((node) => hubs.every(([, hub]) => distance(hub, node) > 35));
+
+/** Each line runs from its source towards an office, so packets always flow into arodoo. */
+const lines: [Point, Point][] = [
+  ...nodes.map((node): [Point, Point] => [node, nearestHub(node)]),
+  [HUBS.alexandria, HUBS.cairo],
+  [HUBS.cairo, HUBS.riyadh],
+  [HUBS.riyadh, HUBS.alexandria],
+];
+const d = ([from, to]: [Point, Point]) => `M${from[0]} ${from[1]}L${to[0]} ${to[1]}`;
+---
+
+<svg
+  aria-hidden="true"
+  data-arab-map
+  class:list={['pointer-events-none', className]}
+  viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`}
+  fill="none"
+>
+  <g class="arodoo-map-borders">{COUNTRIES.map(({ id, d }) => <path data-country={id} d={d} />)}</g>
+  <g class="arodoo-map-lines">{lines.map((line) => <path d={d(line)} />)}</g>
+  {
+    still ? null : (
+      <g class="arodoo-map-packets">
+        {lines.map((line, index) => (
+          <path pathLength="100" style={`--map-delay: ${((index * 0.37) % 3).toFixed(2)}s`} d={d(line)} />
+        ))}
+      </g>
+    )
+  }
+  {nodes.map(([x, y]) => <circle class="arodoo-map-node" cx={x} cy={y} r="6" />)}
+  {
+    hubs.map(([id, [x, y]], index) => (
+      <g data-hub={id}>
+        {still ? null : <circle class="arodoo-map-ring" style={`--map-delay: ${index * 0.8}s`} cx={x} cy={y} r="10" />}
+        <circle class="arodoo-map-hub" cx={x} cy={y} r="10" />
+      </g>
+    ))
+  }
+</svg>

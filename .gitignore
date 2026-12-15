@@ -1,0 +1,23 @@
+# Dependencies, build output and Astro's generated types and content store
+node_modules/
+dist/
+.astro/
+# Wrangler's local state (wrangler pages dev)
+.wrangler/
+
+# Local environment files (may hold settings you do not want published)
+.env
+.env.local
+.env.*.local
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code per-user overrides
+.claude/settings.local.json
+
+# Old site source (read-only input, not shipped) and Python caches
+arodoo_old/
+__pycache__/

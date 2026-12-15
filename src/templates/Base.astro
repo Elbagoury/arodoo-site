@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import { LANGUAGES, LANGUAGE_META, localizedPath, splitLanguage, translator, type LanguageCode } from '../i18n';
+import { SITE_URL } from '../utils/AppConfig';
+import { feedPath } from '../utils/content';
+import { THEME_STORAGE_KEY, applyInitialTheme } from '../utils/theme';
+
+/**
+ * The document every page is rendered into: language and direction, title, description,
+ * canonical and alternate-language links, Open Graph tags and the icons.
+ */
+interface Props {
+  language: LanguageCode;
+  /** The page's own title; the site name is appended. Omit on the home page. */
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  /** Site-relative image for link previews. */
+  image?: string;
+  /** Link the RSS feeds from this page. */
+  feeds?: boolean;
+  /** The page has the article theme: apply the reader's saved choice before the first paint. */
+  themed?: boolean;
+  /**
+   * The page in each language. Defaults to the same path in every language (a fixed page);
+   * a content entry passes only the languages it exists in.
+   */
+  alternates?: Partial<Record<LanguageCode, string>>;
+  /** No canonical or alternate links (the 404 page has no address of its own). */
+  noindex?: boolean;
+  class?: string;
+}
+
+const { language, title, description, type = 'website', image, feeds = false, themed = true, noindex = false } = Astro.props;
+const t = translator(language);
+const meta = LANGUAGE_META[language];
+
+const appName = t('common.appName');
+const documentTitle = title ? `${title} | ${appName}` : `${appName} | ${t('website.brandTagline')}`;
+const pageDescription = description ?? t('website.featuresSubtitle');
+const { path } = splitLanguage(Astro.url.pathname);
+// Arabic slugs: one spelling for every absolute URL, percent-encoded as a browser sends it.
+const absolute = (sitePath: string) => (SITE_URL ? SITE_URL : '') + encodeURI(decodeURI(sitePath));
+const showFeeds = feeds && SITE_URL !== '';
+const alternates: Partial<Record<LanguageCode, string>> =
+  Astro.props.alternates ?? Object.fromEntries(LANGUAGES.map((code) => [code, localizedPath(path, code)]));
+const xDefault = alternates.ar ?? alternates.en;
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {/* The arodoo mark: SVG first, the .ico for browsers that ignore SVG icons, and a touch icon. */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* Browser chrome colour: arodoo-dark, the header. A meta value cannot read a CSS token. */}
+    <meta name="theme-color" content="#002711" />
+    {/* Scripts that enhance the page check for `.js`; without JavaScript nothing is hidden. */}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    {
+      SITE_URL && !noindex ? (
+        <>
+          <link rel="canonical" href={absolute(Astro.url.pathname)} />
+          {LANGUAGES.filter((code) => alternates[code]).map((code) => (
+            <link rel="alternate" hreflang={LANGUAGE_META[code].htmlLang} href={absolute(alternates[code]!)} />
+          ))}
+          {xDefault ? <link rel="alternate" hreflang="x-default" href={absolute(xDefault)} /> : null}
+          <meta property="og:url" content={absolute(Astro.url.pathname)} />
+        </>
+      ) : null
+    }
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={appName} />
+    <meta property="og:title" content={title ?? documentTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      LANGUAGES.filter((code) => code !== language).map((code) => (
+        <meta property="og:locale:alternate" content={LANGUAGE_META[code].ogLocale} />
+      ))
+    }
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    {image ? <meta property="og:image" content={absolute(image)} /> : null}
+    {
+      showFeeds ? (
+        <>
+          <link rel="alternate" type="application/rss+xml" hreflang="ar" title={t('articles.feedArabic')} href={feedPath('ar')} />
+          <link rel="alternate" type="application/rss+xml" hreflang="en" title={t('articles.feedEnglish')} href={feedPath('en')} />
+        </>
+      ) : null
+    }
+    {themed ? <script is:inline set:html={`(${applyInitialTheme.toString()})(${JSON.stringify(THEME_STORAGE_KEY)});`} /> : null}
+  </head>
+  <body class:list={['bg-surface-muted text-ink antialiased', { 'arodoo-themed': themed }, Astro.props.class]}>
+    <slot />
+    <div class="arodoo-cursor-glow" aria-hidden="true"></div>
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

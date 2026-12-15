@@ -1,0 +1,28 @@
+---
+import ArabMap from './home/ArabMap.astro';
+
+/**
+ * The top of a section listing: an eyebrow, the page's only `<h1>`, a lead and an optional
+ * slot for actions (the feed link, a filter), under the Arab map on wider screens: the brand
+ * mark of every listing.
+ */
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+}
+
+const { title, description, eyebrow } = Astro.props;
+---
+
+<div class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+  <div class="max-w-2xl">
+    {eyebrow ? <p class="text-sm font-semibold text-primary-text">{eyebrow}</p> : null}
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h1>
+    <p class="mt-3 text-lg text-ink-muted">{description}</p>
+  </div>
+  <div class:list={['flex-col items-start gap-4 sm:items-end', Astro.slots.has('default') ? 'flex' : 'hidden sm:flex']}>
+    <ArabMap class="hidden w-64 sm:block" still />
+    <slot />
+  </div>
+</div>

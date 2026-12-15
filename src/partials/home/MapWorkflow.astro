@@ -1,0 +1,40 @@
+---
+import { ChartColumnIncreasing, CloudUpload, Database, Workflow } from 'lucide-react';
+import { translator, type LanguageCode } from '../../i18n';
+
+/**
+ * The onboarding path under the hero map, with no box around it: four steps on a hairline,
+ * lit one after another while a packet runs to the next step in the reading direction
+ * (`inset-inline-start`, so it runs right to left in Arabic). Still under reduced motion.
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const steps = [
+  [Database, t('home.workflowStep1')],
+  [CloudUpload, t('home.workflowStep2')],
+  [Workflow, t('home.workflowStep3')],
+  [ChartColumnIncreasing, t('home.workflowStep4')],
+] as const;
+---
+
+<ol class="mt-6 grid grid-cols-4" aria-label={t('home.workflowLabel')} data-workflow>
+  {
+    steps.map(([Icon, label], index) => (
+      <li class="relative flex flex-col items-center gap-2 text-center" style={`--step-delay: ${index * 1.5}s`}>
+        {index < steps.length - 1 ? (
+          <span aria-hidden="true" class="absolute start-[calc(50%+1.75rem)] top-[1.375rem] h-px w-[calc(100%-3.5rem)] bg-border">
+            <span class="arodoo-workflow-packet absolute -top-[3px] h-[7px] w-[7px] rounded-full bg-arodoo-light" />
+          </span>
+        ) : null}
+        <span class="arodoo-workflow-icon flex h-11 w-11 items-center justify-center rounded-full bg-arodoo-soft text-primary-text">
+          <Icon size={20} aria-hidden="true" />
+        </span>
+        <span class="text-xs font-semibold text-ink sm:text-sm">{label}</span>
+      </li>
+    ))
+  }
+</ol>

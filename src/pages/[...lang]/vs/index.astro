@@ -1,0 +1,14 @@
+---
+import { languageFromParam, languageParams, translator } from '../../../i18n';
+import SectionIndex from '../../../partials/SectionIndex.astro';
+
+/** The vs listing: `/vs/` and `/en/vs/`. */
+export function getStaticPaths() {
+  return languageParams();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+---
+
+<SectionIndex section="vs" language={language} more={t('home.learnMore')} />

@@ -1,0 +1,40 @@
+---
+import { LANGUAGES, languageFromParam, translator, DEFAULT_LANGUAGE } from '../../../../i18n';
+import ArticleListing from '../../../../partials/ArticleListing.astro';
+import SiteLayout from '../../../../templates/SiteLayout.astro';
+import { PAGE_SIZE, getEntries, sectionPath } from '../../../../utils/content';
+import { pageCount, paginate } from '../../../../utils/pagination';
+
+/**
+ * Listing pages 2 and later: `/articles/page/N/`. Page 1 is `/articles/` only, so it has one
+ * address. Each language has its own number of pages.
+ */
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    LANGUAGES.map(async (language) => {
+      const total = pageCount((await getEntries('articles', language)).length, PAGE_SIZE);
+      return Array.from({ length: total - 1 }, (_, index) => ({
+        params: { lang: language === DEFAULT_LANGUAGE ? undefined : language, page: String(index + 2) },
+      }));
+    }),
+  );
+  return paths.flat();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+const page = Number(Astro.params.page);
+const listing = paginate(await getEntries('articles', language), page, PAGE_SIZE)!;
+const other = LANGUAGES.find((code) => code !== language)!;
+---
+
+<SiteLayout
+  language={language}
+  title={`${t('sections.articles')} · ${t('common.pageLabel', { page })}`}
+  description={t('sections.articlesDescription')}
+  alternates={{ [language]: sectionPath('articles', language, page) }}
+  switchTo={{ [language]: sectionPath('articles', language, page), [other]: sectionPath('articles', other) }}
+  feeds
+>
+  <ArticleListing listing={listing} language={language} />
+</SiteLayout>

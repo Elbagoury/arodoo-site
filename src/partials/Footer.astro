@@ -1,0 +1,132 @@
+---
+import Logo from '../components/ui/Logo.astro';
+import ArabMap from './home/ArabMap.astro';
+import { localizedPath, translator, type LanguageCode } from '../i18n';
+import { CONTACT_EMAIL } from '../utils/AppConfig';
+import { getEntries, sectionPath } from '../utils/content';
+
+/**
+ * The site footer, after the old arodoo.com: the brand, the addresses and the Arab map, the social accounts,
+ * and three columns (product, resources, company), then the legal links.
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const link = (path: string) => localizedPath(path, language);
+const products = await getEntries('products', language);
+
+const columns = [
+  {
+    title: t('footer.product'),
+    links: [
+      ...products.map((product) => [product.url, product.data.name ?? product.data.title] as const),
+      [link('/pricing/'), t('nav.pricing')] as const,
+    ],
+  },
+  {
+    title: t('footer.resources'),
+    links: [
+      [sectionPath('articles', language), t('sections.articles')],
+      [sectionPath('glossary', language), t('sections.glossary')],
+      [sectionPath('docs', language), t('sections.docs')],
+      [sectionPath('tools', language), t('sections.tools')],
+      [link('/e-invoicing/'), t('nav.eInvoicing')],
+    ] as const,
+  },
+  {
+    title: t('footer.company'),
+    links: [
+      [sectionPath('industries', language), t('nav.industries')],
+      [link('/partners/'), t('nav.partners')],
+      [link('/vs/qoyod/'), t('footer.vsQoyod')],
+      [link('/register/'), t('nav.requestDemo')],
+    ] as const,
+  },
+];
+
+/* The company's own accounts, as listed on the old site. */
+const social = [
+  ['https://x.com/arodoobooks', 'X'],
+  ['https://www.linkedin.com/company/arodoobooks', 'LinkedIn'],
+  ['https://www.instagram.com/arodoobooks', 'Instagram'],
+  ['https://www.youtube.com/@arodoobooks', 'YouTube'],
+] as const;
+---
+
+<footer class="border-t border-border bg-surface">
+  <div class="mx-auto grid max-w-page gap-10 px-4 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+    <div>
+      <a href={link('/')} class="flex items-center gap-2 text-lg font-bold text-brand-text">
+        <Logo height={24} class="text-brand-text" />
+        {t('common.appName')}
+      </a>
+      <p class="mt-3 max-w-xs text-sm text-ink-muted">{t('footer.tagline')}</p>
+      <address class="not-italic">
+        {
+          (['footer.addressRiyadh', 'footer.addressAlexandria'] as const).map((key) => (
+            <p class="mt-2 flex items-center gap-1.5 text-sm text-ink-subtle">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              {t(key)}
+            </p>
+          ))
+        }
+      </address>
+      <ArabMap class="mt-5 w-56 max-w-full" still />
+      {
+        CONTACT_EMAIL !== '' && (
+          <p class="mt-2 text-sm text-ink-subtle" dir="ltr">
+            <a href={`mailto:${CONTACT_EMAIL}`} class="hover:text-primary-text">{CONTACT_EMAIL}</a>
+          </p>
+        )
+      }
+      <p class="mt-6 text-sm font-semibold text-ink">{t('footer.follow')}</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {
+          social.map(([href, label]) => (
+            <li>
+              <a
+                href={href}
+                rel="noopener"
+                class="inline-flex h-9 items-center rounded-full border border-border px-4 text-sm text-ink-muted transition-colors hover:border-primary-border hover:text-primary-text"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      columns.map((column) => (
+        <nav aria-label={column.title}>
+          <p class="text-sm font-semibold text-ink">{column.title}</p>
+          <ul class="mt-4 space-y-2.5">
+            {column.links.map(([href, label]) => (
+              <li>
+                <a href={href} class="text-sm text-ink-muted transition-colors hover:text-primary-text">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="border-t border-border">
+    <div class="mx-auto flex max-w-page flex-col gap-3 px-4 py-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
+      <p class="flex gap-4">
+        <a href={link('/privacy/')} class="hover:text-primary-text">{t('footer.privacy')}</a>
+        <a href={link('/terms/')} class="hover:text-primary-text">{t('footer.terms')}</a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+# Spec Kit hooks for the arodoo website. Dots in `command` become hyphens (speckit.analyze → /speckit-analyze).
+hooks:
+  after_tasks:
+    - extension: speckit
+      command: speckit.analyze
+      description: Check spec.md, plan.md and tasks.md agree before implementing.
+      prompt: Run a consistency check of the new tasks against the spec and plan?
+      optional: true
+
+  after_implement:
+    - extension: project
+      command: test
+      description: Typecheck, unit tests and production build (the definition of done in CLAUDE.md).
+      prompt: Run the typecheck, tests and build for the change.
+      optional: false
+    - extension: project
+      command: gh-pr
+      description: After /test passes and the reviewer agent has passed the diff, commit and open a pull request into main with the test results.
+      prompt: Commit, push and open the PR for this branch.
+      optional: false

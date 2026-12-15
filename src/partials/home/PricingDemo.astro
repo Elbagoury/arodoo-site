@@ -1,0 +1,34 @@
+---
+import { localizedPath, translator, type LanguageCode } from '../../i18n';
+
+/** The pricing teaser and the demo request, side by side. */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+---
+
+<section class="relative overflow-hidden bg-surface py-20 sm:py-24">
+  <div class="relative mx-auto grid max-w-page gap-6 px-4 lg:grid-cols-2">
+    <div class="rounded-xl border border-border bg-surface-muted p-8 sm:p-10" data-reveal data-tilt>
+      <p class="text-sm font-semibold text-primary-text">{t('home.pricingEyebrow')}</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink">{t('home.pricingTitle')}</h2>
+      <p class="mt-4 text-lg text-ink-muted">{t('home.pricingLead', { price: t('home.pricingFrom') })}</p>
+      <a href={localizedPath('/pricing/', language)} class="mt-8 inline-flex h-12 items-center rounded-full border border-primary px-7 font-semibold text-primary-text transition-colors hover:bg-arodoo-soft">
+        {t('home.pricingCta')}
+      </a>
+    </div>
+    <div class="arodoo-gradient-deep relative overflow-hidden rounded-xl p-8 sm:p-10" data-reveal data-tilt style="--reveal-delay: 120ms">
+      <span aria-hidden="true" class="arodoo-dot-grid pointer-events-none absolute inset-0"></span>
+      <div class="relative">
+        <h2 class="text-3xl font-bold tracking-tight">{t('home.demoTitle')}</h2>
+        <p class="mt-4 text-lg text-neutral-100">{t('home.demoLead')}</p>
+        <a href={localizedPath('/register/', language)} class="mt-8 inline-flex h-12 items-center rounded-full bg-white px-7 font-semibold text-arodoo-dark transition-colors hover:bg-arodoo-soft">
+          {t('home.demoCta')}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

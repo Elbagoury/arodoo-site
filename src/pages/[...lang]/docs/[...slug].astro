@@ -1,0 +1,55 @@
+---
+import { translator } from '../../../i18n';
+import DocsNav from '../../../partials/DocsNav.astro';
+import EntryPage from '../../../partials/EntryPage.astro';
+import { displayName, entryPaths, getEntries, type SectionEntry } from '../../../utils/content';
+
+/** One docs page: `/docs/technical/sales/customers/`, with the sidebar and previous/next. */
+export function getStaticPaths() {
+  return entryPaths('docs');
+}
+
+interface Props {
+  entry: SectionEntry<'docs'>;
+}
+
+const { entry } = Astro.props;
+const t = translator(entry.language);
+// Reading order is the sidebar's: depth-first through the tree.
+const pages = await getEntries('docs', entry.language);
+const ordered = [...pages].sort((a, b) => {
+  const key = (slug: string) => {
+    const module = slug.split('/').slice(0, 2).join('/');
+    const owner = pages.find((page) => page.slug === module);
+    return [owner?.data.order ?? 0, slug === module ? -1 : (pages.find((page) => page.slug === slug)?.data.order ?? 0)];
+  };
+  const [am, ap] = key(a.slug);
+  const [bm, bp] = key(b.slug);
+  return am - bm || ap - bp;
+});
+const index = ordered.findIndex((page) => page.slug === entry.slug);
+const previous = ordered[index - 1];
+const next = ordered[index + 1];
+---
+
+<EntryPage entry={entry}>
+  <DocsNav slot="aside" language={entry.language} current={entry.slug} />
+  <nav slot="after" class="mt-16 grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label={t('sections.docs')}>
+    {
+      previous ? (
+        <a href={previous.url} class="rounded-lg border border-border bg-surface p-4 hover:border-primary">
+          <span class="block text-xs text-ink-subtle">{t('content.previousPage')}</span>
+          <span class="mt-1 block font-semibold text-ink">{displayName(previous)}</span>
+        </a>
+      ) : <span />
+    }
+    {
+      next ? (
+        <a href={next.url} class="rounded-lg border border-border bg-surface p-4 text-end hover:border-primary">
+          <span class="block text-xs text-ink-subtle">{t('content.nextPage')}</span>
+          <span class="mt-1 block font-semibold text-ink">{displayName(next)}</span>
+        </a>
+      ) : null
+    }
+  </nav>
+</EntryPage>

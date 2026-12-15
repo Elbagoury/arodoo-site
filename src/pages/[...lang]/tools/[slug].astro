@@ -1,0 +1,29 @@
+---
+import EntryPage from '../../../partials/EntryPage.astro';
+import WaveTable from '../../../partials/WaveTable.astro';
+import { WaveChecker } from '../../../partials/WaveChecker';
+import { entryPaths, type SectionEntry } from '../../../utils/content';
+
+/** One tool: `/tools/<slug>/`. A tool with a `component` mounts its island under the text. */
+export function getStaticPaths() {
+  return entryPaths('tools');
+}
+
+interface Props {
+  entry: SectionEntry<'tools'>;
+}
+
+const { entry } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<EntryPage entry={entry}>
+  {
+    entry.data.component === 'wave-checker' ? (
+      <div slot="after" class="mt-10 space-y-8">
+        <WaveChecker client:load language={entry.language} today={today} />
+        <WaveTable language={entry.language} />
+      </div>
+    ) : null
+  }
+</EntryPage>

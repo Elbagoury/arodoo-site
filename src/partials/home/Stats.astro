@@ -1,0 +1,32 @@
+---
+import { translator, type LanguageCode } from '../../i18n';
+import { getEntries } from '../../utils/content';
+
+/** A strip of numbers that count up as they appear; every figure is counted from the site itself. */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const stats = [
+  [(await getEntries('products', language)).length, t('home.statProducts')],
+  [(await getEntries('industries', language)).length, t('home.statIndustries')],
+  [(await getEntries('glossary', language)).length, t('home.statTerms')],
+  [7, t('home.statTrial')],
+] as const;
+---
+
+<section class="arodoo-gradient-deep relative overflow-hidden" aria-label={t('home.statsLabel')}>
+  <span aria-hidden="true" class="arodoo-dot-grid pointer-events-none absolute inset-0"></span>
+  <dl class="relative mx-auto grid max-w-page grid-cols-2 gap-8 px-4 py-14 text-center lg:grid-cols-4">
+    {
+      stats.map(([value, label], index) => (
+        <div class="flex flex-col-reverse" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+          <dt class="mt-2 text-sm text-neutral-100">{label}</dt>
+          <dd class="text-4xl font-bold tabular-nums sm:text-5xl" data-count>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

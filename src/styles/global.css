@@ -1,0 +1,881 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * IBM Plex Sans Arabic, self-hosted (OFL; files from the DGA package). No third-party
+ * font request, so the typeface is the same offline, behind a firewall, and in tests.
+ */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-Bold.woff2') format('woff2');
+}
+
+/* IBM Plex Sans (Latin, variable weight) for English text; the Arabic face has Latin glyphs
+   too, but the Latin face is what the English pages of the old site used. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSans-Variable.woff2') format('woff2');
+}
+/* The Saudi riyal sign (U+20C1), which no other face here has yet. */
+@font-face {
+  font-family: 'Riyal';
+  font-display: swap;
+  src: url('../assets/fonts/Riyal.woff2') format('woff2');
+  unicode-range: U+20C1;
+}
+
+/*
+ * Typography: IBM Plex Sans Arabic first, then the Latin fallbacks. It covers Arabic and
+ * Latin well enough that a mixed-language line reads as one system. Form controls inherit
+ * the same face (see `@layer base`).
+ */
+:root {
+  --arodoo-font-sans: 'Riyal', 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Noto Sans Arabic', system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/*
+ * Design tokens — exact DGA values.
+ * Rules and roles: .claude/skills/dga-design/SKILL.md. Never write a hex in a component.
+ * Contrast on white: saudi-600 4.75, neutral-500 4.83 (control borders), neutral-600 7.36.
+ */
+:root {
+  /* saudi */
+  --color-saudi-25: #f7fdf9;
+  --color-saudi-50: #f3fcf6;
+  --color-saudi-100: #dff6e7;
+  --color-saudi-200: #b8eacb;
+  --color-saudi-300: #88d8ad;
+  --color-saudi-400: #54c08a;
+  --color-saudi-500: #25935f;
+  --color-saudi-600: #1b8354;
+  --color-saudi-700: #166a45;
+  --color-saudi-800: #14573a;
+  --color-saudi-900: #104631;
+  --color-saudi-950: #092a1e;
+  /* gold */
+  --color-gold-25: #fffef7;
+  --color-gold-50: #fffef2;
+  --color-gold-100: #fffce6;
+  --color-gold-200: #fcf3bd;
+  --color-gold-300: #fae996;
+  --color-gold-400: #f7d54d;
+  --color-gold-500: #f5bd02;
+  --color-gold-600: #dba102;
+  --color-gold-700: #b87b02;
+  --color-gold-800: #945c01;
+  --color-gold-900: #6e3c00;
+  --color-gold-950: #472400;
+  /* lavender */
+  --color-lavender-25: #fefcff;
+  --color-lavender-50: #f9f5fa;
+  --color-lavender-100: #f2e9f5;
+  --color-lavender-200: #e1cce8;
+  --color-lavender-300: #ccadd9;
+  --color-lavender-400: #a57bba;
+  --color-lavender-500: #80519f;
+  --color-lavender-600: #6d428f;
+  --color-lavender-700: #532d75;
+  --color-lavender-800: #3d1d5e;
+  --color-lavender-900: #281047;
+  --color-lavender-950: #16072e;
+  /* neutral */
+  --color-neutral-25: #fcfcfd;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d2d6db;
+  --color-neutral-400: #9da4ae;
+  --color-neutral-500: #6c727e;
+  --color-neutral-600: #4d5761;
+  --color-neutral-700: #384250;
+  --color-neutral-800: #1f2a37;
+  --color-neutral-900: #111927;
+  --color-neutral-950: #0c111b;
+
+  /* Semantic — DGA green/yellow/red/blue: solid = 700, surface = 50, border = 200. */
+  --color-success: #067647;
+  --color-success-surface: #ecfdf3;
+  --color-success-border: #abefc6;
+  --color-warning: #b54707;
+  --color-warning-surface: #fffaeb;
+  --color-warning-border: #fedf89;
+  --color-danger: #b42318;
+  --color-danger-fill: #d92c20;
+  --color-danger-fill-hover: #b42318;
+  --color-danger-fill-active: #912018;
+  --color-danger-surface: #fef3f2;
+  --color-danger-border: #fecdca;
+  --color-info: #175cd3;
+  --color-info-surface: #eff8ff;
+  --color-info-border: #b2ddff;
+
+  /* Surfaces, borders, text — DGA background/border/text roles. */
+  --color-surface: #ffffff;
+  --color-surface-muted: var(--color-neutral-50);
+  --color-surface-sunken: var(--color-neutral-100);
+  --color-surface-inverse: var(--color-saudi-950);
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-500);
+  --color-text: var(--color-neutral-950);
+  --color-text-muted: var(--color-neutral-700);
+  --color-text-subtle: var(--color-neutral-600);
+  --color-text-inverted: #ffffff;
+  --color-scrim: rgb(12 17 27 / 0.6);
+
+  /* Action (DGA button-primary: default 600, hover 700, pressed 800). */
+  --color-primary: var(--color-saudi-600);
+  --color-primary-hover: var(--color-saudi-700);
+  --color-primary-active: var(--color-saudi-800);
+  --color-primary-surface: var(--color-saudi-50);
+  --color-primary-border: var(--color-saudi-200);
+  --color-primary-text: var(--color-saudi-600);
+
+  /* Brand identity (same green, named for shell/navigation use). */
+  --color-brand: var(--color-saudi-600);
+  --color-brand-hover: var(--color-saudi-700);
+  --color-brand-active: var(--color-saudi-800);
+  --color-brand-surface: var(--color-saudi-50);
+  --color-brand-border: var(--color-saudi-200);
+  --color-brand-text: var(--color-saudi-700);
+
+  /* Elevation — DGA shadow scale over #101828. */
+  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(16 24 40 / 0.1), 0 1px 2px 0 rgb(16 24 40 / 0.06);
+  --shadow-md: 0 4px 8px -2px rgb(16 24 40 / 0.1), 0 2px 4px -2px rgb(16 24 40 / 0.06);
+  --shadow-lg: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03);
+  --shadow-xl: 0 20px 24px -4px rgb(16 24 40 / 0.08), 0 8px 8px -4px rgb(16 24 40 / 0.03);
+  --shadow-2xl: 0 24px 48px -12px rgb(16 24 40 / 0.18);
+  --shadow-3xl: 0 32px 64px -12px rgb(16 24 40 / 0.14);
+}
+
+/* English pages lead with the Latin face. */
+:root:lang(en) {
+  --arodoo-font-sans: 'Riyal', 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+/*
+ * The arodoo brand palette, from the old arodoo.com: a deep green identity with a light-green
+ * signal, a soft mint surface, and gold and blue accents for the product family.
+ * Contrast on white: arodoo-green 11.6:1, arodoo-dark 15.9:1; light-green is decoration only.
+ */
+:root {
+  --color-arodoo-green: #004523;
+  --color-arodoo-dark: #002711;
+  --color-arodoo-light: #05c169;
+  --color-arodoo-soft: #cbf1df;
+  --color-arodoo-mist: #f8f9fa;
+  --color-arodoo-line: #eaeded;
+  --color-arodoo-gold: #d4af37;
+  --color-arodoo-blue: #003f88;
+  --color-arodoo-glow: rgb(95 191 132 / 0.45);
+  /* The Arab map (ArabMap.astro): faint borders and lines; offices and packets are the signal. */
+  --color-map-border: var(--color-arodoo-green);
+  --color-map-line: var(--color-arodoo-green);
+  --color-map-node: var(--color-saudi-500);
+  --color-map-hub: var(--color-arodoo-light);
+
+  /* The brand drives the action and identity roles. */
+  --color-primary: var(--color-arodoo-green);
+  --color-primary-hover: var(--color-arodoo-dark);
+  --color-primary-active: var(--color-arodoo-dark);
+  --color-primary-surface: var(--color-arodoo-mist);
+  --color-primary-border: var(--color-arodoo-soft);
+  --color-primary-text: var(--color-arodoo-green);
+  --color-brand: var(--color-arodoo-green);
+  --color-brand-hover: var(--color-arodoo-dark);
+  --color-brand-active: var(--color-arodoo-dark);
+  --color-brand-surface: var(--color-arodoo-soft);
+  --color-brand-border: var(--color-arodoo-soft);
+  --color-brand-text: var(--color-arodoo-green);
+  --color-surface-muted: var(--color-arodoo-mist);
+  --color-surface-inverse: var(--color-arodoo-dark);
+}
+
+@layer base {
+  html {
+    font-family: var(--arodoo-font-sans);
+  }
+
+  body,
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  /* Focus — DGA: 2px solid black outline, offset so it reads on any fill. */
+  :focus-visible {
+    outline: 2px solid var(--color-neutral-950);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Select chevron.
+ *
+ * A mask, not a glyph, so it recolours with the border and cannot fall back to a
+ * hard-coded dark arrow on a dark surface. It is positioned on the *inline-end* edge,
+ * which is what keeps it on the correct side in RTL — a `background-image` arrow with a
+ * physical `right` offset stays on the left in both directions.
+ */
+.arodoo-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5761' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-inline-end: 2.5rem;
+}
+
+[dir='rtl'] .arodoo-select {
+  background-position: left 0.75rem center;
+  padding-inline-end: 0.75rem;
+  padding-inline-start: 2.5rem;
+}
+
+/*
+ * Skip to content.
+ *
+ * Visually hidden until focused, then pinned to the inline-start edge where the spec
+ * puts it. Keyboard users reach the page content in one keystroke instead of tabbing
+ * through the whole header and navigation on every screen.
+ */
+.arodoo-skip-link {
+  /* fixed, not absolute: an absolutely positioned link is placed against the initial
+     containing block, which in RTL pushed it past the viewport edge and gave the site
+     page a few pixels of horizontal scroll. */
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 100;
+  padding-block: 0.75rem;
+  padding-inline: 1.25rem;
+  background-color: var(--color-saudi-700);
+  color: var(--color-text-inverted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-end-end-radius: 0.25rem;
+  transform: translateY(-150%);
+  transition: transform 150ms ease;
+}
+
+.arodoo-skip-link:focus {
+  transform: translateY(0);
+}
+
+/*
+ * DGA brand gradients.
+ *
+ * Plain CSS on the palette variables, so they work whatever Tailwind has compiled.
+ * `brand`  SA-800 → SA-600 at 45°: banners, the navigation brand block, hero cards.
+ * `deep`   SA-950 → SA-600 at 45°: full-width marketing bands and the sign-in panel.
+ * White text on both clears 4.5:1 at every point of the ramp.
+ */
+.arodoo-gradient-brand {
+  background-color: var(--color-saudi-700);
+  background-image: linear-gradient(45deg, var(--color-saudi-800), var(--color-saudi-600));
+  color: var(--color-text-inverted);
+}
+.arodoo-gradient-deep {
+  background-color: var(--color-saudi-900);
+  background-image: linear-gradient(45deg, var(--color-saudi-950), var(--color-saudi-600));
+  color: var(--color-text-inverted);
+}
+/* The DGA documentation canvas: a faint dot grid, used behind marketing bands. */
+.arodoo-dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/*
+ * Dark theme, for the articles.
+ *
+ * `ThemeToggle` sets `data-theme="dark"` on <html> (an inline script in `Base.astro` applies
+ * the saved choice before the first paint). The theme redefines the semantic roles, not
+ * the palette, inside `.arodoo-themed`, so every component that uses `bg-surface`,
+ * `text-ink`, `border-border` and the like turns dark with no dark variant of its own.
+ * Contrast on surface (neutral-900): text 17:1, muted 14:1, subtle 12:1, links (saudi-300)
+ * 10:1, control border 7:1. The site header stays outside it: it is already dark.
+ */
+:root[data-theme='dark'] .arodoo-themed {
+  color-scheme: dark;
+  /* White labels on a fill need 4.5:1, so the dark theme's action green is saudi-600. */
+  --color-primary: var(--color-saudi-600);
+  --color-primary-hover: var(--color-saudi-700);
+  --color-primary-active: var(--color-saudi-800);
+  --color-arodoo-soft: var(--color-saudi-950);
+  --color-map-border: var(--color-saudi-300);
+  --color-map-line: var(--color-saudi-300);
+  --color-map-node: var(--color-saudi-400);
+  /* --color-map-hub stays arodoo-light: the brightest green is the signal on dark too. */
+  --color-arodoo-mist: var(--color-neutral-950);
+  --color-arodoo-line: var(--color-neutral-700);
+  --color-surface: var(--color-neutral-900);
+  --color-surface-muted: var(--color-neutral-950);
+  --color-surface-sunken: var(--color-neutral-800);
+  --color-border: var(--color-neutral-700);
+  --color-border-strong: var(--color-neutral-400);
+  --color-text: var(--color-neutral-50);
+  --color-text-muted: var(--color-neutral-200);
+  --color-text-subtle: var(--color-neutral-300);
+  --color-primary-text: var(--color-saudi-300);
+  --color-primary-surface: var(--color-saudi-950);
+  --color-primary-border: var(--color-saudi-800);
+  --color-brand-text: var(--color-saudi-300);
+  --color-brand-surface: var(--color-saudi-950);
+  --color-brand-border: var(--color-saudi-800);
+}
+
+/* The DGA black focus outline would vanish on a dark surface. */
+:root[data-theme='dark'] .arodoo-themed :focus-visible {
+  outline-color: var(--color-neutral-50);
+}
+
+/* Text fields glow green on focus instead of the black outline (search bars, forms). */
+input:not([type='radio'], [type='checkbox']):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--color-primary) 35%, transparent),
+    0 0 18px color-mix(in srgb, var(--color-primary) 45%, transparent);
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input,
+  select,
+  textarea {
+    transition: none;
+  }
+}
+
+/*
+ * Article typography for rendered Markdown.
+ *
+ * The HTML comes from Markdown, so it carries no classes; these rules give it the site's
+ * scale and tokens. Logical properties only, so lists and quotes sit on the correct side in
+ * Arabic and English. Code is left to right in both.
+ */
+.arodoo-prose {
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.arodoo-prose > * + * {
+  margin-block-start: 1.25em;
+}
+.arodoo-prose h2,
+.arodoo-prose h3,
+.arodoo-prose h4 {
+  color: var(--color-text);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-block-start: 2em;
+}
+.arodoo-prose h2 {
+  font-size: 1.5rem;
+}
+.arodoo-prose h3 {
+  font-size: 1.25rem;
+}
+.arodoo-prose h4 {
+  font-size: 1.0625rem;
+}
+.arodoo-prose strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.arodoo-prose a {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.arodoo-prose ul,
+.arodoo-prose ol {
+  padding-inline-start: 1.5em;
+}
+.arodoo-prose ul {
+  list-style: disc;
+}
+.arodoo-prose ol {
+  list-style: decimal;
+}
+.arodoo-prose li + li {
+  margin-block-start: 0.5em;
+}
+.arodoo-prose blockquote {
+  border-inline-start: 4px solid var(--color-primary-border);
+  padding-inline-start: 1em;
+  color: var(--color-text-subtle);
+}
+.arodoo-prose code {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+  background-color: var(--color-surface-sunken);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.arodoo-prose pre {
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  background-color: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1em;
+  line-height: 1.6;
+}
+.arodoo-prose pre code {
+  background: none;
+  padding: 0;
+}
+.arodoo-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.arodoo-prose hr {
+  border-color: var(--color-border);
+}
+.arodoo-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.arodoo-prose th,
+.arodoo-prose td {
+  border: 1px solid var(--color-border);
+  padding: 0.5em 0.75em;
+  text-align: start;
+}
+.arodoo-prose th {
+  color: var(--color-text);
+  background-color: var(--color-surface-sunken);
+}
+
+/* Latin digits for financial columns keep figures comparable across languages. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Bidi isolation for values that are not Arabic.
+ *
+ * Money, dates, invoice references, SKUs and account codes are LTR data inside an RTL
+ * paragraph. Without this the browser reorders them: "ر.س 1,250.00" renders with the
+ * symbol on the wrong side and a date reads back-to-front. `unicode-bidi: isolate`
+ * gives each value its own directional run, and the markup pairs it with `dir="ltr"`.
+ */
+.arodoo-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Slim scrollbars. */
+* {
+  scrollbar-width: thin;
+}
+
+/*
+ * Motion, from the old arodoo.com and carried further. Everything here is decoration: the
+ * content is complete without it, and `prefers-reduced-motion: reduce` turns all of it off
+ * (see the block at the end, which also shows every line fully drawn).
+ */
+
+/* Cross-document view transitions: a soft cross-fade between pages, the header held still. */
+@view-transition {
+  navigation: auto;
+}
+.arodoo-vt-header {
+  view-transition-name: site-header;
+}
+
+/*
+ * The Arab map (ArabMap.astro). Borders and lines are hairlines at low opacity, as in the
+ * integrations timeline; a packet (a zero-length round-capped dash) runs along each line
+ * into an office, and the offices send out a ring. Lines carry no reading direction: they
+ * always flow into arodoo. Still under reduced motion.
+ */
+.arodoo-map-borders path {
+  stroke: var(--color-map-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: 0.3;
+}
+.arodoo-map-lines path {
+  stroke: var(--color-map-line);
+  stroke-width: 1.5;
+  opacity: 0.35;
+}
+.arodoo-map-packets path {
+  stroke: var(--color-map-hub);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  opacity: 0;
+}
+.arodoo-map-node {
+  fill: var(--color-map-node);
+}
+.arodoo-map-hub,
+.arodoo-map-ring {
+  fill: var(--color-map-hub);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.arodoo-map-hub {
+  filter: drop-shadow(0 0 0.4rem var(--color-arodoo-glow));
+}
+.arodoo-map-ring {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arodoo-map-packets path {
+    animation: arodoo-map-packet 3s ease-in var(--map-delay, 0s) infinite;
+  }
+  .arodoo-map-ring {
+    animation: arodoo-map-ring 2.4s ease-out var(--map-delay, 0s) infinite;
+  }
+}
+@keyframes arodoo-map-packet {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes arodoo-map-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Frosted glass: the surface at partial strength, blurring what is behind it. */
+.arodoo-glass {
+  background-color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  border-color: color-mix(in srgb, var(--color-border) 70%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+/* The business-flow card: one step lit at a time (`data-active`, set by src/scripts/motion.ts). */
+.arodoo-flow-step {
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+.arodoo-flow-step[data-active] {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  transform: translateX(0) scale(1.02);
+}
+.arodoo-flow-step[data-active] .arodoo-flow-icon {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverted);
+}
+.arodoo-flow-icon {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.arodoo-flow-connector {
+  background-image: linear-gradient(to bottom, var(--color-arodoo-light), transparent);
+  background-size: 100% 200%;
+  animation: arodoo-connector 1.5s linear infinite;
+}
+@keyframes arodoo-connector {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 -100%;
+  }
+}
+/* The "Live now" dot. */
+.arodoo-pulse {
+  animation: arodoo-pulse 2s ease-out infinite;
+}
+@keyframes arodoo-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-arodoo-glow);
+  }
+  100% {
+    box-shadow: 0 0 0 0.6rem transparent;
+  }
+}
+/* Floating status chips beside the flow card. */
+.arodoo-chip-float {
+  animation: arodoo-chip-float 5s ease-in-out var(--float-delay, 0s) infinite;
+}
+@keyframes arodoo-chip-float {
+  50% {
+    transform: translateY(-0.55rem);
+  }
+}
+
+/* Integrations: an endless logo track (the list is rendered twice) with faded edges. */
+.arodoo-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.arodoo-marquee-track {
+  animation: arodoo-marquee 40s linear infinite;
+}
+[dir='rtl'] .arodoo-marquee-track {
+  animation-direction: reverse;
+}
+.arodoo-marquee:hover .arodoo-marquee-track,
+.arodoo-marquee:focus-within .arodoo-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes arodoo-marquee {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+/* A data packet travelling down the timeline stem into the hub card. */
+.arodoo-packet {
+  animation: arodoo-packet 2.4s ease-in var(--packet-delay, 0s) infinite;
+}
+@keyframes arodoo-packet {
+  0% {
+    opacity: 0;
+    top: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    top: calc(100% - 0.5rem);
+  }
+}
+
+/*
+ * The workflow under the hero map (MapWorkflow.astro): a 6 s cycle in which each step lights
+ * in turn (`--step-delay`) and a packet runs on to the next one.
+ */
+.arodoo-workflow-packet {
+  opacity: 0;
+  inset-inline-start: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arodoo-workflow-packet {
+    animation: arodoo-workflow-packet 6s ease-in-out var(--step-delay, 0s) infinite;
+  }
+  .arodoo-workflow-icon {
+    animation: arodoo-workflow-step 6s ease-in-out var(--step-delay, 0s) infinite;
+  }
+}
+@keyframes arodoo-workflow-packet {
+  0%,
+  8% {
+    opacity: 0;
+    inset-inline-start: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+    inset-inline-start: calc(100% - 7px);
+  }
+  32%,
+  100% {
+    opacity: 0;
+    inset-inline-start: calc(100% - 7px);
+  }
+}
+@keyframes arodoo-workflow-step {
+  0%,
+  30%,
+  100% {
+    background-color: var(--color-arodoo-soft);
+    color: var(--color-primary-text);
+  }
+  5%,
+  22% {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverted);
+  }
+}
+
+/* Reveal on scroll: `[data-reveal]` fades up when src/scripts/motion.ts marks it visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cards that tilt toward the pointer, with a glow where it is (fine pointers only). */
+[data-tilt] {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 10rem at var(--glow-x) var(--glow-y), var(--color-arodoo-glow), transparent 70%);
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt]:hover {
+    box-shadow: var(--shadow-lg);
+  }
+  [data-tilt]:hover::after {
+    opacity: 0.35;
+  }
+}
+
+/* A soft light that follows the pointer across the page. */
+.arodoo-cursor-glow {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .js .arodoo-cursor-glow {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: radial-gradient(circle 12rem at var(--cursor-x, -999px) var(--cursor-y, -999px), var(--color-arodoo-glow), transparent 72%);
+    opacity: 0.25;
+  }
+}
+
+/* Reading progress along the top of long pages. */
+.arodoo-progress {
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+[dir='rtl'] .arodoo-progress {
+  transform-origin: right;
+}
+
+/* Hidden until a script has made the control work; once it has, the element keeps its own display. */
+html:not(.js) .js-only {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arodoo-flow-connector,
+  .arodoo-pulse,
+  .arodoo-chip-float,
+  .arodoo-marquee-track,
+  .arodoo-packet {
+    animation: none !important;
+  }
+  .arodoo-packet {
+    display: none;
+  }
+  [data-tilt] {
+    transform: none;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* The copy-link button `src/scripts/toc.ts` adds to each heading of a long page. */
+.arodoo-anchor {
+  margin-inline-start: 0.5rem;
+  border-radius: 4px;
+  padding-inline: 0.25rem;
+  color: var(--color-text-subtle);
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.arodoo-prose h2:hover .arodoo-anchor,
+.arodoo-prose h3:hover .arodoo-anchor,
+.arodoo-anchor:focus-visible {
+  opacity: 1;
+}
+.arodoo-prose h2,
+.arodoo-prose h3 {
+  scroll-margin-top: 5rem;
+}
+
+/* An item a filter hid stays hidden whatever display class it carries. */
+[data-filter-text][hidden],
+[data-filter-group][hidden] {
+  display: none !important;
+}

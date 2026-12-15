@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import { translator, type TranslationKey } from '../i18n';
+import ContentLayout from '../templates/ContentLayout.astro';
+import type { Entry } from '../utils/content';
+
+/** A content entry rendered with its section's breadcrumb: an industry, product, tool, comparison or page. */
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const t = translator(entry.language);
+const { Content, headings } = await render(entry.raw as Parameters<typeof render>[0]);
+---
+
+<ContentLayout entry={entry} headings={headings} sectionLabel={t(`sections.${entry.section}` as TranslationKey)}>
+  {Astro.slots.has('aside') ? <slot name="aside" slot="aside" /> : null}
+  <slot name="meta" slot="meta" />
+  <slot name="before" />
+  <Content />
+  <slot name="after" slot="after" />
+</ContentLayout>

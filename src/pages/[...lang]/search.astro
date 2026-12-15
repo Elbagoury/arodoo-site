@@ -1,0 +1,67 @@
+---
+import { SECTIONS } from '../../content.config';
+import { languageFromParam, languageParams, translator, type TranslationKey } from '../../i18n';
+import ListingHeader from '../../partials/ListingHeader.astro';
+import SiteLayout from '../../templates/SiteLayout.astro';
+import { displayName, getEntries } from '../../utils/content';
+
+/**
+ * Search: every entry of the site in this language, on one page, narrowed as you type
+ * (`src/scripts/filter.ts`, which also keeps the query in `?q=`). Static, so there is no
+ * index to download and nothing is sent anywhere; without JavaScript it is a site index.
+ */
+export function getStaticPaths() {
+  return languageParams();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+const groups = (
+  await Promise.all(
+    SECTIONS.map(async (section) => ({ section, entries: await getEntries(section, language) })),
+  )
+).filter((group) => group.entries.length > 0);
+const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+---
+
+<SiteLayout language={language} title={t('search.title')} description={t('search.description')}>
+  <ListingHeader title={t('search.title')} description={t('search.description')} />
+
+  <div class="js-only sticky top-16 z-10 -mx-4 mb-8 bg-surface-muted px-4 py-4">
+    <input
+      type="search"
+      data-filter="site"
+      data-autofocus
+      aria-label={t('search.label')}
+      placeholder={t('search.placeholder')}
+      class="h-14 w-full rounded-full border border-border-strong bg-surface px-6 text-lg text-ink placeholder:text-ink-subtle"
+    />
+    <p class="mt-3 text-sm text-ink-subtle" data-filter-status="site" data-template={t('search.results', { count: '{count}' })} aria-live="polite">
+      {t('search.results', { count: total })}
+    </p>
+  </div>
+  <p class="mb-6 text-ink-muted" data-filter-empty="site" data-template={t('search.noMatches', { query: '{query}' })} hidden></p>
+
+  <div class="space-y-10" data-filter-list="site">
+    {
+      groups.map(({ section, entries }) => (
+        <section data-filter-group="site" aria-labelledby={`search-${section}`}>
+          <h2 id={`search-${section}`} class="text-lg font-bold text-ink">{t(`sections.${section}` as TranslationKey)}</h2>
+          <ul class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+            {entries.map((entry) => (
+              <li data-filter-text={`${displayName(entry)} ${entry.data.title} ${entry.data.description}`}>
+                <a href={entry.url} class="block rounded-md px-2 py-1.5 text-sm text-ink-muted hover:bg-surface-sunken hover:text-primary-text">
+                  {displayName(entry)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</SiteLayout>
+
+<script>
+  import '../../scripts/filter';
+</script>

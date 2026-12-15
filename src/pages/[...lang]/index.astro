@@ -1,0 +1,39 @@
+---
+import { languageFromParam, languageParams, translator } from '../../i18n';
+import Footer from '../../partials/Footer.astro';
+import BusinessFlow from '../../partials/home/BusinessFlow.astro';
+import Hero from '../../partials/home/Hero.astro';
+import Integrations from '../../partials/home/Integrations.astro';
+import PricingDemo from '../../partials/home/PricingDemo.astro';
+import Products from '../../partials/home/Products.astro';
+import Sectors from '../../partials/home/Sectors.astro';
+import Stats from '../../partials/home/Stats.astro';
+import Navbar from '../../partials/Navbar.astro';
+import Base from '../../templates/Base.astro';
+
+/**
+ * The home page: `/` in Arabic and `/en/` in English, in the order of the old arodoo.com:
+ * hero and the Arab map, industries, products, integrations, business flow, numbers, pricing and demo.
+ */
+export function getStaticPaths() {
+  return languageParams();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+---
+
+<Base language={language} description={t('home.lead')}>
+  <a href="#main" class="arodoo-skip-link">{t('common.skipToContent')}</a>
+  <Navbar language={language} />
+  <main id="main" tabindex="-1" class="text-ink">
+    <Hero language={language} />
+    <Sectors language={language} />
+    <Products language={language} />
+    <Integrations language={language} />
+    <BusinessFlow language={language} />
+    <Stats language={language} />
+    <PricingDemo language={language} />
+  </main>
+  <Footer language={language} />
+</Base>

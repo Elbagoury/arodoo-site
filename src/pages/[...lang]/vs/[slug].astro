@@ -1,0 +1,15 @@
+---
+import EntryPage from '../../../partials/EntryPage.astro';
+import { entryPaths, type SectionEntry } from '../../../utils/content';
+
+/** One of the vs: `/vs/<slug>/` and `/en/vs/<slug>/`. */
+export function getStaticPaths() {
+  return entryPaths('vs');
+}
+
+interface Props {
+  entry: SectionEntry<'vs'>;
+}
+---
+
+<EntryPage entry={Astro.props.entry} />

@@ -1,0 +1,44 @@
+---
+import { translator, type LanguageCode } from '../i18n';
+import { formatArticleDate } from '../utils/format';
+import { LAST_REVIEWED, ZATCA_WAVES } from '../utils/zatcaWaves';
+
+/** The announced Phase 2 waves, as a table: always rendered, so it works without JavaScript. */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const sar = (amount: number) => new Intl.NumberFormat('en').format(amount);
+---
+
+<div class="overflow-x-auto rounded-lg border border-border bg-surface">
+  <table class="w-full text-sm">
+    <caption class="p-4 text-start text-ink-muted">
+      {t('wave.tableCaption')} {t('wave.lastReviewed', { date: formatArticleDate(LAST_REVIEWED, language) })}
+    </caption>
+    <thead class="bg-surface-sunken text-ink">
+      <tr>
+        <th scope="col" class="px-4 py-3 text-start font-semibold">{t('wave.colWave')}</th>
+        <th scope="col" class="px-4 py-3 text-start font-semibold">{t('wave.colThreshold')}</th>
+        <th scope="col" class="px-4 py-3 text-start font-semibold">{t('wave.colYears')}</th>
+        <th scope="col" class="px-4 py-3 text-start font-semibold">{t('wave.colDate')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        ZATCA_WAVES.map((wave) => (
+          <tr class="border-t border-border">
+            <th scope="row" class="px-4 py-3 text-start font-semibold text-ink">
+              {wave.grouped ? t('wave.waves', { from: 1, to: 19 }) : t('wave.wave', { n: wave.wave })}
+            </th>
+            <td class="px-4 py-3 tabular-nums text-ink-muted"><span class="arodoo-ltr" dir="ltr">SAR {sar(wave.thresholdSar)}</span></td>
+            <td class="px-4 py-3 tabular-nums text-ink-muted"><span class="arodoo-ltr" dir="ltr">{wave.referenceYears}</span></td>
+            <td class="px-4 py-3 text-ink-muted">{formatArticleDate(wave.date, language)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

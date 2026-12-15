@@ -1,0 +1,46 @@
+---
+import { localizedPath, translator, type LanguageCode } from '../../i18n';
+import ArabMap from './ArabMap.astro';
+import MapWorkflow from './MapWorkflow.astro';
+
+/**
+ * The home hero: the promise and the two actions, beside the Arab map of arodoo's network
+ * with its offices in Riyadh, Cairo and Alexandria, and the
+ * path from a new database to live KPIs under it.
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+---
+
+<section class="relative overflow-hidden bg-surface">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_top,var(--color-arodoo-soft),transparent_70%)] opacity-60"></div>
+
+  <div class="relative mx-auto grid max-w-page items-center gap-12 px-4 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+    <div data-reveal>
+      <p class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-ink-muted">
+        <span class="h-2 w-2 rounded-full bg-arodoo-light" aria-hidden="true"></span>
+        {t('home.eyebrow')}
+      </p>
+      <h1 class="mt-6 text-4xl/[1.35] font-bold tracking-tight text-ink sm:text-5xl/[1.35] lg:text-6xl/[1.35]">{t('home.title')}</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{t('home.lead')}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={localizedPath('/register/', language)} class="inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-semibold text-ink-inverted shadow-md transition-colors hover:bg-primary-hover">
+          {t('nav.startTrial')}
+        </a>
+        <a href={localizedPath('/pricing/', language)} class="inline-flex h-12 items-center rounded-full border border-primary px-7 text-base font-semibold text-primary-text transition-colors hover:bg-arodoo-soft">
+          {t('home.pricingCta')}
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-ink-subtle">{t('home.trialNote')}</p>
+    </div>
+
+    <div class="relative" data-reveal style="--reveal-delay: 150ms">
+      <ArabMap class="w-full lg:-me-24 lg:w-[calc(100%+6rem)] lg:max-w-none" />
+      <MapWorkflow language={language} />
+    </div>
+  </div>
+</section>

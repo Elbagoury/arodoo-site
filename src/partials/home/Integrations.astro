@@ -1,0 +1,62 @@
+---
+import { localizedPath, translator, type LanguageCode } from '../../i18n';
+import SectionHead from './SectionHead.astro';
+
+/**
+ * Integrations: an endless track of partner cards (the list rendered twice; the copy is
+ * hidden from assistive technology), a timeline whose packets flow down into the hub card.
+ * Pauses on hover and focus; still under reduced motion.
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const items = [
+  ['Salla', t('home.integrationSalla'), '/products/integrations/'],
+  ['Zid', t('home.integrationZid'), '/products/integrations/'],
+  ['Moyasar', t('home.integrationMoyasar'), '/products/pay/'],
+  ['Nearpay', t('home.integrationNearpay'), '/products/pay/'],
+  ['ZATCA · Fatoora', t('home.integrationZatca'), '/e-invoicing/'],
+] as const;
+---
+
+<section class="overflow-hidden bg-surface-muted py-20 sm:py-24" aria-labelledby="integrations-heading">
+  <div class="mx-auto max-w-page px-4">
+    <SectionHead id="integrations-heading" eyebrow={t('home.integrationsEyebrow')} title={t('home.integrationsTitle')} lead={t('home.integrationsLead')} />
+  </div>
+
+  <div class="arodoo-marquee mt-12">
+    <ul class="arodoo-marquee-track flex w-max gap-4 px-4">
+      {
+        [false, true].map((copy) =>
+          items.map(([name, body, href]) => (
+            <li aria-hidden={copy ? 'true' : undefined} class="w-72 shrink-0">
+              <a
+                href={localizedPath(href, language)}
+                tabindex={copy ? -1 : undefined}
+                class="block h-full rounded-lg border border-border bg-surface p-5 shadow-xs transition-colors hover:border-primary"
+              >
+                <span class="block text-lg font-bold text-ink" dir="ltr">{name}</span>
+                <span class="mt-2 block text-sm text-ink-muted">{body}</span>
+              </a>
+            </li>
+          )),
+        )
+      }
+    </ul>
+  </div>
+
+  <div class="mx-auto mt-12 max-w-3xl px-4" aria-hidden="true">
+    <div class="relative flex items-center justify-between">
+      <span class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-border"></span>
+      {items.map((_, index) => <span class:list={['relative h-3 w-3 rounded-full border-2 border-arodoo', index % 2 === 0 ? 'bg-arodoo' : 'bg-surface']} />)}
+    </div>
+    <div class="relative mx-auto h-16 w-px bg-border">
+      <span class="arodoo-packet absolute -start-1 h-2 w-2 rounded-full bg-arodoo-light"></span>
+      <span class="arodoo-packet absolute -start-1 h-2 w-2 rounded-full bg-arodoo-light" style="--packet-delay: 1.2s"></span>
+    </div>
+  </div>
+  <p class="mx-auto w-fit rounded-full bg-primary px-6 py-3 text-sm font-semibold text-ink-inverted shadow-lg">{t('home.integrationsHub')}</p>
+</section>

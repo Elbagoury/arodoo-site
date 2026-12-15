@@ -1,0 +1,25 @@
+---
+import { languageFromParam, languageParams, translator } from '../../i18n';
+import EntryPage from '../../partials/EntryPage.astro';
+import WaveTable from '../../partials/WaveTable.astro';
+import { getEntries, entryPath } from '../../utils/content';
+
+/** ZATCA e-invoicing explained (`<lang>/pages/e-invoicing.md`), with the announced waves. */
+export function getStaticPaths() {
+  return languageParams();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+const entry = (await getEntries('pages', language)).find((page) => page.slug === 'e-invoicing')!;
+---
+
+<EntryPage entry={entry}>
+  <section slot="after" class="mt-12" aria-labelledby="waves-heading">
+    <h2 id="waves-heading" class="text-2xl font-bold text-ink">{t('wave.title')}</h2>
+    <div class="mt-6"><WaveTable language={language} /></div>
+    <a href={entryPath('tools', 'zatca-wave-checker', language)} class="mt-6 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-ink-inverted hover:bg-primary-hover">
+      {t('wave.check')}
+    </a>
+  </section>
+</EntryPage>

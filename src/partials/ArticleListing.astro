@@ -1,0 +1,59 @@
+---
+import { Rss } from 'lucide-react';
+import Pagination from '../components/ui/Pagination.astro';
+import { translator, type LanguageCode } from '../i18n';
+import { SITE_URL } from '../utils/AppConfig';
+import { feedPath, sectionPath, type Entry } from '../utils/content';
+import type { Page } from '../utils/pagination';
+import EntryCard from './EntryCard.astro';
+import ListingHeader from './ListingHeader.astro';
+
+/** One page of the article listing, with the feed link and the page navigation. */
+interface Props {
+  listing: Page<Entry>;
+  language: LanguageCode;
+}
+
+const { listing, language } = Astro.props;
+const t = translator(language);
+---
+
+<ListingHeader title={t('sections.articles')} description={t('sections.articlesDescription')}>
+  {
+    SITE_URL !== '' ? (
+      <a href={feedPath(language)} class="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary-text underline-offset-4 hover:underline">
+        <Rss size={16} aria-hidden="true" />
+        {t('articles.feed')}
+      </a>
+    ) : null
+  }
+</ListingHeader>
+
+{
+  listing.items.length === 0 ? (
+    <p class="text-ink-muted">{t('articles.empty')}</p>
+  ) : (
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {listing.items.map((entry, index) => (
+        <li>
+          <EntryCard entry={entry} language={language} index={index} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+{
+  listing.totalPages > 1 ? (
+    <div class="mt-12 space-y-3">
+      <Pagination
+        page={listing.page}
+        totalPages={listing.totalPages}
+        hrefFor={(page) => sectionPath('articles', language, page)}
+        label={t('articles.pagination')}
+        language={language}
+      />
+      <p class="text-center text-sm text-ink-subtle">{t('articles.pageOf', { page: listing.page, total: listing.totalPages })}</p>
+    </div>
+  ) : null
+}

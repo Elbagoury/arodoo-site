@@ -1,0 +1,62 @@
+---
+import { Moon } from 'lucide-react';
+import { translator, type LanguageCode } from '../../i18n';
+
+/**
+ * Dark theme switch, in the site header.
+ *
+ * One toggle button with `aria-pressed`: its name ("Dark theme") stays the same and the
+ * pressed state says whether it is on, so a screen reader never hears a label that
+ * describes the opposite of the current state. Sighted readers see the state in the shape
+ * as well as the colour: the moon is filled when the dark theme is on.
+ *
+ * The theme is `data-theme="dark"` on <html>, remembered in localStorage. `Base.astro`
+ * applies the saved choice before the first paint; this script keeps the button in step.
+ * The button is hidden until the script runs, so without JavaScript there is no dead control.
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const t = translator(Astro.props.language);
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-pressed="false"
+  aria-label={t('articles.darkTheme')}
+  title={t('articles.darkTheme')}
+  class="arodoo-theme-toggle hidden h-11 w-11 items-center justify-center rounded text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink aria-pressed:bg-surface-sunken aria-pressed:text-ink"
+>
+  <Moon size={18} aria-hidden="true" />
+</button>
+
+<script>
+  import { THEME_STORAGE_KEY } from '../../utils/theme';
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    const sync = () => button.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+    sync();
+    // `inline-flex` here, not in the markup: without JavaScript the button stays hidden.
+    button.classList.replace('hidden', 'inline-flex');
+    button.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      if (dark) document.documentElement.dataset.theme = 'dark';
+      else delete document.documentElement.dataset.theme;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, dark ? 'dark' : 'light');
+      } catch {
+        /* storage unavailable (private mode); the theme still applies for this visit */
+      }
+      sync();
+    });
+  }
+</script>
+
+<style>
+  /* The moon is filled while the dark theme is on. */
+  .arodoo-theme-toggle[aria-pressed='true'] :global(svg) {
+    fill: currentColor;
+  }
+</style>

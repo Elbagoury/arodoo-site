@@ -1,0 +1,30 @@
+---
+import { LOGO_PATH, LOGO_RATIO, LOGO_VIEWBOX } from './logo';
+
+interface Props {
+  /** Rendered height in px; the width follows the mark's ratio. */
+  height?: number;
+  class?: string;
+  /**
+   * Accessible name. Omit when the word "arodoo" is already next to the mark, so screen
+   * readers do not announce the name twice; the mark is then decorative.
+   */
+  title?: string;
+}
+
+const { height = 24, class: className = '', title } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={LOGO_VIEWBOX}
+  height={height}
+  width={Math.round(height * LOGO_RATIO)}
+  class:list={['shrink-0', className]}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+>
+  <path fill="currentColor" fill-rule="evenodd" d={LOGO_PATH}></path>
+</svg>

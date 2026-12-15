@@ -1,0 +1,15 @@
+---
+import EntryPage from '../../../partials/EntryPage.astro';
+import { entryPaths, type SectionEntry } from '../../../utils/content';
+
+/** One of the industries: `/industries/<slug>/` and `/en/industries/<slug>/`. */
+export function getStaticPaths() {
+  return entryPaths('industries');
+}
+
+interface Props {
+  entry: SectionEntry<'industries'>;
+}
+---
+
+<EntryPage entry={Astro.props.entry} />

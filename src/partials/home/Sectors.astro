@@ -1,0 +1,24 @@
+---
+import { translator, type LanguageCode } from '../../i18n';
+import { getEntries } from '../../utils/content';
+import EntryCard from '../EntryCard.astro';
+import SectionHead from './SectionHead.astro';
+
+/** The nine industries, as a 3×3 grid of cards. */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const industries = await getEntries('industries', language);
+---
+
+<section class="relative overflow-hidden bg-surface-muted py-20 sm:py-24" aria-labelledby="sectors-heading">
+  <div class="relative mx-auto max-w-page px-4">
+    <SectionHead id="sectors-heading" title={t('home.sectorsTitle')} lead={t('home.sectorsLead')} />
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {industries.map((entry, index) => <li><EntryCard entry={entry} language={language} headingLevel="h3" more={t('home.sectorsMore')} index={index} /></li>)}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import EntryPage from '../../partials/EntryPage.astro';
+import { entryPaths, type SectionEntry } from '../../utils/content';
+
+/** The Markdown pages at the root: `/terms/`, `/privacy/`, `/partners/` (e-invoicing has its own route). */
+export async function getStaticPaths() {
+  return (await entryPaths('pages'))
+    .filter(({ props }) => props.entry.slug !== 'e-invoicing')
+    .map(({ params, props }) => ({ params: { lang: params.lang, page: params.slug }, props }));
+}
+
+interface Props {
+  entry: SectionEntry<'pages'>;
+}
+---
+
+<EntryPage entry={Astro.props.entry} />

@@ -1,0 +1,45 @@
+---
+import { languageFromParam, languageParams, translator } from '../../../i18n';
+import DocsNav from '../../../partials/DocsNav.astro';
+import ListingHeader from '../../../partials/ListingHeader.astro';
+import SiteLayout from '../../../templates/SiteLayout.astro';
+import { displayName, docsTree, getEntries } from '../../../utils/content';
+
+/** The documentation overview: the sidebar and a card per module. */
+export function getStaticPaths() {
+  return languageParams();
+}
+
+const language = languageFromParam(Astro.params.lang);
+const t = translator(language);
+const tree = docsTree(await getEntries('docs', language));
+const modules = tree.flatMap((root) => (root.entry ? [root] : root.children)).filter((node) => node.entry);
+---
+
+<SiteLayout language={language} title={t('sections.docs')} description={t('sections.docsDescription')}>
+  <div class="grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <aside><DocsNav language={language} /></aside>
+    <div>
+      <ListingHeader title={t('sections.docs')} description={t('sections.docsDescription')} />
+      <ul class="grid gap-6 md:grid-cols-2">
+        {
+          modules.map((module, index) => (
+            <li>
+              <article class="relative h-full rounded-lg border border-border bg-surface p-6 shadow-xs" data-reveal data-tilt style={`--reveal-delay: ${index * 60}ms`}>
+                <h2 class="text-lg font-bold text-ink">
+                  <a href={module.entry!.url} class="after:absolute after:inset-0 hover:text-primary-text">
+                    {displayName(module.entry!)}
+                  </a>
+                </h2>
+                <p class="mt-2 line-clamp-2 text-sm text-ink-muted">{module.entry!.data.title}</p>
+                {module.children.length > 0 ? (
+                  <p class="mt-4 text-xs font-medium text-ink-subtle">{t('content.entries', { count: module.children.length })}</p>
+                ) : null}
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</SiteLayout>

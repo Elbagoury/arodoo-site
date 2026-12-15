@@ -1,0 +1,91 @@
+---
+import { BarChart3, Boxes, FileText, ShieldCheck } from 'lucide-react';
+import { translator, type LanguageCode } from '../../i18n';
+import SectionHead from './SectionHead.astro';
+
+/**
+ * The business flow: what happens after one sales invoice, told beside the live card whose
+ * four steps `src/scripts/motion.ts` lights in turn. The card is frosted glass over a soft
+ * brand glow.
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+const steps = [
+  [FileText, t('home.flowStep1'), t('home.flowStep1Body')],
+  [ShieldCheck, t('home.flowStep2'), t('home.flowStep2Body')],
+  [Boxes, t('home.flowStep3'), t('home.flowStep3Body')],
+  [BarChart3, t('home.flowStep4'), t('home.flowStep4Body')],
+] as const;
+const points = [
+  [t('home.flowPoint1'), t('home.flowPoint1Body')],
+  [t('home.flowPoint2'), t('home.flowPoint2Body')],
+  [t('home.flowPoint3'), t('home.flowPoint3Body')],
+] as const;
+---
+
+<section class="relative overflow-hidden bg-surface py-20 sm:py-24" aria-labelledby="flow-heading">
+  <div class="mx-auto max-w-page px-4">
+    <SectionHead id="flow-heading" eyebrow={t('home.flowEyebrow')} title={t('home.flowSectionTitle')} lead={t('home.flowSectionLead')} />
+
+    <div class="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+      <ul class="space-y-6" data-reveal>
+        {
+          points.map(([title, body]) => (
+            <li class="flex gap-4">
+              <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-arodoo-light" aria-hidden="true" />
+              <span>
+                <span class="block text-lg font-semibold text-ink">{title}</span>
+                <span class="mt-1 block leading-relaxed text-ink-muted">{body}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="relative" data-reveal style="--reveal-delay: 150ms">
+        <div aria-hidden="true" class="pointer-events-none absolute -inset-10 bg-[radial-gradient(closest-side,var(--color-arodoo-soft),transparent)]"></div>
+        <div class="arodoo-glass relative rounded-xl border p-6 shadow-2xl" data-flow data-tilt>
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-semibold text-ink-muted">{t('home.flowTitle')}</p>
+            <p class="inline-flex items-center gap-2 rounded-full bg-arodoo-soft px-3 py-1 text-xs font-semibold text-primary-text">
+              <span class="arodoo-pulse h-2 w-2 rounded-full bg-arodoo-light" aria-hidden="true"></span>
+              {t('home.flowLive')}
+            </p>
+          </div>
+          <h3 class="mt-4 text-2xl font-bold text-ink">{t('home.flowHeading')}</h3>
+          <ol class="mt-6">
+            {
+              steps.map(([Icon, title, body], index) => (
+                <li class="relative">
+                  <div class="arodoo-flow-step flex items-start gap-4 rounded-lg p-3" data-flow-step>
+                    <span class="arodoo-flow-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-arodoo-soft text-primary-text">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span class="block font-semibold text-ink">{title}</span>
+                      <span class="block text-sm text-ink-subtle">{body}</span>
+                    </span>
+                  </div>
+                  {index < steps.length - 1 ? (
+                    <span aria-hidden="true" class="arodoo-flow-connector ms-[2.05rem] block h-4 w-0.5 rounded-full bg-arodoo-soft" />
+                  ) : null}
+                </li>
+              ))
+            }
+          </ol>
+          <p class="mt-4 border-t border-border pt-4 text-sm text-ink-subtle">{t('home.flowFooter')}</p>
+        </div>
+        <p class="arodoo-chip-float absolute -top-4 end-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-lg" aria-hidden="true">
+          <span class="h-2 w-2 rounded-full bg-arodoo-light"></span>{t('home.chipCleared')}
+        </p>
+        <p class="arodoo-chip-float absolute -bottom-4 start-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-lg" style="--float-delay: 1.5s" aria-hidden="true">
+          <span class="h-2 w-2 rounded-full bg-arodoo-gold"></span>{t('home.chipStock')}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

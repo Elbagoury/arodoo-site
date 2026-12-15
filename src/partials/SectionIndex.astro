@@ -1,0 +1,35 @@
+---
+import { translator, type LanguageCode, type TranslationKey } from '../i18n';
+import SiteLayout from '../templates/SiteLayout.astro';
+import { getEntries, type Section } from '../utils/content';
+import EntryCard from './EntryCard.astro';
+import ListingHeader from './ListingHeader.astro';
+
+/** A section's listing as a grid of cards: industries, products, tools, comparisons. */
+interface Props {
+  section: Section;
+  language: LanguageCode;
+  /** The cards' call to action. */
+  more?: string;
+}
+
+const { section, language, more } = Astro.props;
+const t = translator(language);
+const title = t(`sections.${section}` as TranslationKey);
+const description = t(`sections.${section}Description` as TranslationKey);
+const entries = await getEntries(section, language);
+---
+
+<SiteLayout language={language} title={title} description={description}>
+  <ListingHeader title={title} description={description} />
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      entries.map((entry, index) => (
+        <li>
+          <EntryCard entry={entry} language={language} more={more} index={index} />
+        </li>
+      ))
+    }
+    <slot />
+  </ul>
+</SiteLayout>

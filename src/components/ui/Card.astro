@@ -1,0 +1,24 @@
+---
+import { CARD_PADDING, cardClass } from './cardStyles';
+
+/**
+ * The standard container: the surface colour (white), DGA card radius (16px), hairline
+ * border, `shadow-xs`.
+ *
+ * The card owns its padding, so no page decides it — that is what keeps two cards on two
+ * pages looking like one product. `md` (24px) is the DGA card padding and the default;
+ * `sm` (16px) for compact tiles; `none` when the content brings its own edges.
+ */
+interface Props {
+  padding?: keyof typeof CARD_PADDING;
+  class?: string;
+  /** The element to render; a card is a `div` unless it is a section of its own. */
+  as?: 'div' | 'section' | 'article';
+}
+
+const { padding = 'md', class: className = '', as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class:list={[cardClass, CARD_PADDING[padding], className]}>
+  <slot />
+</Tag>

@@ -1,0 +1,50 @@
+---
+import { translator, type LanguageCode } from '../i18n';
+import Footer from '../partials/Footer.astro';
+import Navbar from '../partials/Navbar.astro';
+import Base from './Base.astro';
+
+/**
+ * Every page but the home page: the header, the page, the footer.
+ *
+ * `width` is the content column: `page` (80rem) for listings, `reading` (48rem) for text,
+ * `full` when the page lays out its own bands.
+ */
+interface Props {
+  language: LanguageCode;
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: string;
+  /** The page in each language; see `Base.astro`. */
+  alternates?: Partial<Record<LanguageCode, string>>;
+  /** Where the language switch leads, when it differs from `alternates`. */
+  switchTo?: Partial<Record<LanguageCode, string>>;
+  feeds?: boolean;
+  width?: 'page' | 'reading' | 'full';
+}
+
+const { language, width = 'page', switchTo, ...head } = Astro.props;
+const t = translator(language);
+---
+
+<Base language={language} {...head}>
+  <div class="flex min-h-screen flex-col">
+    <a href="#main" class="arodoo-skip-link">{t('common.skipToContent')}</a>
+    <Navbar language={language} alternates={switchTo ?? head.alternates} />
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={[
+        'w-full flex-1',
+        {
+          'mx-auto max-w-page px-4 py-12 sm:py-16': width === 'page',
+          'mx-auto max-w-3xl px-4 py-12 sm:py-16': width === 'reading',
+        },
+      ]}
+    >
+      <slot />
+    </main>
+    <Footer language={language} />
+  </div>
+</Base>

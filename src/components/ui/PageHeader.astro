@@ -1,0 +1,19 @@
+---
+/**
+ * Page header: title on the start edge, stacking on narrow screens.
+ *
+ * The only `<h1>` on a page. `text-xl` bold (20px) is "large text" by the WCAG definition;
+ * a page title is a label for the screen, not a headline, so it stays compact.
+ */
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<div class="mb-3">
+  <h1 class="text-xl font-bold tracking-tight text-ink">{title}</h1>
+  {description ? <p class="mt-1 text-sm text-ink-subtle">{description}</p> : null}
+</div>

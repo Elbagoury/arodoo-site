@@ -1,0 +1,279 @@
+---
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import LanguageSwitcher from '../components/layout/LanguageSwitcher.astro';
+import ThemeToggle from '../components/layout/ThemeToggle.astro';
+import Logo from '../components/ui/Logo.astro';
+import { localizedPath, translator, type LanguageCode } from '../i18n';
+import { getEntries, sectionPath } from '../utils/content';
+
+/**
+ * The site header, after the old arodoo.com: logo, products (a mega menu of the nine
+ * products), industries, pricing, e-invoicing, resources, then search, the theme, the
+ * language and the demo request.
+ *
+ * The menus are native popovers (`popovertarget`), so they open, close on Escape and on an
+ * outside click, and return focus, with no JavaScript. On small screens one "Menu" popover
+ * holds every link.
+ */
+interface Props {
+  language: LanguageCode;
+  /** Off on pages that have no address in the other language (404). */
+  languageSwitch?: boolean;
+  /** Passed to the language switch (see `LanguageSwitcher`). */
+  alternates?: Partial<Record<LanguageCode, string>>;
+}
+
+const { language, languageSwitch = true, alternates } = Astro.props;
+const t = translator(language);
+const link = (path: string) => localizedPath(path, language);
+const products = await getEntries('products', language);
+
+const resources = [
+  [sectionPath('articles', language), t('sections.articles'), t('sections.articlesDescription')],
+  [sectionPath('glossary', language), t('sections.glossary'), t('sections.glossaryDescription')],
+  [sectionPath('docs', language), t('sections.docs'), t('sections.docsDescription')],
+  [sectionPath('tools', language), t('sections.tools'), t('sections.toolsDescription')],
+  [link('/partners/'), t('nav.partners'), t('nav.partnersDescription')],
+] as const;
+const primary = [
+  [sectionPath('industries', language), t('nav.industries')],
+  [link('/pricing/'), t('nav.pricing')],
+  [link('/e-invoicing/'), t('nav.eInvoicing')],
+] as const;
+
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => (current === href || (href !== link('/') && current.startsWith(href)) ? 'page' : undefined);
+const menuLink =
+  'block rounded-md px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-primary-text';
+const topLink =
+  'inline-flex h-10 items-center gap-1 rounded-md px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink aria-[current=page]:text-primary-text';
+---
+
+<header class="arodoo-vt-header sticky top-0 z-40 border-b border-border bg-surface">
+  <div class="mx-auto flex h-16 max-w-page items-center gap-2 px-4">
+    <a href={link('/')} class="me-4 flex items-center gap-2 font-bold tracking-tight text-brand-text">
+      <Logo height={26} class="text-brand-text" />
+      <span class="text-lg">{t('common.appName')}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label={t('nav.label')}>
+      <button type="button" popovertarget="nav-products" class={topLink}>
+        {t('nav.products')}
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      {
+        primary.map(([href, label]) => (
+          <a href={href} class={topLink} aria-current={isCurrent(href)}>
+            {label}
+          </a>
+        ))
+      }
+      <button type="button" popovertarget="nav-resources" class={topLink}>
+        {t('nav.resources')}
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+    </nav>
+
+    <div class="ms-auto flex items-center gap-1">
+      <a
+        href={link('/search/')}
+        class="inline-flex h-11 w-11 items-center justify-center rounded text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink"
+        aria-label={t('nav.search')}
+        title={t('search.shortcut')}
+        data-search-link
+      >
+        <Search size={18} aria-hidden="true" />
+      </a>
+      <ThemeToggle language={language} />
+      {languageSwitch ? <span class="hidden sm:block"><LanguageSwitcher language={language} alternates={alternates} /></span> : null}
+      <a
+        href={link('/register/')}
+        class="ms-1 hidden h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-ink-inverted transition-colors hover:bg-primary-hover sm:inline-flex"
+      >
+        {t('nav.requestDemo')}
+      </a>
+      <button
+        type="button"
+        popovertarget="nav-mobile"
+        class="inline-flex h-11 w-11 items-center justify-center rounded text-ink transition-colors hover:bg-surface-sunken lg:hidden"
+        aria-label={t('nav.menu')}
+      >
+        <Menu size={20} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="nav-products" popover class="arodoo-menu">
+  <div class="mx-auto grid max-w-page gap-2 p-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      products.map((product) => (
+        <a href={product.url} class="group rounded-lg p-4 transition-colors hover:bg-surface-sunken" aria-current={isCurrent(product.url)}>
+          <span class="block font-semibold text-ink group-hover:text-primary-text">{product.data.name ?? product.data.title}</span>
+          {product.data.summary ? <span class="mt-1 block text-sm text-ink-subtle">{product.data.summary}</span> : null}
+        </a>
+      ))
+    }
+    <a href={sectionPath('products', language)} class="rounded-lg p-4 text-sm font-semibold text-primary-text hover:bg-surface-sunken">
+      {t('nav.allProducts')}
+    </a>
+  </div>
+</div>
+
+<div id="nav-resources" popover class="arodoo-menu">
+  <div class="mx-auto grid max-w-page gap-2 p-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      resources.map(([href, label, description]) => (
+        <a href={href} class="group rounded-lg p-4 transition-colors hover:bg-surface-sunken aria-[current=page]:bg-surface-sunken" aria-current={isCurrent(href)}>
+          <span class="block font-semibold text-ink group-hover:text-primary-text group-aria-[current=page]:text-primary-text">{label}</span>
+          <span class="mt-1 block text-sm text-ink-subtle">{description}</span>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<div id="nav-mobile" popover class="arodoo-drawer">
+  <div class="flex items-center justify-between border-b border-border px-4 py-3">
+    <span class="font-bold text-brand-text">{t('common.appName')}</span>
+    <button
+      type="button"
+      popovertarget="nav-mobile"
+      popovertargetaction="hide"
+      class="inline-flex h-11 w-11 items-center justify-center rounded text-ink hover:bg-surface-sunken"
+      aria-label={t('nav.close')}
+    >
+      <X size={20} aria-hidden="true" />
+    </button>
+  </div>
+  <nav class="space-y-6 overflow-y-auto p-4" aria-label={t('nav.label')}>
+    <div>
+      <p class="px-3 text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('nav.products')}</p>
+      <ul class="mt-2">
+        {
+          products.map((product) => (
+            <li>
+              <a href={product.url} class={menuLink} aria-current={isCurrent(product.url)}>
+                {product.data.name ?? product.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <ul>
+      {
+        primary.map(([href, label]) => (
+          <li>
+            <a href={href} class={menuLink} aria-current={isCurrent(href)}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div>
+      <p class="px-3 text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('nav.resources')}</p>
+      <ul class="mt-2">
+        {
+          resources.map(([href, label]) => (
+            <li>
+              <a href={href} class={menuLink} aria-current={isCurrent(href)}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {languageSwitch ? <LanguageSwitcher language={language} alternates={alternates} /> : null}
+    <a
+      href={link('/register/')}
+      class="flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-ink-inverted hover:bg-primary-hover"
+    >
+      {t('nav.requestDemo')}
+    </a>
+  </nav>
+</div>
+
+<script>
+  // "/" opens the search page from anywhere except a text field.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const link = document.querySelector<HTMLAnchorElement>('[data-search-link]');
+    if (!link) return;
+    event.preventDefault();
+    window.location.assign(link.href);
+  });
+</script>
+
+<style is:global>
+  /* The header menus open in the top layer, as a full-width panel under the header. */
+  .arodoo-menu {
+    position: fixed;
+    inset: 4rem 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-xl);
+  }
+  /* The small-screen menu slides in from the inline-end edge. */
+  .arodoo-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    width: min(22rem, 100vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-3xl);
+  }
+  .arodoo-drawer::backdrop,
+  .arodoo-menu::backdrop {
+    background-color: var(--color-scrim);
+  }
+  .arodoo-menu::backdrop {
+    background-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arodoo-drawer,
+    .arodoo-menu {
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        overlay 0.2s allow-discrete,
+        display 0.2s allow-discrete;
+      opacity: 0;
+    }
+    .arodoo-menu {
+      transform: translateY(-0.5rem);
+    }
+    .arodoo-drawer {
+      transform: translateX(100%);
+    }
+    [dir='rtl'] .arodoo-drawer {
+      transform: translateX(-100%);
+    }
+    .arodoo-drawer:popover-open,
+    .arodoo-menu:popover-open {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .arodoo-drawer:popover-open,
+      .arodoo-menu:popover-open {
+        opacity: 0;
+      }
+    }
+  }
+</style>

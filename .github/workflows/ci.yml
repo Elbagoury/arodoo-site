@@ -1,0 +1,46 @@
+# Checks every pull request and every push to main.
+#
+# Deployment is not done here: Cloudflare Pages builds and deploys through its Git
+# integration (production from main, a preview for every other branch). This workflow is
+# the gate that keeps a broken change from being merged.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit and page tests
+        run: npm run test
+
+      - name: Production build
+        run: npm run build
+        env:
+          # A placeholder so the build also writes the sitemap and feeds.
+          VITE_SITE_URL: https://example.com
