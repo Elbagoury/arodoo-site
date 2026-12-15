@@ -1,5 +1,5 @@
 ---
-title: "The accountant usually picks the software. We built arodoo knowing that."
+title: "The accountant usually picks the software. We built Arodoo knowing that."
 description: "What changes in an accountant's week with arodoo, what we commit to with accounting firms, and why there is no formal partner programme."
 translation: "partners"
 ---

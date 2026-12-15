@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ params }) => {
   const articles = (await getEntries('articles', language)).filter((entry) => entry.data.date);
 
   return rss({
-    title: `${t('sections.articles')} · ${t('common.appName')}`,
+    title: `${t('sections.articles')} · ${t('common.appName').replace(/^a/, 'A')}`,
     description: t('sections.articlesDescription'),
     site: SITE_URL + sectionPath('articles', language),
     customData: `<language>${language}</language>`,

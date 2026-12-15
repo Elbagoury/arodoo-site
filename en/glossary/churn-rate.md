@@ -126,7 +126,7 @@ Systematically collect feedback from churned customers to understand the real re
 
  **Generic retention efforts** One-size-fits-all retention campaigns are less effective than personalized approaches based on customer segment, usage patterns, and churn risk factors.
 
-## Streamline your business operations with arodoo
+## Streamline your business operations with Arodoo
 
  **arodoo** is Saudi Arabia's leading cloud accounting solution designed for SMEs and entrepreneurs. Our comprehensive platform handles everything from electronic invoicing and inventory management to advanced financial reporting and team collaboration.
 

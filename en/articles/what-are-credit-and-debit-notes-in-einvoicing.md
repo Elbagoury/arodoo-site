@@ -183,7 +183,7 @@ This occurs when notes are not sent to the Authority within specified deadlines,
 
 This problem can be avoided by implementing an automatic reminder system that alerts employees to deadlines, with automating the sending process whenever possible to ensure compliance with specified deadlines.
 
-## How arodoo Helps You Manage Credit and Debit Notes
+## How Arodoo Helps You Manage Credit and Debit Notes
 
 arodoo provides a comprehensive and advanced solution for managing credit and debit notes that meets all companies' needs in the era of electronic invoicing. arodoo is distinguished by its ability to automatically issue notes with direct and accurate linking to original invoices, ensuring no reference errors occur and saving time and effort for work teams.
 

@@ -1,7 +1,7 @@
 ---
 title: "Payroll paid and posted in one step"
 description: "Employees, payroll, leave and attendance inside arodoo itself. The payroll run posts its journal entry straight to your books, with no file exported and…"
-name: "arodoo HR"
+name: "Arodoo HR"
 summary: "Payroll, leave, attendance, loans, schedules and an employee self-service portal."
 order: 2
 translation: "hr"

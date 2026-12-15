@@ -94,7 +94,7 @@ Skim pricing isn't suitable for every product or market situation. It works best
 
  **Brand perception monitoring:** Survey customers about price-value perception, brand positioning, and purchase intent at different price points to ensure pricing changes don't damage brand equity.
 
-## Optimize your pricing strategy with arodoo
+## Optimize your pricing strategy with Arodoo
 
  **arodoo** helps Saudi businesses track profit margins and pricing performance in real-time. Our cloud accounting platform provides the financial insights you need to execute sophisticated pricing strategies and maximize revenue.
 

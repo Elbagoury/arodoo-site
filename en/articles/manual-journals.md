@@ -33,7 +33,7 @@ Journal entries in arodoo follow the fundamental accounting equation:  **Assets 
 
 This precise balance in the journal book ensures the integrity of the accounting cycle and accuracy of final financial reports.
 
-## Features of Journal Entries in arodoo Accounting Software
+## Features of Journal Entries in Arodoo Accounting Software
 
 arodoo accounting software provides an advanced and integrated system for managing journal entries with comprehensive features for strict financial control:
 
@@ -135,7 +135,7 @@ These closing entries ensure a clean and organized start for the next accounting
 
 Carefully avoid computational errors in journal entries by continuously verifying the balance of debit accounts and credit accounts in each entry. Never mix classifications of assets, liabilities, and capital in the chart of accounts. Ensure recording all financial transactions in the correct accounting period to guarantee report accuracy.
 
-## Integration with arodoo's Automation Features
+## Integration with Arodoo's Automation Features
 
 Use journal entries to complement arodoo's automated invoicing, purchasing, and payment processes rather than replace them. Manual entries are essential for month-end and year-end closing procedures that ensure accurate financial statements and proper preparation of opening balances.
 

@@ -75,6 +75,6 @@ Negative amortization occurs when loan payments don't cover the interest charges
 
 Amortization is a fundamental concept in both lending and accounting that helps spread costs or payments over time in a systematic way. Whether you're paying off a mortgage or accounting for intangible assets, understanding amortization allows you to better plan financially and accurately represent the true cost of borrowing or asset ownership. By recognizing how amortization schedules work and how they affect both loan repayment and financial reporting, individuals and businesses can make more informed decisions about debt management and asset acquisition.
 
-## Master Your Financial Planning with arodoo
+## Master Your Financial Planning with Arodoo
 
 Understanding amortization is just the beginning—managing it effectively is what matters. arodoo cloud accounting software helps you track loan payments, calculate amortization schedules, and manage both tangible and intangible assets with ease. Generate accurate financial reports that reflect the true cost structure of your business. [Start with arodoo](/en/) and take control of your financial future.

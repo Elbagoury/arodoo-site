@@ -97,6 +97,6 @@ This scalability illustrates how variable costs align with production levels, un
 
 Variable costs are a dynamic component of a business's cost structure, directly tied to production and sales activity. By understanding and managing variable costs, businesses can enhance profitability, optimize pricing, and maintain flexibility in their operations. Whether you're running a small startup or a large corporation, keeping a close eye on variable costs is essential for financial success.
 
-## Track All Your Costs with arodoo
+## Track All Your Costs with Arodoo
 
 Managing your business costs effectively requires reliable accounting software. arodoo's cloud platform helps you track all your costs and make informed business decisions. [Try arodoo](/en/) today.

@@ -133,7 +133,7 @@ One important difference between invoice types is their impact on customer's rig
 
 2.  **Simplified tax invoice** usually doesn't qualify customers for tax deduction, may be used for internal accounting purposes only, and doesn't meet tax deduction right requirements due to legal restrictions.
 
-## How arodoo Helps You Manage Invoice Types
+## How Arodoo Helps You Manage Invoice Types
 
 arodoo offers an integrated platform that simplifies electronic invoicing management for all types:
 

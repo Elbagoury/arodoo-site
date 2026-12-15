@@ -26,6 +26,6 @@ While both ARR and MRR measure recurring revenue, they serve different analytica
 
 ARR is widely used across various business functions, including financial planning and analysis, investor relations, and strategic planning. Sales teams use ARR targets to set quotas and measure performance, while customer success teams track ARR expansion and churn to optimize retention strategies. Investors and analysts rely on ARR growth rates to evaluate company valuation and market position. Additionally, ARR serves as a foundation for calculating other important SaaS metrics such as ARR growth rate, customer lifetime value (CLV), and revenue per customer, making it an indispensable metric for subscription-based businesses.
 
-## Track Your ARR with arodoo
+## Track Your ARR with Arodoo
 
 Managing and tracking your Annual Recurring Revenue becomes effortless with the right accounting tools. [arodoo](/en/) offers comprehensive cloud-based accounting solutions designed specifically for Saudi businesses. With features like automated recurring invoice generation, real-time financial reporting, and ZATCA-compliant electronic invoicing, arodoo helps subscription businesses accurately track their ARR and gain valuable insights into their recurring revenue streams. [Try arodoo today](/en/) with a 7-day free trial and experience how easy financial management can be.

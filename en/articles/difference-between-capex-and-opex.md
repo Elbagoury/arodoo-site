@@ -96,6 +96,6 @@ Distinguishing between capital and operating expenditures is not just an account
 
 Understanding this difference helps you plan better for budgets, improve tax performance, manage cash flow intelligently, and present a clearer financial picture to investors and banks. Whether you decide to purchase new equipment or continue renting, knowing the accounting and financial impact of each option will guide you to the best decision for your company.
 
-## Manage Your Expenses Efficiently with arodoo
+## Manage Your Expenses Efficiently with Arodoo
 
 Do you want to track your capital and operating expenditures accurately? arodoo helps you automatically classify expenses, track depreciation, and issue comprehensive financial reports that give you a clear picture of your company's performance. With arodoo, you can make better financial decisions based on accurate and updated data. [Start with arodoo now](/en/)

@@ -89,6 +89,6 @@ This compares the market's valuation to the company's accounting value. A ratio 
 
 Market value represents the real-time consensus of what an asset is worth based on investor sentiment, future expectations, and supply-demand dynamics. Unlike book value, which reflects historical costs and accounting principles, market value captures intangible factors like brand strength, growth potential, and investor confidence. Understanding market value and how it differs from other valuation metrics is essential for making informed investment decisions, whether you're evaluating stocks, real estate, or other assets. By combining market value analysis with fundamental metrics and valuation ratios, investors can better assess whether an asset is fairly priced, overvalued, or represents a potential opportunity.
 
-## Understand Your Business Valuation with arodoo
+## Understand Your Business Valuation with Arodoo
 
 While market value applies to publicly traded companies, understanding your own business's worth starts with solid financial foundations. arodoo cloud accounting software helps you maintain accurate financial records, generate comprehensive reports, and build the strong financial position that drives real business value. Whether you're preparing for investment, sale, or simply want to track your growth, arodoo gives you the financial clarity you need. [Start with arodoo](/en/) and build lasting value.

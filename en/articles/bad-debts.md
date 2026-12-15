@@ -452,7 +452,7 @@ Accounts Receivable Turnover = (Credit Sales ÷ Average Accounts Receivable)
 
 With  **arodoo's cloud accounting system** , you'll get powerful tools to manage your debts effectively and prevent bad debt accumulation. Start your journey toward better financial management today.
 
-### Why Choose arodoo for Bad Debt Management?
+### Why Choose Arodoo for Bad Debt Management?
 
  **arodoo's comprehensive features** include:
 

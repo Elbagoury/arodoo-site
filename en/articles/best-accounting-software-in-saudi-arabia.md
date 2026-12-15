@@ -9,7 +9,7 @@ The Saudi Arabian market offers several robust accounting software solutions tha
 
 Each of these solutions offers different approaches to accounting management, compliance, and business growth. Below, we'll provide detailed information about each platform's features, pricing, user experience, and integration capabilities to help you make an informed decision for your business needs.
 
-## arodoo
+## Arodoo
 
 ### Overview
 

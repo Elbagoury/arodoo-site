@@ -78,11 +78,11 @@ Many Saudi electronics retailers lose money by choosing generic accounting softw
 -  **Compliance issues** risk penalties and audits
 -  **Time waste** on manual data entry instead of selling
 
-## arodoo: The Complete Solution for Saudi Electronics Retailers
+## Arodoo: The Complete Solution for Saudi Electronics Retailers
 
 After analyzing dozens of accounting solutions,  **arodoo appears to be the strongest accounting and cashier application for mobile retailers and wholesale electronics businesses** in Saudi Arabia.
 
-### Why arodoo is the Best Accounting App for Saudi Electronics Retailers
+### Why Arodoo is the Best Accounting App for Saudi Electronics Retailers
 
  **Cloud-Based Flexibility**
 

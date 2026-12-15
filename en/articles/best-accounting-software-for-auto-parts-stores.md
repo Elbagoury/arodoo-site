@@ -25,7 +25,7 @@ In the auto parts trade, returns are natural - a part that didn't fit the car, a
 
 The Zakat, Tax and Customs Authority requires all establishments to issue electronic invoices compliant with its standards. For a wholesaler who issues dozens of invoices daily, the system must be 100% compliant with Phase 2 requirements.
 
-## How Does arodoo Solve These Challenges?
+## How Does Arodoo Solve These Challenges?
 
 ### Comprehensive Auto Parts Inventory System
 
@@ -122,7 +122,7 @@ arodoo is fully cloud-based:
 - No need for servers or technical maintenance
 - Automatic backup of your data
 
-## Why Do Wholesalers Choose arodoo?
+## Why Do Wholesalers Choose Arodoo?
 
  **1. Designed for the Saudi Market:** All features consider local laws and practices
 
@@ -136,7 +136,7 @@ arodoo is fully cloud-based:
 
  **6. Competitive Pricing:** Flexible subscription plans starting from 511 SAR annually
 
-## Start Today with arodoo
+## Start Today with Arodoo
 
 Whether you're a small wholesaler managing one warehouse, or a large distribution company with multiple branches, arodoo is the  **accounting software for auto parts stores** that suits your needs.
 

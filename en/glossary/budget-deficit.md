@@ -68,7 +68,7 @@ The acceptability of deficits often depends on factors such as:
 - The expected timeline for returning to balance
 - The broader economic or market environment
 
-### Manage Your Organization's Budget with arodoo
+### Manage Your Organization's Budget with Arodoo
 
 Understanding and managing budget deficits requires accurate financial tracking and comprehensive budget monitoring. arodoo provides powerful accounting and financial management tools that help organizations track their revenues and expenses, create detailed budgets, and monitor financial performance in real-time. Whether you're managing a business budget or analyzing financial data, arodoo's reporting features and budget management tools ensure you maintain financial clarity and make informed decisions. [Try arodoo today](/en/) and experience professional-grade financial management for your organization.
 

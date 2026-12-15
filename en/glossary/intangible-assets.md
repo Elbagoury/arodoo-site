@@ -95,6 +95,6 @@ Consider a hypothetical tech giant, SoftTech Inc., acquiring a smaller startup, 
 
 Intangible assets represent a critical component of modern business value, often exceeding the worth of physical assets in knowledge-based and technology-driven industries. While they lack physical form, assets like patents, trademarks, and brand reputation provide sustainable competitive advantages and long-term revenue potential. Understanding how to identify, value, and manage intangible assets is essential for investors, managers, and stakeholders seeking to accurately assess a company's true worth and strategic positioning in the marketplace.
 
-## Protect Your Business Assets with arodoo
+## Protect Your Business Assets with Arodoo
 
 Whether tangible or intangible, protecting your business assets starts with proper financial management. arodoo cloud accounting software helps you maintain accurate records of all your assets, track depreciation and amortization, and generate detailed financial reports that reflect your company's true value. Keep your finances organized and compliant with automated tools designed for modern businesses. [Get started with arodoo](/en/) and safeguard your financial future.

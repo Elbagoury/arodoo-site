@@ -105,7 +105,7 @@ Understanding the mechanism for calculating GOSI deductions is not just theoreti
 
 The GOSI system is an investment in your financial future, providing you and your family with protection and security during retirement or when exposed to emergency circumstances. Always review your monthly payslip and verify the accuracy of deductions, and don't hesitate to contact GOSI when you have any inquiry.
 
-## Calculate Your Salaries and Deductions Accurately with arodoo
+## Calculate Your Salaries and Deductions Accurately with Arodoo
 
 Managing payroll and calculating deductions accurately is vital for every establishment. arodoo cloud accounting software helps you:
 

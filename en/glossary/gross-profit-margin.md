@@ -74,6 +74,6 @@ If you want a 50% profit margin, you cannot just markup your product by 50%.
 
 Gross profit margin is a critical indicator of a company's pricing strategy and production efficiency. By measuring how much revenue remains after covering direct production costs, it reveals whether a business model is sustainable and competitive. Understanding the distinction between gross profit margin, net profit margin, and markup is essential for effective pricing decisions and financial planning. Companies with consistently strong gross margins have more flexibility to invest in growth, weather economic downturns, and maintain profitability even when operating expenses increase.
 
-## Maximize Your Profit Margins with arodoo
+## Maximize Your Profit Margins with Arodoo
 
 Understanding and optimizing your gross profit margin starts with accurate cost tracking and revenue management. arodoo cloud accounting software helps you monitor your COGS, track sales performance, and analyze profit margins in real-time. With detailed financial reports and insights, you can make informed pricing decisions that protect your bottom line. [Try arodoo](/en/) and take control of your profitability.

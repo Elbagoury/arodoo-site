@@ -624,7 +624,7 @@ Finishing companies often deal with subcontractors (electricians, plumbers, carp
 -  **Zoho CRM:** Mid-cost solution
 -  **Local Solutions:** Saudi-specific systems
 
-### arodoo Cloud Accounting Software
+### Arodoo Cloud Accounting Software
 
  **Why arodoo is Suitable for Finishing Companies?**
 

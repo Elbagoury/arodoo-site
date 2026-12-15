@@ -69,6 +69,6 @@ Even the best plans can trip up—here's how to keep your segmentation on track:
 -  **Privacy Oversights** : Always get consent to use data and build trust.
 -  **Single-Layer Segments** : Combine types, like behavior and demographics, for richer insights.
 
-## Segment Your Revenue Streams with arodoo
+## Segment Your Revenue Streams with Arodoo
 
 Understanding customer segments requires clear financial visibility into which groups drive the most revenue. arodoo's accounting platform helps track revenue by customer segment to optimize your marketing investments. [Start your 7-day free trial](/en/) to better understand your customer profitability.

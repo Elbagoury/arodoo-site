@@ -159,6 +159,6 @@ Structured integration process, strong project management, and continuous perfor
 
 Transparent communication, expectation management, and relationship preservation with customers, employees, and partners.
 
-### Enhance Your Financial Due Diligence with arodoo
+### Enhance Your Financial Due Diligence with Arodoo
 
 arodoo's cloud accounting platform provides comprehensive financial analysis tools that simplify acquisition due diligence and post-transaction integration monitoring. [Start your 7-day free trial](/en/) to enhance your acquisition decision-making process.

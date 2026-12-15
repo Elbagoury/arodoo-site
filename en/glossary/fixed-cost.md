@@ -78,6 +78,6 @@ This means the business must sell approximately 334 units to cover all costs.
 
 Fixed costs are a cornerstone of financial planning, providing predictability but also posing challenges in times of low revenue. By understanding and managing fixed costs, businesses can make informed decisions about pricing, scaling, and profitability. Whether you're running a small startup or a large corporation, mastering the concept of fixed costs is essential for long-term success.
 
-## Manage Your Fixed Costs with arodoo
+## Manage Your Fixed Costs with Arodoo
 
 Keeping track of your fixed costs and understanding their impact on your business requires reliable accounting software. arodoo's cloud-based platform helps you categorize expenses, monitor fixed costs, and analyze your break-even point with ease. [Try arodoo](/en/) today.

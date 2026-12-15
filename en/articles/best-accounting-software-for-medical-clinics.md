@@ -31,7 +31,7 @@ Large medical centers include multiple departments (clinics, laboratories, radio
 
 With the implementation of the e-invoicing system in Saudi Arabia, medical clinics must issue electronic invoices compliant with ZATCA requirements, handle both invoice types (tax and simplified), include QR codes, and maintain electronic records for the specified period.
 
-## How Does arodoo Solve These Challenges?
+## How Does Arodoo Solve These Challenges?
 
 ### 1. Integrated Electronic Invoicing System Compliant with ZATCA
 
@@ -81,7 +81,7 @@ arodoo provides an integrated POS system that can be used in patient reception, 
 
 Through custom templates, clinics can design invoices bearing the clinic's visual identity, add the medical center logo, customize invoice design according to service type, and print professional documents reflecting the clinic's status.
 
-## Why Medical Clinics Choose arodoo
+## Why Medical Clinics Choose Arodoo
 
 ✅  **Saudi Company with Local Expertise** : A Saudi product designed in Riyadh with deep understanding of the Saudi market and its requirements, and full compliance with local regulations and laws.
 
@@ -93,7 +93,7 @@ Through custom templates, clinics can design invoices bearing the clinic's visua
 
 ✅  **Security and Reliability** : Automatic backup of all your data, advanced protection for sensitive financial information, and full compliance with privacy and data protection requirements.
 
-## Get Started with arodoo Today
+## Get Started with Arodoo Today
 
 If you manage a private clinic, medical complex, or health center in Saudi Arabia and are looking for an accounting system that combines power and ease, arodoo is the optimal solution for you. Don't let accounting complexities distract you from your core work of serving patients and providing healthcare.
 

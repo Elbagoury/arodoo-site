@@ -29,7 +29,7 @@ Payroll management in creative agencies isn't simple - there are base salaries, 
 
 With the implementation of mandatory e-invoicing in Saudi Arabia, agencies are now required to issue invoices compliant with ZATCA requirements, especially in business-to-business (B2B) transactions. Non-compliance means fines and legal complications.
 
-## How Does arodoo Solve These Challenges?
+## How Does Arodoo Solve These Challenges?
 
 arodoo is not just a traditional accounting system - it's a comprehensive system designed to understand the nature of marketing and advertising agency work:
 
@@ -75,7 +75,7 @@ arodoo is a 100% cloud system, meaning your team can access financial data from 
 
 Every update happens instantly on all devices, with no need to install software or buy servers. All you need is an internet connection and a browser.
 
-## Why Choose arodoo?
+## Why Choose Arodoo?
 
 ✅  **Designed for the Saudi Market** : 100% compliant with ZATCA systems and e-invoicing
 

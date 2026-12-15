@@ -30,7 +30,7 @@ There is only one type of purchasing pricing policy:
    -  **Discount Value** : This is the unit price discount to be applied. It will be applied as a fixed currency amount discount to the product's original price.
    -  **Actual Price** : This is the final unit price after applying the discount percentage or discount value. It is calculated automatically based on the original price and the discount.
 
-## Documents in arodoo that implement pricing policies
+## Documents in Arodoo that implement pricing policies
 
 1.  **Purchase Orders** : Purchase orders respect pricing policies when adding products to the order.
 2.  **Purchasing Invoices** : Purchasing invoices respect pricing policies when adding products to the invoice.

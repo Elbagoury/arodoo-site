@@ -62,7 +62,7 @@ Ensure the VAT amount stated in the invoice is correct.
 - Invoice doesn't contain your VAT number
 -  **Result:** Request a complete standard tax invoice
 
-## How arodoo Helps You?
+## How Arodoo Helps You?
 
 With  **arodoo** , you won't need to worry about invoice details:
 

@@ -185,11 +185,11 @@ These firms constitute the largest part of accounting firms in the Saudi market 
 -  **VAT Compliance Review:** 20,000 - 80,000 SAR annually
 -  **Representation in VAT Cases:** 5,000 - 25,000 SAR per case
 
-## arodoo: The Digital Alternative to Traditional Accounting Firms
+## Arodoo: The Digital Alternative to Traditional Accounting Firms
 
 With the digital transformation taking place in the Kingdom, cloud-based accounting solutions like arodoo have emerged to provide a modern and cost-effective alternative for small and medium enterprises.
 
-### Advantages of Using arodoo Compared to Traditional Firms:
+### Advantages of Using Arodoo Compared to Traditional Firms:
 
 1.  **Much Lower Cost:** Simple monthly subscription compared to high fees of traditional firms.
 2.  **Time Saving:** Instant report generation compared to long waiting periods with accounting firms.
@@ -197,7 +197,7 @@ With the digital transformation taking place in the Kingdom, cloud-based account
 4.  **Integration with Point of Sale:** arodoo provides an integrated system for accounting and point of sale (cashier), making it a comprehensive solution.
 5.  **Automatic Compliance:** Automatic updates to comply with the latest requirements of the Zakat, Tax and Customs Authority.
 
-### When to Choose arodoo Instead of Traditional Accounting Firms?
+### When to Choose Arodoo Instead of Traditional Accounting Firms?
 
 arodoo is particularly suitable for:
 

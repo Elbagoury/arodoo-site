@@ -85,6 +85,6 @@ For businesses, tools like cost-benefit analysis or decision trees can help quan
 
 Opportunity cost is the invisible thread running through every decision we make. By understanding and evaluating what we give up when we choose one path over another, we can make smarter, more intentional decisions. Whether you're budgeting your money, managing your time, or planning a business strategy, opportunity cost serves as a reminder that every choice has a trade-off—and recognizing those trade-offs is the key to making the most of our limited resources.
 
-## Make Better Financial Decisions with arodoo
+## Make Better Financial Decisions with Arodoo
 
 Understanding opportunity costs is crucial for optimal resource allocation, but evaluating financial alternatives can be complex without the right tools. arodoo's accounting platform provides the financial insights and analysis capabilities you need to make informed decisions about resource allocation. With real-time tracking and profitability analysis, you can clearly see the impact of different choices and minimize opportunity costs. [Start making smarter financial decisions with arodoo today](/en/) and maximize your business potential!

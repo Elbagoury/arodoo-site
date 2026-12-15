@@ -1,7 +1,7 @@
 ---
 title: "The procedures you currently run over WhatsApp"
 description: "A request is raised, reviewed, approved, then carried out. arodoo Workflows writes that path into the system instead of leaving it in people’s heads."
-name: "arodoo Workflows"
+name: "Arodoo Workflows"
 summary: "Approval paths and internal procedures, wired into the rest of arodoo."
 order: 6
 translation: "workflows"

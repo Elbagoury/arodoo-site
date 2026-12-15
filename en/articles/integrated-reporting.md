@@ -95,6 +95,6 @@ Best practices include: involving senior management, using documented and audite
 
 Integrated reporting represents a qualitative shift in how companies disclose their performance, integrating financial and non-financial dimensions to provide a comprehensive picture of value creation. In Saudi Arabia, this approach aligns with Vision 2030 to enhance transparency and sustainability. If you manage a company or work in financial reporting, it is recommended to study the IIRC framework and consult experts to prepare an integrated report that enhances stakeholder confidence and supports your business growth.
 
-## Achieve Excellence in Financial Reporting with arodoo
+## Achieve Excellence in Financial Reporting with Arodoo
 
 Integrated reporting requires accurate and reliable financial data as a strong foundation. arodoo's platform provides you with advanced accounting tools to prepare financial data accurately, with comprehensive reports and financial analytics that support your journey toward integrated reporting. Benefit from arodoo's solutions that comply with Saudi and international standards. [Discover how to get started with arodoo](/en/) .

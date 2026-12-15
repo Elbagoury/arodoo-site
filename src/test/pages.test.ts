@@ -140,7 +140,7 @@ describe('home page', () => {
     expect(order.map((title) => headings.indexOf(title))).toEqual([...order.map((title) => headings.indexOf(title))].sort((a, b) => a - b));
     expect(order.every((title) => headings.includes(title))).toBe(true);
     expect(href(screen.getByRole('link', { name: 'Legal offices' }))).toBe('/en/industries/legal-offices/');
-    expect(href(screen.getAllByRole('link', { name: 'arodoo Core' })[0]!)).toBe('/en/products/core/');
+    expect(href(screen.getAllByRole('link', { name: 'Arodoo Core' })[0]!)).toBe('/en/products/core/');
   });
 
   test('lists the apps, each linking to its product, with a switch to imagine life without arodoo', async () => {
@@ -201,9 +201,9 @@ describe('articles', () => {
   test('the listing links each article in the page language', async () => {
     const { document, screen } = await visit(ArticleListing, '/en/articles/');
 
-    expect(document.title).toBe('Articles | arodoo');
+    expect(document.title).toBe('Articles | Arodoo');
     expect(screen.getByRole('heading', { level: 1, name: 'Articles' })).toBeTruthy();
-    expect(href(screen.getByRole('link', { name: 'Welcome to arodoo articles' }))).toBe('/en/articles/welcome/');
+    expect(href(screen.getByRole('link', { name: 'Welcome to Arodoo articles' }))).toBe('/en/articles/welcome/');
   });
 
   test('an article shows its title, date, contents and body', async () => {

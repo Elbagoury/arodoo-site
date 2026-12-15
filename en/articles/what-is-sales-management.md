@@ -89,6 +89,6 @@ Absolutely, even small businesses benefit from applying professional sales manag
 
 Sales management is not an option, but a necessity for any company seeking growth in a competitive market. Through careful planning, effective leadership, and use of technology, the sales team can be transformed into a driving force for profits and sustainability. If you're a manager or business owner, start today by reviewing your sales processes and applying these principles. Success in sales begins with one well-thought-out step!
 
-## arodoo - Your Partner in Success
+## Arodoo - Your Partner in Success
 
 If you're looking for software to help you manage your sales and accounting easily,  **arodoo** is the perfect solution for you. A Saudi software that's easy to use, providing electronic invoicing, sales and inventory tracking, and clear reports to help you make better decisions. [Try arodoo today](/en/) and get 7 days free trial with technical support available all the time.

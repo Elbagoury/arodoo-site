@@ -75,6 +75,6 @@ Controlling "Selling, General, and Administrative" expenses is the primary way m
 
 Operating profit margin is a powerful indicator of how efficiently a company manages its core business operations. By focusing on earnings before interest and taxes, it strips away financial structure and one-time events to reveal the true operational health of a business. A strong and consistent operating margin suggests effective cost management, pricing power, and operational efficiency. When analyzed alongside gross and net margins, it provides crucial insights into where a company generates value and where it faces challenges, making it an essential metric for investors, managers, and stakeholders evaluating business performance.
 
-## Optimize Your Operating Efficiency with arodoo
+## Optimize Your Operating Efficiency with Arodoo
 
 Understanding your operating profit margin requires precise tracking of revenues and expenses. arodoo cloud accounting software categorizes all your costs automatically, generates detailed profit and loss statements, and helps you identify areas where you can improve efficiency. With clear visibility into your operating performance, you can make strategic decisions that boost your bottom line. [Start optimizing with arodoo](/en/) today.

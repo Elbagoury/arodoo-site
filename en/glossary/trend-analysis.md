@@ -79,6 +79,6 @@ Consider an investor watching Company XYZ, which is currently trading at $50.
 
 Trend analysis provides traders and investors with a systematic approach to understanding market direction and timing their entry and exit points. By identifying patterns in price movements and recognizing whether the market is in an uptrend, downtrend, or consolidation phase, investors can make more informed decisions. While trend analysis offers valuable insights through historical data and chart patterns, it works best when combined with fundamental analysis and an awareness of broader market conditions to create a comprehensive investment strategy.
 
-## Simplify Your Financial Management with arodoo
+## Simplify Your Financial Management with Arodoo
 
 arodoo is a cloud accounting software designed to help businesses manage their finances efficiently. From invoicing and expense tracking to inventory management and financial reporting, arodoo provides the tools you need to keep your business organized and compliant. Our user-friendly platform makes accounting simple, so you can focus on growing your business. [Try arodoo today](/en/) and experience hassle-free accounting.

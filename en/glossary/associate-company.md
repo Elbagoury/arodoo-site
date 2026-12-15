@@ -48,6 +48,6 @@ A subsidiary is a company in which another entity, the parent, owns more than 50
 
 Associate companies play a vital role in modern business, offering a balance of influence and independence. By holding significant but non-controlling stakes, companies can foster strategic partnerships, diversify risks, and enhance financial performance. However, these relationships require careful management and robust accounting practices to maximize value and mitigate challenges. Understanding the dynamics of associate companies, especially in contrast to subsidiaries, empowers stakeholders to navigate complex corporate ecosystems effectively.
 
-## Manage Your Business with arodoo
+## Manage Your Business with Arodoo
 
 Whether you're managing associate companies or complex corporate structures, arodoo's cloud-based accounting software helps you maintain clear financial records and stay compliant. [Try arodoo](/en/) today.

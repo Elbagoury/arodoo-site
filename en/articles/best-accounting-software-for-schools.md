@@ -27,7 +27,7 @@ The Ministry of Education requires private schools to submit detailed annual fin
 
 With the mandatory implementation of the e-invoicing system for schools by the Zakat, Tax and Customs Authority (ZATCA), schools are now required to issue electronic invoices compliant with specified technical standards. Non-compliance with these regulations exposes the school to significant financial penalties and legal problems that may affect its reputation and operational license.
 
-## How Does arodoo Solve These Challenges?
+## How Does Arodoo Solve These Challenges?
 
 ### A Comprehensive System for School Financial Management
 
@@ -66,7 +66,7 @@ arodoo provides a comprehensive set of ready financial reports that meet your op
 
 These reports are ready for printing and presentation in board meetings, and can be exported in different formats (PDF, Excel) for submission to regulatory authorities or investors.
 
-## Why Choose arodoo for Your School?
+## Why Choose Arodoo for Your School?
 
 ### Cloud-Based and Available Anytime, Anywhere
 
@@ -84,7 +84,7 @@ arodoo's support team is available to assist you at any time. We speak Arabic an
 
 We offer flexible packages that suit your school size and budget, with the ability to upgrade as your educational institution grows. There are no hidden costs or surprise additional fees.
 
-## Start Now with arodoo
+## Start Now with Arodoo
 
 If you manage a private school, kindergarten, or educational institute in the Kingdom of Saudi Arabia and are looking for a reliable school accounting software that is compliant with Saudi regulations, arodoo is the optimal solution for you.
 

@@ -79,6 +79,6 @@ Consider a mid-sized logistics company, FastShip Inc., that is struggling with d
 
 Benchmarking is a powerful strategic tool that enables organizations to measure their performance against industry leaders and best practices. By systematically identifying performance gaps and understanding what makes top performers successful, businesses can set realistic improvement targets and implement proven strategies. When combined with internal KPI tracking and a commitment to continuous improvement, benchmarking becomes an essential driver of competitive advantage and operational excellence.
 
-## Track Your Performance with arodoo
+## Track Your Performance with Arodoo
 
 Want to benchmark your financial performance against industry standards? arodoo cloud accounting software gives you clear, real-time insights into your business metrics. With comprehensive financial reports and analytics at your fingertips, you can easily identify areas for improvement and track your progress over time. Stop guessing where you stand—get the data you need to compete. [Start with arodoo](/en/) and take control of your financial performance.

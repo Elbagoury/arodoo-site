@@ -65,6 +65,6 @@ While behavioral finance offers valuable insights, it is not without critics. So
 
 Behavioral finance bridges the gap between human psychology and financial decision-making, offering a more realistic view of how markets operate. By acknowledging that investors are influenced by emotions and biases, individuals and professionals can make more informed choices and design strategies to mitigate irrational behavior. As markets continue to evolve, behavioral finance will remain a critical tool for understanding and navigating the complexities of investing.
 
-## Make Better Financial Decisions with arodoo
+## Make Better Financial Decisions with Arodoo
 
 Understanding behavioral biases is just the first step—having clear financial visibility is what enables you to act on that knowledge. arodoo is a Saudi cloud-based accounting platform designed to help SMEs gain financial clarity and make informed business decisions. With real-time reporting, electronic invoicing (ZATCA-ready), and inventory management, arodoo empowers you to stay on track and focus on growth. [Try arodoo today](/en/) and experience the difference financial clarity makes.

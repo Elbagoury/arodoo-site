@@ -94,7 +94,7 @@ The purification process is carried out by following specific steps, often with 
 -  **Document the Process** : Keep a record of purification operations to ensure transparency and compliance
 -  **Organized Donation** : Direct purification amounts to reliable charitable organizations instead of keeping them
 
-## Streamline Your Business Management with arodoo
+## Streamline Your Business Management with Arodoo
 
 Successful investment requires precise financial management and continuous monitoring of profits and returns. arodoo provides an integrated cloud accounting system that helps entrepreneurs and small to medium enterprises organize their financial operations in compliance with ZATCA requirements. With arodoo, you can accurately track your investments and profits, issue electronic invoices, and manage your financial reports easily and securely. Whether you need to document purification processes or monitor Sharia-compliant investments, arodoo provides the right tools to efficiently manage your business. [Start your free trial now](/en/) and discover how smart financial management can support your business growth.
 

@@ -35,7 +35,7 @@ The clinic may receive income from initial consultations, treatment procedures, 
 
 The Fatoora system requires all establishments, including dental clinics, to issue electronic invoices compliant with specified technical specifications. This includes invoices issued to individual patients, insurance companies, and corporate accounts. Non-compliance with these requirements may expose the clinic to significant financial penalties.
 
-## arodoo: The Integrated Accounting Solution for Dental Clinics
+## Arodoo: The Integrated Accounting Solution for Dental Clinics
 
 arodoo cloud accounting software provides integrated and specialized solutions for all financial challenges facing dental clinics and centers in the Kingdom. arodoo is not just a general accounting software, but a comprehensive financial management system designed to meet the needs of medical and service establishments in Saudi Arabia.
 
@@ -77,7 +77,7 @@ Because arodoo is a cloud accounting system, you can access it from anywhere at 
 
 arodoo supports multiple users and permission management. You can create accounts for your administrative employees and specify what each can do in the system. For example, a receptionist can only issue invoices without accessing financial reports, while an accountant can access all financial data and prepare reports. This ensures your financial data security and prevents any manipulation or unintended errors.
 
-## Why Choose arodoo for Your Clinic?
+## Why Choose Arodoo for Your Clinic?
 
 ✅  **Designed for the Saudi Market** : The software is fully developed in the Kingdom and 100% compliant with local regulations
 

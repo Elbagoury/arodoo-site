@@ -102,7 +102,7 @@ arodoo reserves the right to report any illegal activities to the appropriate au
 - You may choose to terminate your subscription at any time. Your access to the service will continue until the end of your paid billing period, and no refunds would be issued.
 - All applicable subscription costs must be paid up to and including the day of termination.
 
-### Termination by arodoo
+### Termination by Arodoo
 
 arodoo may choose to terminate your subscription at any time by providing you with 30 days notice in advance, and reasonable means to retreive your data. arodoo may also terminate or suspend your subscription or access to all or any data immediately if:
 

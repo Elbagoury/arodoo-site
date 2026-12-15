@@ -35,7 +35,7 @@ Engineering offices invest in expensive equipment such as surveying and measurin
 
 With ZATCA's implementation of e-invoicing requirements, all engineering offices must now issue electronic invoices compliant with Fatoora standards, whether for private sector clients (B2B) or government entities (B2G). Non-compliance with these requirements may expose the office to significant fines.
 
-## How Does arodoo Solve These Accounting Challenges?
+## How Does Arodoo Solve These Accounting Challenges?
 
 arodoo is a Saudi cloud accounting system specifically designed to serve small and medium enterprises, offering a comprehensive set of features that meet the needs of engineering offices and consulting firms.
 
@@ -91,7 +91,7 @@ arodoo provides advanced  **periodic and annual reports** that enable you to mon
 
 These reports help you understand the financial health of your engineering office, identify the most profitable projects, and plan for future growth based on accurate and reliable data.
 
-## Try arodoo Free Today
+## Try Arodoo Free Today
 
 Don't let accounting challenges hinder the growth of your engineering office. Whether you manage an engineering consulting office, architectural design firm, or engineering supervision office, arodoo is the ideal solution for professional financial management that matches your ambitions.
 

@@ -73,7 +73,7 @@ Individuals can use CAGR to estimate the future value of savings or retirement a
 
 A higher CAGR indicates stronger growth, but it should not be the sole factor in decision-making. For instance, an investment with a high CAGR but extreme volatility may be riskier than one with a lower CAGR but steadier returns. Always consider CAGR alongside other metrics like risk, liquidity, and market conditions.
 
-### Streamline Your Financial Management with arodoo
+### Streamline Your Financial Management with Arodoo
 
 Managing your business finances effectively requires the right tools and insights. arodoo offers comprehensive accounting and financial management solutions designed to help businesses of all sizes maintain accurate records, generate detailed reports, and make informed decisions. [Try arodoo today](/en/) and discover how easy financial management can be.
 
