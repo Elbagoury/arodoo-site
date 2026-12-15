@@ -66,7 +66,7 @@ export const en = {
   home: {
     eyebrow: 'An Arab Center product · Riyadh, Alexandria',
     title: 'The Arab accounting platform that runs your whole business',
-    lead: 'arodoo is designed, built and operated by an Arab Center company based in Riyadh and Alexandria. Accounting, POS, HR, payments, manufacturing and AI in one platform, compliant with ZATCA e-invoicing.',
+    lead: 'Arodoo is designed, built and operated by an Arab Center company based in Riyadh and Alexandria. Accounting, POS, HR, payments, manufacturing and AI in one platform, compliant with ZATCA e-invoicing.',
     trialNote: 'A full 7-day trial · No credit card required',
     workflowLabel: 'Getting started with arodoo',
     workflowStep1: 'New database',

@@ -53,7 +53,7 @@ const topLink =
   <div class="mx-auto flex h-16 max-w-page items-center gap-2 px-4">
     <a href={link('/')} class="me-4 flex items-center gap-2 font-bold tracking-tight text-brand-text">
       <Logo height={26} class="text-brand-text" />
-      <span class="text-lg">{t('common.appName')}</span>
+      <span class="text-lg">{t('common.appName').replace(/^a/, 'A')}</span>
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label={t('nav.label')}>
@@ -135,7 +135,7 @@ const topLink =
 
 <div id="nav-mobile" popover class="arodoo-drawer">
   <div class="flex items-center justify-between border-b border-border px-4 py-3">
-    <span class="font-bold text-brand-text">{t('common.appName')}</span>
+    <span class="font-bold text-brand-text">{t('common.appName').replace(/^a/, 'A')}</span>
     <button
       type="button"
       popovertarget="nav-mobile"
