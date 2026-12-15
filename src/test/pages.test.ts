@@ -314,9 +314,12 @@ describe('pricing', () => {
     expect(screen.getByRole('radio', { name: en.pricing.monthly })).toHaveProperty('checked', true);
     expect(screen.getByRole('radio', { name: en.pricing.yearly })).toBeTruthy();
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(
-      expect.arrayContaining(['Invoicing', 'Business', 'Advanced', 'Enterprise']),
+      expect.arrayContaining(['Free', 'Pro', 'Advanced', 'Enterprise']),
     );
-    expect(screen.getByText('SAR 245')).toBeTruthy();
+    expect(screen.getByText('SAR 95')).toBeTruthy();
+    expect(screen.getByText(en.pricing.freePriceNote)).toBeTruthy();
+    expect(screen.getByRole('link', { name: en.pricing.download })).toBeTruthy();
+    expect(screen.getByText(en.pricing.freeHighlights[1]!)).toBeTruthy();
     expect(screen.getByText(en.pricing.faq[0]!)).toBeTruthy();
   });
 });

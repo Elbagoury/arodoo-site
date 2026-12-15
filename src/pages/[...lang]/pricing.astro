@@ -5,7 +5,7 @@ import ListingHeader from '../../partials/ListingHeader.astro';
 import SiteLayout from '../../templates/SiteLayout.astro';
 
 /**
- * Pricing: four plans with a monthly/yearly switch, the add-ons and the questions.
+ * Pricing: four plans (Free, Pro, Advanced, Enterprise) with a monthly/yearly switch, the add-ons and the questions.
  *
  * The switch is two radio buttons; CSS (`:has()`) shows the prices of the checked one, so it
  * works with no JavaScript. Prices are SAR, excluding VAT, as published on the old site.
@@ -20,9 +20,9 @@ const d = dictionary(language).pricing;
 const sar = (amount: number) => t('pricing.sar', { amount: amount.toLocaleString('en', { maximumFractionDigits: 2 }) });
 
 const plans = [
-  { key: 'invoicing', monthly: 95, yearly: 950, badge: undefined },
-  { key: 'business', monthly: 245, yearly: 2450, badge: t('pricing.popular') },
-  { key: 'advanced', monthly: 395, yearly: 3950, badge: t('pricing.bestValue') },
+  { key: 'free', monthly: 0, yearly: 0, badge: undefined },
+  { key: 'pro', monthly: 95, yearly: 950, badge: t('pricing.popular') },
+  { key: 'advanced', monthly: 245, yearly: 2450, badge: t('pricing.bestValue') },
   { key: 'enterprise', monthly: undefined, yearly: undefined, badge: undefined },
 ] as const;
 const addons = [
@@ -85,7 +85,12 @@ const faq = d.faq.flatMap((_, index, all) => (index % 2 === 0 ? [[all[index]!, a
               </ul>
 
               <div class="mt-6 min-h-24">
-                {plan.monthly !== undefined ? (
+                {plan.monthly === 0 ? (
+                  <p>
+                    <span class="text-4xl font-bold tracking-tight text-ink">{d.freePrice}</span>
+                    <span class="mt-1 block text-xs text-ink-subtle">{d.freePriceNote}</span>
+                  </p>
+                ) : plan.monthly !== undefined ? (
                   <>
                     <p class="arodoo-price-monthly">
                       <span class="text-4xl font-bold tracking-tight text-ink tabular-nums">{sar(plan.monthly)}</span>
@@ -113,7 +118,7 @@ const faq = d.faq.flatMap((_, index, all) => (index % 2 === 0 ? [[all[index]!, a
                   plan.badge === t('pricing.popular') ? 'bg-primary text-ink-inverted hover:bg-primary-hover' : 'border border-primary text-primary-text hover:bg-arodoo-soft',
                 ]}
               >
-                {plan.monthly !== undefined ? d.startTrial : d.contact}
+                {plan.monthly === 0 ? d.download : plan.monthly !== undefined ? d.startTrial : d.contact}
               </a>
 
               <p class="mt-6 text-sm font-semibold text-ink">{d[`${plan.key}Intro`]}</p>
