@@ -8,7 +8,7 @@
  */
 export const en = {
   common: {
-    appName: 'arodoo',
+    appName: 'Arodoo',
     back: 'Back',
     skipToContent: 'Skip to content',
     previous: 'Previous',
