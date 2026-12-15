@@ -35,7 +35,7 @@ const { language, title, description, type = 'website', image, feeds = false, th
 const t = translator(language);
 const meta = LANGUAGE_META[language];
 
-const appName = t('common.appName').replace(/^a/, 'A');
+const appName = t('common.appName');
 const documentTitle = title ? `${title} | ${appName}` : `${appName} | ${t('website.brandTagline')}`;
 const pageDescription = description ?? t('website.featuresSubtitle');
 const { path } = splitLanguage(Astro.url.pathname);
