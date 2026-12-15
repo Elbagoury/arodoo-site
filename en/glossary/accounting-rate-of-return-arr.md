@@ -350,6 +350,6 @@ The Accounting Rate of Return remains a valuable tool in the investment decision
 
 Success with ARR requires understanding its strengths and limitations, combining it with complementary metrics, and leveraging technology for accurate calculations and comprehensive analysis.
 
-### Streamline Your ARR Calculations with arodoo
+### Streamline Your ARR Calculations with Arodoo
 
 arodoo is a Saudi Arabian cloud accounting platform designed for SMEs, offering automated financial analysis and reporting features that simplify ARR calculations and investment decision-making. [Start your 7-day free trial](/en/) to streamline your financial management processes.

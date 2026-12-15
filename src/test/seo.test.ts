@@ -68,7 +68,7 @@ describe('with VITE_SITE_URL set', () => {
     const response = await feed.GET({ params: { lang: 'en' } } as unknown as Parameters<typeof feed.GET>[0]);
     const xml = await response.text();
 
-    expect(xml).toContain('<title>Welcome to arodoo articles</title>');
+    expect(xml).toContain('<title>Welcome to Arodoo articles</title>');
     expect(xml).toContain('<link>https://arodoo.test/en/articles/welcome/</link>');
     expect(xml).toContain('<language>en</language>');
   });

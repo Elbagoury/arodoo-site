@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="inv-cube">
+      <path d="M29.2 6.6Q32 5 34.8 6.6L53.2 16.9Q56 18.5 56 21.7V42.3Q56 45.5 53.2 47.1L34.8 57.4Q32 59 29.2 57.4L10.8 47.1Q8 45.5 8 42.3V21.7Q8 18.5 10.8 16.9Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#inv-cube)">
+    <rect width="64" height="64" fill="#F7D54D"/>
+    <path d="M42.3 5.4L15.6 20.4Q13.5 21.6 13.5 24V58H60V5.4Z" fill="#A57BBA"/>
+    <path d="M47.8 8.5L21.1 23.5Q19 24.7 19 27.1V60H60V8.5Z" fill="#1B8354"/>
+  </g>
+</svg>

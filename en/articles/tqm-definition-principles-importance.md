@@ -97,7 +97,7 @@ Total Quality Management provides numerous and impactful benefits for organizati
 
  **Achieving Sustainable Growth in Competitive Markets** : By building strong competitive capabilities that ensure survival and prosperity in the long term.
 
-## How Does arodoo Help in Quality Management in Companies?
+## How Does Arodoo Help in Quality Management in Companies?
 
 In the era of digital transformation and Total Quality Management, cloud accounting systems play an important role in supporting quality principles and continuous improvement. arodoo, as an advanced cloud accounting platform, contributes to implementing quality standards through several fundamental aspects that align with Total Quality Management requirements.
 

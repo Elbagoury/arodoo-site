@@ -51,7 +51,7 @@ While a budget surplus is generally viewed positively, it is not without critici
 -  **Norway's Government** : Norway's consistent budget surpluses, driven by oil revenues, have been channeled into its sovereign wealth fund, one of the largest in the world, ensuring long-term financial security.
 -  **Nonprofit Organizations** : Well-managed nonprofits often maintain modest surpluses to ensure program continuity and respond to unexpected opportunities or challenges.
 
-## Monitor Your Budget Surplus with arodoo
+## Monitor Your Budget Surplus with Arodoo
 
 Achieving and maintaining a budget surplus requires accurate financial tracking and comprehensive budget management. arodoo provides powerful accounting tools that help organizations monitor their income and expenses, create detailed budgets, and identify opportunities for surplus generation. With real-time financial reporting, expense categorization, and budget analysis features, arodoo enables you to make strategic decisions about surplus allocation and long-term financial planning. [Try arodoo today](/en/) and optimize your organization's financial performance.
 

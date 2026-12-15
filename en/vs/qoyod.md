@@ -1,5 +1,5 @@
 ---
-title: "arodoo vs Qoyod"
+title: "Arodoo vs Qoyod"
 description: "Qoyod is a capable Saudi accounting product with a long track record. The difference that actually matters to you is not who writes the better marketing page…"
 translation: "qoyod"
 ---

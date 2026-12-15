@@ -160,6 +160,6 @@ Regularly survey customers about their experience with each element of your mark
 
 •  **Overcomplicating the approach** - Trying to be everything to everyone dilutes your marketing mix effectiveness and confuses customers
 
-## Grow your business with arodoo
+## Grow your business with Arodoo
 
  **arodoo** is Saudi Arabia's leading cloud accounting solution for SMEs and entrepreneurs.  **Ready to simplify your business operations?** [Start your free trial](/en/) or [book a demo](/en/register/) to discover how arodoo makes accounting simple, smooth, and secure.

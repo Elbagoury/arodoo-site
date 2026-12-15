@@ -48,7 +48,7 @@ Maintaining a positive brand image isn't without hurdles:
 
 In the digital age, platforms like X play a pivotal role in shaping brand image. Real-time feedback, viral campaigns, and influencer partnerships can amplify a brand's reach and perception. For instance, Wendy's witty and humorous X posts have solidified its image as a bold, approachable fast-food chain. However, social media also demands vigilance, as negative comments or controversies can spread quickly.
 
-### Enhance Your Business Operations with arodoo
+### Enhance Your Business Operations with Arodoo
 
 Managing your business effectively requires the right tools and systems in place. arodoo offers comprehensive solutions to help businesses streamline their operations, maintain professional standards, and drive growth. [Try arodoo today](/en/) and experience the difference professional business management can make.
 

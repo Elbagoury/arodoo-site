@@ -37,7 +37,7 @@ Factories need a payroll system that deals with production workers, supervisors,
 
 Machinery and equipment need periodic maintenance and emergency repairs, and these costs must be tracked accurately to calculate true operational costs and evaluate the feasibility of replacing old equipment.
 
-## How Does arodoo Accounting Software Solve These Challenges?
+## How Does Arodoo Accounting Software Solve These Challenges?
 
 arodoo's cloud accounting system was specifically designed to address all these challenges, to be the comprehensive accounting solution for small factories and industrial workshops in the Kingdom. Here's how arodoo helps you improve your factory management:
 
@@ -86,7 +86,7 @@ Get accurate and instant financial reports on income statement, balance sheet, c
 
 Being a cloud system, you can access arodoo from any device and from anywhere. Monitor your factory operations, view inventory, and review financial reports even when you're outside the factory. No need for servers or complex technical maintenance, everything works on the cloud with high security and complete protection for your data.
 
-## Why Do Factory Owners Trust arodoo?
+## Why Do Factory Owners Trust Arodoo?
 
 arodoo has served more than 1,000 active establishments in the Kingdom of Saudi Arabia since 2021, and has proven its efficiency in managing various types of industrial businesses. Factory owners trust arodoo for the following reasons:
 
@@ -96,7 +96,7 @@ arodoo has served more than 1,000 active establishments in the Kingdom of Saudi 
 • High Security: Complete protection for your data with automatic backup
 • Affordable Cost: Reasonable prices suitable for small and medium establishments
 
-## Try arodoo Free Today
+## Try Arodoo Free Today
 
 Don't let accounting challenges hinder your factory's growth.  **Try arodoo accounting software free for 7 days** and discover for yourself how it can improve your factory management and increase your profitability.
 

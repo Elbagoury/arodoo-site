@@ -60,7 +60,7 @@ Consider a tech startup with $1 million in cash reserves and a gross burn rate o
 -  **Neglecting Scalability** : High burn rates may be acceptable for growth, but only if tied to scalable outcomes, like customer acquisition or product milestones.
 -  **Lack of Transparency** : Failing to communicate burn rate to stakeholders can erode trust and hinder fundraising efforts.
 
-### Track Your Burn Rate with arodoo
+### Track Your Burn Rate with Arodoo
 
 Managing burn rate effectively requires accurate financial tracking and real-time expense monitoring. arodoo provides comprehensive accounting tools that help startups and businesses monitor their cash flow, categorize expenses, and generate detailed financial reports essential for burn rate analysis. With features like budget tracking, expense management, and automated financial reporting, arodoo enables founders to make data-driven decisions about their spending and runway. [Try arodoo today](/en/) and take control of your startup's financial management.
 

@@ -57,7 +57,7 @@ While useful, the book-to-market ratio has limitations:
 -  **Intangible Assets** : The ratio may not account for intangible assets like brand value or intellectual property, which are critical in sectors like technology.
 -  **Market Dynamics** : A high ratio may reflect market pessimism rather than undervaluation, especially for distressed companies.
 
-### Financial Analysis Management with arodoo
+### Financial Analysis Management with Arodoo
 
 Analyzing financial ratios such as the book-to-market ratio requires accurate and up-to-date financial data. arodoo provides advanced accounting tools that help companies prepare comprehensive and accurate financial reports, making it easier to calculate and track important financial ratios. With instant financial reporting features and fixed asset management, arodoo helps provide the data needed to make informed investment decisions. [Try arodoo today](/en/) and discover how financial data management can become easier and more accurate.
 

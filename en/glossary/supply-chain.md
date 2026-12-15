@@ -58,6 +58,6 @@ If the truck breaks down (Step 2) or the processing plant loses power (Step 3), 
 
 Supply chains are the backbone of modern commerce, connecting raw materials to finished products and ultimately to consumers. Effective supply chain management requires careful coordination across all stages—from planning and sourcing to manufacturing, delivery, and returns. By optimizing each link in the chain and maintaining strong relationships between all entities involved, businesses can reduce costs, improve efficiency, and deliver superior value to their customers while building resilient operations that can withstand disruptions.
 
-## Optimize Your Supply Chain with arodoo
+## Optimize Your Supply Chain with Arodoo
 
 Managing inventory, tracking orders, and coordinating with suppliers can be overwhelming. arodoo cloud accounting software includes powerful inventory management features that help you monitor stock levels, track product movements, and manage supplier relationships—all in one place. Stay on top of your supply chain with real-time data and automated alerts. [Discover arodoo](/en/) and streamline your operations today.

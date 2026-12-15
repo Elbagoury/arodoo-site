@@ -124,6 +124,6 @@ Financial indicators are very important, but they're not everything. You should 
 
 Small businesses don't need expensive accountants; they need business owners who understand 5-7 basic financial indicators. Start today by calculating liquidity, profit margin, and cash flow. Put them in Excel and update them weekly. Within 3 months, you'll know your financial condition better than 90% of competitors. Remember:  **Small businesses die from lack of cash, not from accounting losses** . Monitor your cash flow daily, calculate your indicators weekly, and you'll build a sustainable business that competes with the big players.
 
-## Record Your Transactions Accurately with arodoo
+## Record Your Transactions Accurately with Arodoo
 
 Calculating financial indicators starts with accurate data. arodoo is a Saudi cloud accounting software that helps you record all your financial transactions accurately and provides comprehensive reports on your revenues, expenses, and profits in real-time. With this organized data, you'll be able to calculate your financial indicators easily and make decisions based on real numbers. [Start your 7-day free trial](/en/) and organize your accounts today.

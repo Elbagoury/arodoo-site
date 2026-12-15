@@ -105,6 +105,6 @@ Market orders guarantee execution but not price. In fast-moving markets, the pri
 
  **Dollar-cost averaging effects** Regular small purchases through dollar-cost averaging can accumulate significant spread costs over time, making it important to choose low-spread investments or use limit orders.
 
-## Optimize your trading knowledge with arodoo
+## Optimize your trading knowledge with Arodoo
 
  **arodoo** is Saudi Arabia's leading cloud accounting solution for SMEs and entrepreneurs.  **Ready to enhance your financial tracking?** [Start your free trial](/en/) or [book a demo](/en/register/) to discover how arodoo makes accounting simple, smooth, and secure.

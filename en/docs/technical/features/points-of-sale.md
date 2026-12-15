@@ -1,12 +1,12 @@
 ---
 title: "Creating a Point of Sale Terminal"
-description: "Points of Sale in arodoo allow you to define and configure POS terminals that can be used to install and run the POS app, a separate arodoo application designed…"
+description: "Points of Sale in arodoo allow you to define and configure POS terminals used to install and run the POS app, a separate arodoo application designed…"
 name: "Points of Sale"
 order: 34
 translation: "technical/features/points-of-sale"
 ---
 
-Points of Sale in arodoo allow you to define and configure POS terminals that can be used to install and run the POS app, a separate arodoo application designed to operate offline as a cashier terminal. Each POS definition corresponds to a terminal configuration that can be deployed across your business locations.
+Points of Sale in arodoo allow you to define and configure POS terminals used to install and run the POS app, a separate arodoo application designed to operate offline as a cashier terminal. Each POS definition corresponds to a terminal configuration that can be deployed across your business locations.
 
 ## Creating a Point of Sale Terminal
 

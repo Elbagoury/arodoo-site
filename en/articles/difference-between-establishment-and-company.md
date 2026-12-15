@@ -77,7 +77,7 @@ The company is the preferred choice for ambitious projects aimed at growth and e
 - You seek to attract investors or expand business scope
 -  **Example** : Technology company, factory, or major consulting firm
 
-## Manage Your Business Efficiently with arodoo
+## Manage Your Business Efficiently with Arodoo
 
 Regardless of the type of business entity you choose - establishment or company - managing financial and accounting operations accurately is essential for success. arodoo provides an integrated cloud accounting system suitable for all types of business entities, from individual establishments to large companies. With arodoo, you can issue electronic invoices compliant with ZATCA requirements, manage inventory, track profits and losses, and produce financial reports easily and securely. Whether you're managing a small establishment or a multi-partner company, arodoo provides the right tools to organize your financial operations and achieve your business goals. [Try arodoo for free today](/en/) and discover how technology can support your business growth.
 

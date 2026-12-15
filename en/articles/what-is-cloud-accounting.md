@@ -173,7 +173,7 @@ Cloud accounting requires an internet connection to work. However, some software
 
 Cloud accounting represents a qualitative leap in how financial accounts are managed, combining ease, security, and efficiency in one integrated solution. Instead of being tied to a specific place and time or worrying about data loss and expensive updates, cloud accounting provides you complete flexibility to access your accounts from anywhere, advanced security to protect your data, and seamless integration with other systems. Whether you're a small business owner or manage a medium-sized company, transitioning to cloud accounting will save you time and costs, and give you a clear view of your financial situation at any moment, allowing you to focus on what truly matters: growing your business and achieving your goals.
 
-## Start Your Cloud Accounting Journey with arodoo
+## Start Your Cloud Accounting Journey with Arodoo
 
 Looking for an easy-to-use cloud accounting software fully compliant with local regulations? arodoo is the optimal solution for small and medium-sized businesses. With arodoo, you can:
 

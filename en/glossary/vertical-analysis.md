@@ -88,6 +88,6 @@ Review multiple periods of vertical analysis side by side to identify meaningful
 
 Vertical analysis is an essential financial tool that transforms complex statements into clear, comparable percentages, enabling businesses and analysts to assess cost structures, profit margins, and resource allocation at a glance. By standardizing financial data, it facilitates meaningful comparisons across companies of different sizes and helps identify inefficiencies or opportunities for improvement. When used alongside other analytical methods such as horizontal analysis and ratio analysis, vertical analysis provides the insights needed to make informed financial decisions and maintain competitive positioning in the market.
 
-## Simplify Your Financial Analysis with arodoo
+## Simplify Your Financial Analysis with Arodoo
 
 arodoo cloud accounting software makes financial analysis effortless for businesses of all sizes. With automated reporting, real-time financial statements, and built-in analytical tools, you can perform vertical analysis and other financial evaluations with just a few clicks. Our intuitive platform helps you maintain accurate records while providing the insights you need to make smarter business decisions. [Try arodoo today](/en/) and discover how we can transform your financial management.

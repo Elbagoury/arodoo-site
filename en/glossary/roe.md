@@ -71,6 +71,6 @@ $$\text{ROE} = \text{Profit Margin} \times \text{Asset Turnover} \times \text{Fi
 
 Return on Equity is a powerful metric for evaluating how effectively a company generates profits from shareholder investments. While a high ROE generally indicates strong financial performance, it's essential to understand the underlying drivers through tools like DuPont Analysis. By examining profit margins, asset efficiency, and financial leverage separately, investors can distinguish between companies that are genuinely efficient and those that appear profitable primarily due to high debt levels. Understanding ROE in context with other financial metrics provides a more complete picture of a company's true financial health and long-term sustainability.
 
-## Analyze Your Financial Performance with arodoo
+## Analyze Your Financial Performance with Arodoo
 
 Understanding your ROE and other key financial metrics is crucial for business success. arodoo cloud accounting software generates comprehensive financial reports that help you track profitability, analyze performance trends, and make data-driven decisions. With real-time insights, you'll always know how efficiently your business is using its resources. [Explore arodoo](/en/) and unlock powerful financial analytics.

@@ -78,7 +78,7 @@ Enter your annual VAT-taxable revenue and get your wave number, its integration 
 
 E-invoicing in arodoo is not a module you buy on top of the software. The invoice you raise in arodoo Core and the receipt you print at the till travel the same path.
 
-### Both phases from arodoo Core
+### Both phases from Arodoo Core
 
 Sales invoices and credit and debit notes are produced in the required format with the required fields, and submitted to Fatoora for clearance before they are shared with the buyer.
 
@@ -106,7 +106,7 @@ An API connection to the Fatoora platform, with the status of every invoice visi
 
 Any vendor telling you they "take care of everything" either does not know the process or is selling you a reassurance they do not own. Integration is joint work, and here is the line.
 
-### arodoo’s side
+### Arodoo’s side
 
 The whole technical half — the part you should not have to learn.
 

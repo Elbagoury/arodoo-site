@@ -120,6 +120,6 @@ While arbitrage is theoretically risk-free, practical implementation involves se
 
  **Regulatory changes and market structure shifts** Changes in trading rules, tax policies, or market access can eliminate existing arbitrage opportunities or create new compliance requirements.
 
-### Enhance your trading operations with arodoo
+### Enhance your trading operations with Arodoo
 
  **arodoo** is Saudi Arabia's leading cloud accounting solution for SMEs and entrepreneurs.  **Ready to streamline your financial operations?** [Start your free trial](/en/) or [book a demo](/en/register/) to discover how arodoo makes accounting simple, smooth, and secure.

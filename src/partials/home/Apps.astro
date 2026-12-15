@@ -1,0 +1,77 @@
+---
+import { localizedPath, translator, type LanguageCode } from '../../i18n';
+import SectionHead from './SectionHead.astro';
+
+/**
+ * The app grid, after odoo.com: one tile per app (icons from the product, `public/apps/`),
+ * each linking to the product that carries it, and an "imagine without arodoo" switch that
+ * greys the tiles out to show them as separate systems. The switch is CSS-only (`:has`).
+ */
+interface Props {
+  language: LanguageCode;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+
+const CORE = '/products/core/';
+const apps = [
+  ['accounting', CORE],
+  ['invoicing', '/e-invoicing/'],
+  ['sales', CORE],
+  ['purchase', CORE],
+  ['inventory', CORE],
+  ['pos', '/products/pos/'],
+  ['crm', CORE],
+  ['manufacturing', '/products/manufacturing/'],
+  ['hr', '/products/hr/'],
+  ['payroll', '/products/hr/'],
+  ['payments', '/products/pay/'],
+  ['ai', '/products/nour-ai/'],
+  ['workflows', '/products/workflows/'],
+  ['integrations', '/products/integrations/'],
+  ['api', '/products/api/'],
+  ['documents', CORE],
+  ['reports', CORE],
+  ['settings', CORE],
+] as const;
+---
+
+<section class="group/apps bg-surface-muted py-20 sm:py-24" aria-labelledby="apps-heading">
+  <div class="mx-auto max-w-page px-4">
+    <SectionHead id="apps-heading" eyebrow={t('apps.eyebrow')} title={t('apps.title')} lead={t('apps.lead')} />
+    <ul class="mx-auto mt-12 grid max-w-5xl grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6" aria-label={t('apps.label')}>
+      {
+        apps.map(([key, path], index) => (
+          <li>
+            <a href={localizedPath(path, language)} class="group/app flex flex-col items-center gap-3 rounded-md text-center">
+              <span
+                class="flex h-20 w-20 items-center justify-center rounded-md bg-surface shadow-md group-hover/app:shadow-lg motion-safe:transition motion-safe:duration-300 motion-safe:group-hover/app:-translate-y-1 group-has-[:checked]/apps:opacity-50 group-has-[:checked]/apps:grayscale"
+                class:list={[index % 2 ? 'group-has-[:checked]/apps:rotate-6' : 'group-has-[:checked]/apps:-rotate-6']}
+              >
+                <img src={`/apps/${key}.svg`} alt="" width="48" height="48" loading="lazy" />
+              </span>
+              <span class="text-sm font-semibold text-ink group-hover/app:text-primary-text">{t(`apps.${key}`)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mx-auto mt-12 flex max-w-5xl flex-wrap items-center justify-between gap-6">
+      <label class="flex cursor-pointer items-center gap-3">
+        <input type="checkbox" role="switch" class="peer sr-only" />
+        <span
+          class="relative h-6 w-11 shrink-0 rounded-full border border-border-strong bg-surface peer-checked:border-lavender-600 peer-checked:bg-lavender-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-ink after:content-[''] motion-safe:after:transition-transform peer-checked:after:translate-x-5 peer-checked:after:bg-ink-inverted rtl:peer-checked:after:-translate-x-5"
+          aria-hidden="true"></span>
+        <span class="text-base font-semibold text-primary-text">{t('apps.without')}</span>
+      </label>
+      <a href={localizedPath('/products/', language)} class="inline-flex items-center gap-2 text-base font-semibold text-primary-text hover:underline">
+        {t('apps.viewAll')}
+        <svg class="h-5 w-5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg>
+      </a>
+    </div>
+    <p class="mx-auto mt-6 hidden max-w-5xl rounded-md border border-border bg-surface p-4 text-ink-muted group-has-[:checked]/apps:block">
+      {t('apps.withoutNote', { count: apps.length })}
+    </p>
+  </div>
+</section>

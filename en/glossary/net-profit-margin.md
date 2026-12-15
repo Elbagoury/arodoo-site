@@ -93,6 +93,6 @@ Since net margin includes interest and taxes, financial maneuvering can help:
 
 Net profit margin is the ultimate measure of a company's profitability, capturing the complete picture of how efficiently a business converts revenue into actual profit after all expenses, interest, and taxes. While it varies significantly across industries, a consistently healthy net profit margin indicates strong financial management, competitive positioning, and sustainable business practices. By understanding net profit margin in context with gross and operating margins, stakeholders can identify where profits are generated or lost throughout the business, enabling more strategic decisions about pricing, cost control, and financial structure.
 
-## Track Your True Profitability with arodoo
+## Track Your True Profitability with Arodoo
 
 Knowing your net profit margin requires complete visibility into all your revenues and expenses. arodoo cloud accounting software helps you track every transaction, categorize expenses, and generate comprehensive profit and loss statements that show your true bottom line. With organized financial data, you can identify opportunities to improve profitability and make smarter business decisions. [Start with arodoo](/en/) and understand your real profits.

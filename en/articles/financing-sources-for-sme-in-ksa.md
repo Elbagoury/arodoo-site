@@ -90,6 +90,6 @@ Late payment negatively affects your credit record and may lead to fines or lega
 
 Financing for small businesses in Saudi Arabia has become easier and more diverse than ever, thanks to government support and digital innovations. Choosing the right solution depends on the nature of the project, its stage, and acceptable risks. With commitment to requirements and good planning, these businesses can turn their ideas into successful realities that contribute to the Kingdom's thriving economy.
 
-## arodoo: Your Partner in Managing Your Business Finances
+## Arodoo: Your Partner in Managing Your Business Finances
 
 After obtaining financing, smart financial management becomes crucial.  **arodoo** offers integrated accounting solutions specifically designed for small and medium enterprises in Saudi Arabia. From issuing invoices to tracking expenses and preparing financial reports, arodoo helps you stay organized and compliant with tax requirements. [Start your free trial or book a demo now](/en/)

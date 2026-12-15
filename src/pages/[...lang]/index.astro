@@ -1,6 +1,7 @@
 ---
 import { languageFromParam, languageParams, translator } from '../../i18n';
 import Footer from '../../partials/Footer.astro';
+import Apps from '../../partials/home/Apps.astro';
 import BusinessFlow from '../../partials/home/BusinessFlow.astro';
 import Hero from '../../partials/home/Hero.astro';
 import Integrations from '../../partials/home/Integrations.astro';
@@ -13,7 +14,7 @@ import Base from '../../templates/Base.astro';
 
 /**
  * The home page: `/` in Arabic and `/en/` in English, in the order of the old arodoo.com:
- * hero and the Arab map, industries, products, integrations, business flow, numbers, pricing and demo.
+ * hero and the Arab map, the app grid (after odoo.com), industries, products, integrations, business flow, numbers, pricing and demo.
  */
 export function getStaticPaths() {
   return languageParams();
@@ -28,6 +29,7 @@ const t = translator(language);
   <Navbar language={language} />
   <main id="main" tabindex="-1" class="text-ink">
     <Hero language={language} />
+    <Apps language={language} />
     <Sectors language={language} />
     <Products language={language} />
     <Integrations language={language} />

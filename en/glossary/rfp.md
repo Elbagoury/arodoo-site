@@ -91,6 +91,6 @@ For vendors, responding to an RFP requires careful planning and attention to det
 
 The RFP process is a powerful tool for organizations to procure high-quality services or products while fostering competition and transparency. By crafting clear, detailed RFPs and following best practices, organizations can attract qualified vendors and achieve successful project outcomes. For vendors, responding effectively to an RFP requires a strategic approach that highlights their strengths and aligns with the organization's needs. When executed well, the RFP process benefits both parties, leading to mutually beneficial partnerships.
 
-## Streamline Your Procurement with arodoo
+## Streamline Your Procurement with Arodoo
 
 Managing vendor relationships and procurement costs requires accurate financial tracking and reporting. arodoo's cloud accounting software helps you monitor vendor expenses, track project budgets, and maintain clear financial records throughout your procurement process. [Try arodoo](/en/) today.

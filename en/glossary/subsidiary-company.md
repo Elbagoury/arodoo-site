@@ -50,6 +50,6 @@ Subsidiaries are subject to the laws and regulations of the country in which the
 
 Subsidiary companies play a critical role in modern corporate strategies, offering flexibility, risk management, and opportunities for growth. While they provide significant benefits, such as market expansion and tax advantages, they also come with challenges like complex management and high setup costs. Understanding the structure and implications of subsidiaries is essential for businesses aiming to scale operations or diversify their portfolios effectively.
 
-## Manage Your Business with arodoo
+## Manage Your Business with Arodoo
 
 Whether you're running a parent company or managing subsidiaries, arodoo's cloud-based accounting software helps you maintain clear financial records, track performance, and stay compliant with ZATCA regulations. Designed for Saudi businesses, arodoo offers flexible solutions that grow with your company. Try [arodoo](/en/) today.

@@ -275,7 +275,7 @@ We hope this guide helps you make an informed decision that supports your busine
 
 ---
 
-## About arodoo
+## About Arodoo
 
  **arodoo** is a cloud-based accounting and POS management software designed specifically for small and micro businesses in the Kingdom of Saudi Arabia. We provide a solution fully compliant with Phase 1 and Phase 2 e-invoicing requirements with the Zakat, Tax and Customs Authority (ZATCA).
 

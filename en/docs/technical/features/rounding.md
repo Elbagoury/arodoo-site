@@ -1,5 +1,5 @@
 ---
-title: "Currencies Supported in arodoo Currently"
+title: "Currencies Supported in Arodoo Currently"
 description: "arodoo expects organizations to setup their currency choice at the time of creating their organization, and assumes you will consistently use the same currency…"
 name: "Currencies, Precision &amp; Rounding"
 order: 47
@@ -8,7 +8,7 @@ translation: "technical/features/rounding"
 
 arodoo expects organizations to setup their currency choice at the time of creating their organization, and assumes you will consistently use the same currency for all your transactions within the same organization.
 
-## Currencies Supported in arodoo Currently
+## Currencies Supported in Arodoo Currently
 
 We're currently supporting the following currencies:
 

@@ -143,7 +143,7 @@ The  **salary deduction form** must include the following elements:
 3.  **Investigation and mediation** by the labor office
 4.  **Amount recovery** if deduction is proven incorrect
 
-## arodoo System for Deduction Management
+## Arodoo System for Deduction Management
 
 ### Key Benefits
 

@@ -89,7 +89,7 @@ KPIs vary depending on the industry, department, or goal. They can be broadly ca
 -  **Ignoring Context** : KPIs should be tailored to specific roles, industries, or goals.
 -  **Neglecting Communication** : Ensure all stakeholders understand the KPIs and their purpose.
 
-### Track Your KPIs with arodoo
+### Track Your KPIs with Arodoo
 
 Effective KPI management requires accurate data collection, real-time monitoring, and comprehensive reporting capabilities. arodoo provides powerful business intelligence and reporting tools that help organizations track their key performance indicators across all departments and functions. With customizable dashboards, automated data collection, and detailed analytics, arodoo enables you to monitor your KPIs in real-time and make data-driven decisions. Whether you're tracking financial metrics, operational efficiency, or customer satisfaction, arodoo's reporting features ensure you have the insights needed to achieve your strategic objectives. [Try arodoo today](/en/) and transform how you measure and manage performance.
 

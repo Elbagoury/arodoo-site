@@ -73,6 +73,6 @@ Consider a manufacturing company, SteelCorp.
 
 Book value provides a fundamental measure of a company's net worth based on its balance sheet assets and liabilities. While it serves as an important baseline for valuation, particularly in asset-heavy industries, it has significant limitations in modern economies where intangible assets like intellectual property, brand value, and market positioning play crucial roles. Savvy investors use book value as one of many tools in their analysis, comparing it to market value and considering industry context to identify potentially undervalued opportunities or recognize when premium valuations are justified by intangible strengths.
 
-## Get Accurate Financial Insights with arodoo
+## Get Accurate Financial Insights with Arodoo
 
 Understanding your company's book value and net worth starts with maintaining accurate financial records. arodoo cloud accounting software automatically tracks your assets and liabilities, generates balance sheets, and provides clear insights into your business's financial position. Know your true worth at any moment with organized, up-to-date financial data. [Discover arodoo](/en/) and gain financial clarity.

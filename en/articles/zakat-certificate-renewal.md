@@ -19,7 +19,7 @@ Zakat certificates play a pivotal role in Saudi business operations:
 -  **Payment Collection** - Required for receiving payments from government entities
 -  **Compliance Proof** - Demonstrates the establishment's commitment to Saudi tax regulations
 
-## Steps to Issue Zakat Certificates with arodoo
+## Steps to Issue Zakat Certificates with Arodoo
 
 ### 1. Preparing Financial Data
 
@@ -59,7 +59,7 @@ After approval of your application, arodoo helps you with:
 
 ## Easy Zakat Certificate Printing
 
-### Steps to Print Zakat Certificates from arodoo
+### Steps to Print Zakat Certificates from Arodoo
 
 1. Log into your arodoo account
 2. Navigate to "Official Documents"
@@ -68,7 +68,7 @@ After approval of your application, arodoo helps you with:
 5. Specify the number of copies required
 6. Send the certificate for printing or save as PDF file
 
-### Features of Tax Certificate Printing from arodoo
+### Features of Tax Certificate Printing from Arodoo
 
 - High-quality Zakat certificate printing
 - Ability to print multiple copies with one click
@@ -84,7 +84,7 @@ Zakat certificates expire after one year, and arodoo provides:
 - Tracking renewal status until receipt
 - Archiving history of previous and current certificates
 
-## arodoo Software Features for Zakat and Tax Management
+## Arodoo Software Features for Zakat and Tax Management
 
 ### Comprehensive Financial Management
 
@@ -107,7 +107,7 @@ Zakat certificates expire after one year, and arodoo provides:
 - Quick document retrieval when requested
 - Comprehensive documentation of correspondence with the Authority
 
-## arodoo's Specialized Solutions for Small Companies
+## Arodoo's Specialized Solutions for Small Companies
 
 ### Reducing Administrative Burden
 
@@ -172,7 +172,7 @@ arodoo helps you prepare:
 5. Asset register and book values
 6. Inventory register at year-end
 
-## Why Choose arodoo for Zakat and Tax Management?
+## Why Choose Arodoo for Zakat and Tax Management?
 
 -  **Cloud Solution** : Access from anywhere, anytime
 -  **Simple Interface** : Designed for non-specialist users

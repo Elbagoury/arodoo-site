@@ -1,5 +1,5 @@
 ---
-title: Welcome to arodoo articles
+title: Welcome to Arodoo articles
 description: What these articles are for, and what you will find in them.
 date: 2026-10-20
 cover: /articles/images/welcome.svg

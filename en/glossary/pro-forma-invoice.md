@@ -83,6 +83,6 @@ To maximize the effectiveness of a pro forma invoice, consider the following tip
 
 A pro forma invoice is a vital tool in business transactions, particularly in international trade and large-scale deals. By providing a clear, non-binding estimate of costs and terms, it fosters transparency, aids in financial planning, and streamlines processes like customs clearance. Whether you're a seller looking to communicate professionalism or a buyer seeking clarity before committing, understanding and utilizing pro forma invoices can enhance efficiency and trust in your transactions.
 
-## Create Professional Pro Forma Invoices with arodoo
+## Create Professional Pro Forma Invoices with Arodoo
 
 Managing pro forma invoices and converting them to final invoices requires organized systems and accurate tracking. arodoo's platform simplifies the entire invoicing process, allowing you to create professional pro forma invoices, track their status, and seamlessly convert them to commercial invoices when ready. With automated calculations, customizable templates, and integrated financial tracking, you can maintain consistency and professionalism throughout your sales process. [Streamline your invoicing workflow with arodoo](/en/) and enhance your business operations!

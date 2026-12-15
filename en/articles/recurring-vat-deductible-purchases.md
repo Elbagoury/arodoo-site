@@ -144,6 +144,6 @@ You can verify supplier registration in the VAT system through the Zakat, Tax an
 
 Input tax deduction is a fundamental right for businesses registered for VAT, and helps ensure that tax does not represent a cost burden on commercial operations. It is important to understand the conditions that must be met for tax deduction approval, ensure possession of valid tax invoices from registered suppliers, and that purchases are related to economic activity. You should also know which purchases cannot have their tax deducted to avoid tax violations. We recommend keeping all documents and invoices organized, and reviewing the Input Tax Deduction Guide issued by the Zakat, Tax and Customs Authority for detailed information.
 
-## Save Your Time Managing Tax with arodoo
+## Save Your Time Managing Tax with Arodoo
 
 Managing tax invoices, calculating VAT, and preparing tax returns can be complex and time-consuming. [arodoo](/en/) is a Saudi cloud-based accounting software that helps you automate issuing ZATCA-compliant electronic invoices, automatically calculate VAT on sales and purchases, and prepare accurate tax reports to help you submit tax returns easily. Try [arodoo](/en/) today and save time and effort managing your tax obligations.

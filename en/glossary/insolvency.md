@@ -89,6 +89,6 @@ Common warning signs include consistently late payments to suppliers, increasing
 
 Insolvency represents a critical financial state that requires immediate attention and action. Whether facing cash-flow challenges or balance-sheet insolvency, understanding the nature of the problem is the first step toward finding a solution. While insolvency can lead to bankruptcy, it doesn't have to—many businesses and individuals successfully navigate through insolvency with proper financial management, timely intervention, and strategic decision-making. The key is recognizing the warning signs early and taking proactive steps to address financial distress before it becomes irreversible.
 
-## Stay Ahead of Financial Trouble with arodoo
+## Stay Ahead of Financial Trouble with Arodoo
 
 Preventing insolvency starts with clear visibility into your finances. arodoo cloud accounting software gives you real-time insights into your cash flow, outstanding invoices, and upcoming expenses—helping you identify potential problems before they become crises. With automated alerts and comprehensive financial reports, you'll always know where your business stands. [Try arodoo](/en/) and keep your finances healthy.

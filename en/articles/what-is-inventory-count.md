@@ -186,7 +186,7 @@ An inventory count report is an official and detailed document that comprehensiv
 
 -  **Committee Notes and Recommendations:** Recording any notes about item conditions or causes of discrepancies such as damage or loss, and suggesting any procedures or improvements to avoid repeating errors or improving inventory management in the future.
 
-## How arodoo Helps You in Inventory Count and Inventory Management
+## How Arodoo Helps You in Inventory Count and Inventory Management
 
 arodoo is considered one of the leading solutions in the Kingdom of Saudi Arabia that helps enterprises simplify and automate inventory count processes professionally and accurately. The system provides comprehensive tools that support all types of inventory count and ensure data accuracy and compliance with local accounting standards. Learn how to use arodoo in improving your inventory management through this video:
 

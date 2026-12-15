@@ -84,6 +84,6 @@ Use multi-touch attribution for accurate insights.
 
 A winning content strategy combines timeless principles with cutting-edge trends. Start small: Document goals, research your audience, and build a calendar. With consistency and data-driven tweaks, you'll dominate. Audit your setup and iterate—your audience awaits valuable, authentic content.
 
-## Track Your Content Marketing ROI with arodoo
+## Track Your Content Marketing ROI with Arodoo
 
 Measuring content strategy success requires clear financial tracking and ROI analysis. arodoo's accounting platform helps businesses monitor marketing expenses and revenue attribution to optimize content investments. [Start your 7-day free trial](/en/) to better understand your marketing performance.

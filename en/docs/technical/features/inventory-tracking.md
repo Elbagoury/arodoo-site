@@ -29,7 +29,7 @@ Key benefits of the weighted average method:
 - Works well for businesses where items do not rely on a batching system
 - Provides a balanced approach that reflects both historical and current costs
 
-## How Does arodoo Update Inventory Values?
+## How Does Arodoo Update Inventory Values?
 
 arodoo has many transactions from different modules that can affect inventory values and quantities.
 

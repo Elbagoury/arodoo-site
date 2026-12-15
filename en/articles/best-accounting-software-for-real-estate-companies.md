@@ -23,7 +23,7 @@ Furniture in furnished units, air conditioning units, electrical appliances, mai
 
 With the Zakat, Tax and Customs Authority's implementation of the  **e-invoicing system for real estate** , real estate companies are now required to issue certified electronic invoices for every rental, service, or sale transaction. This means the necessity of having an accounting system compatible with ZATCA requirements that issues invoices automatically and securely.
 
-## arodoo:  **Real Estate Accounting Software** Designed for Your Needs
+## Arodoo:  **Real Estate Accounting Software** Designed for Your Needs
 
 arodoo was specifically developed to be the ideal accounting partner  **for property management companies** and real estate developers in the Kingdom. Here's how arodoo solves the daily challenges you face:
 
@@ -79,13 +79,13 @@ Reports include income statement, balance sheet, cash flows, and detailed report
 
 Since arodoo is a 100% cloud system, you and your team can access the system from anywhere - whether from the office, while inspecting properties, or even while traveling. All you need is an internet connection. This is especially important if your properties are distributed across different cities, where each location manager can record transactions immediately.
 
-## Why Choose arodoo for Your Real Estate Company?
+## Why Choose Arodoo for Your Real Estate Company?
 
 arodoo is not just a general accounting software, but a solution specifically designed to address the challenges of the Saudi real estate sector. Thanks to its flexibility in report preparation, full compliance with ZATCA requirements, and ease of use, arodoo has become the choice of more than 1,000 establishments in the Kingdom.
 
 Whether you manage properties owned by you, manage properties on behalf of others, or work in real estate brokerage, arodoo provides you with the necessary tools to manage your accounting operations professionally and efficiently.
 
-## Start Your Journey with arodoo Today
+## Start Your Journey with Arodoo Today
 
 Why continue relying on non-specialized systems or spreadsheets that consume your time and increase the likelihood of errors?  **Try arodoo free for 7 days** and discover the difference yourself.
 

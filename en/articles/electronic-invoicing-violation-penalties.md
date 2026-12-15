@@ -50,11 +50,11 @@ Non-compliance creates additional pressure on employees, especially in accountin
 
  **Solution:** Invest in training employees on the new system and seek assistance from specialized consulting companies in tax systems to ensure full compliance.
 
-## How Does arodoo Help You Avoid These Problems?
+## How Does Arodoo Help You Avoid These Problems?
 
 arodoo, as one of the leading solutions in cloud accounting for small and medium enterprises, recognizes the importance of full compliance with e-invoicing requirements. Therefore, the system has been developed to be a comprehensive solution that ensures our clients are not exposed to any of the consequences mentioned above, while providing a smooth and secure experience in managing e-invoicing.
 
-### Advantages of arodoo's E-Invoicing Solution:
+### Advantages of Arodoo's E-Invoicing Solution:
 
 - Full compliance and approval for all Zakat, Tax and Customs Authority requirements
 - Direct and secure connection with the Authority's systems via approved APIs

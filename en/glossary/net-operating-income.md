@@ -119,6 +119,6 @@ While NOI is a valuable metric, it has limitations:
 
 Net Operating Income is a vital tool for assessing the profitability of a business's core operations. By focusing on revenue and operating expenses, NOI provides a clear view of operational efficiency, making it essential for business owners, investors, and managers. Understanding how to calculate and interpret NOI can guide strategic decisions, improve financial performance, and support informed investment choices across various industries.
 
-## Manage Your Financial Metrics with arodoo
+## Manage Your Financial Metrics with Arodoo
 
 Understanding and tracking key financial metrics like Net Operating Income is crucial for business success, but managing all the calculations and analyses can be complex. arodoo's comprehensive accounting platform makes it easy to monitor your NOI and other vital financial indicators in real-time. With automated expense categorization, revenue tracking, and detailed financial reporting, you can quickly identify trends in your operational performance and make data-driven decisions to improve profitability. Our intuitive dashboards provide clear insights into your business's core operations, helping you optimize costs and maximize revenue. Ready to take control of your financial metrics? [Start tracking your NOI with arodoo today](/en/) and transform how you monitor your business performance!

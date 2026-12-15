@@ -16,6 +16,6 @@ The following integrations are currently available on arodoo:
 
 1.  **Fatoora (ZATCA Phase 2 E-Invoicing)** : This is Saudi Arabia's national e-invoicing platform, built and operated by the Saudi Zakat, Tax, and Customs Authority, and arodoo has a first-party integration with it to allow you to push your e-invoicing data to Fatoora. The integration setup can be done by the organization owner on arodoo in the organization integrations page.
 
-## Integrations on arodoo's Roadmap
+## Integrations on Arodoo's Roadmap
 
 We have a a lot of integrations planned for arodoo, and we're working on them one by one. If you want to inquire about a specific integration or suggest a new integration, please contact us and let us know.

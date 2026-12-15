@@ -105,6 +105,6 @@ Even with professional management, investors and asset managers face several ong
 
  **Emotional decision-making during market volatility** Market downturns test investor discipline and can lead to poor timing decisions that undermine long-term investment success.
 
-### Maximize your investment potential with arodoo
+### Maximize your investment potential with Arodoo
 
  **arodoo** is Saudi Arabia's leading cloud accounting solution for SMEs and entrepreneurs.  **Ready to optimize your financial management?** [Start your free trial](/en/) or [book a demo](/en/register/) to discover how arodoo makes accounting simple, smooth, and secure.

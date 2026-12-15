@@ -92,6 +92,6 @@ Force majeure refers to exceptional circumstances beyond the employee's control 
 
 End-of-service benefits are a legal right guaranteed to every employee in the Kingdom of Saudi Arabia and are an essential part of workers' rights protected by Saudi labor law. It is important for employees to be fully aware of how to calculate their benefits according to the circumstances of employment termination and their length of service, whether termination is by the employer or through resignation. We advise all employees to keep copies of employment contracts, salary statements, and official documents proving length of service to ensure they receive their full entitlements upon end of service. In case of any dispute or inquiry regarding benefits, you can contact the Ministry of Human Resources and Social Development or the relevant labor offices to resolve issues and ensure proper application of regulations.
 
-## Simplify Your Accounting with arodoo
+## Simplify Your Accounting with Arodoo
 
 Managing financial accounts and regulatory compliance can be complex and burdensome for small and medium enterprises. [arodoo](/en/) is a Saudi cloud-based accounting software that helps business owners manage their financial accounts with ease, including issuing ZATCA-compliant electronic invoices, inventory management, recording accounting entries, and preparing accurate financial reports. Try [arodoo](/en/) today and save time and effort managing your accounting operations.

@@ -74,6 +74,6 @@ A restaurant offers meals with a production cost of SAR 20 per meal. It sets a p
 
 Determining the optimal price is a process that combines cost analysis, market understanding, and estimating the value customers see. By choosing an appropriate pricing strategy and testing it regularly, small and medium-sized businesses can maximize their sales benefits. Start by calculating your costs, then study your competitors, and don't forget to test the price to ensure it attracts customers. If you need help, consult a financial or marketing expert to ensure you determine a price that enhances your business success.
 
-## Calculate Your Costs Accurately with arodoo
+## Calculate Your Costs Accurately with Arodoo
 
 To determine the optimal price, you need accurate knowledge of your real costs - this is where arodoo helps. arodoo is a Saudi cloud accounting software that allows you to accurately record and track all your costs (fixed and variable), helping you make pricing decisions based on real data, not guesswork. [Try arodoo today](/en/) and calculate your costs accurately to determine your prices confidently.

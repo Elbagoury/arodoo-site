@@ -95,7 +95,7 @@ Technology has enhanced the accuracy and speed of financial accounting through E
 
 Yes, both use the same basic data from the accounting system, but it is processed and analyzed in different ways according to the required purpose.
 
-## Try arodoo Accounting Software for Free
+## Try Arodoo Accounting Software for Free
 
 Looking for an accounting system that combines financial and managerial accounting? [arodoo](/en/) is a Saudi cloud-based accounting system that provides comprehensive financial reports and advanced managerial analysis tools in one platform. With arodoo, you can issue electronic invoices compliant with ZATCA, manage inventory, monitor financial performance, and many other features easily.
 

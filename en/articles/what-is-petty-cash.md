@@ -106,6 +106,6 @@ Petty cash is an indispensable tool for facilitating daily operations in compani
 
 Remember that success in managing petty cash depends on balancing operational flexibility with strict financial control. Don't make procedures so complex that they halt work, nor so flexible that they open the door to chaos.
 
-## Track Your Petty Cash Easily with arodoo
+## Track Your Petty Cash Easily with Arodoo
 
 Managing petty cash manually can be exhausting and prone to errors. With arodoo, you can accurately track all your petty cash, document every disbursement, and review balances instantly. arodoo helps you ensure complete transparency and reduce risks of manipulation or financial waste. [Start with arodoo now](/en/)
