@@ -75,7 +75,7 @@ describe('home page', () => {
 
     expect(document.documentElement.dir).toBe('ltr');
     expect(screen.getByRole('heading', { level: 1, name: en.home.title })).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: en.nav.startTrial }).map(href)).toContain('/en/register/');
+    expect(screen.getAllByRole('link', { name: en.nav.startTrial }).map(href)).toContain('https://cdn.arodoo.com/desktop/Arodoo-Setup.exe');
   });
 
   test('the hero shows the Arab map as a network, never mirrored, with Riyadh, Cairo and Alexandria as its only offices', async () => {
@@ -318,7 +318,7 @@ describe('pricing', () => {
     );
     expect(screen.getByText('SAR 95')).toBeTruthy();
     expect(screen.getByText(en.pricing.freePriceNote)).toBeTruthy();
-    expect(screen.getByRole('link', { name: en.pricing.download })).toBeTruthy();
+    expect(href(screen.getByRole('link', { name: en.pricing.download }))).toBe('https://cdn.arodoo.com/desktop/Arodoo-Setup.exe');
     expect(screen.getByText(en.pricing.freeHighlights[1]!)).toBeTruthy();
     expect(screen.getByText(en.pricing.faq[0]!)).toBeTruthy();
   });
