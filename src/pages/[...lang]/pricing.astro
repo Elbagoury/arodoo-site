@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { dictionary, languageFromParam, languageParams, localizedPath, translator } from '../../i18n';
 import ListingHeader from '../../partials/ListingHeader.astro';
 import SiteLayout from '../../templates/SiteLayout.astro';
+import { DESKTOP_DOWNLOAD } from '../../utils/download';
 
 /**
  * Pricing: four plans (Free, Pro, Advanced, Enterprise) with a monthly/yearly switch, the add-ons and the questions.
@@ -112,7 +113,7 @@ const faq = d.faq.flatMap((_, index, all) => (index % 2 === 0 ? [[all[index]!, a
               </div>
 
               <a
-                href={localizedPath('/register/', language)}
+                href={plan.monthly === 0 ? DESKTOP_DOWNLOAD : localizedPath('/register/', language)}
                 class:list={[
                   'mt-6 inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors',
                   plan.badge === t('pricing.popular') ? 'bg-primary text-ink-inverted hover:bg-primary-hover' : 'border border-primary text-primary-text hover:bg-arodoo-soft',

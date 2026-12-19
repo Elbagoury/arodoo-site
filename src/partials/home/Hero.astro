@@ -2,6 +2,7 @@
 import { localizedPath, translator, type LanguageCode } from '../../i18n';
 import ArabMap from './ArabMap.astro';
 import MapWorkflow from './MapWorkflow.astro';
+import { DESKTOP_DOWNLOAD } from '../../utils/download';
 
 /**
  * The home hero: the promise and the two actions, beside the Arab map of arodoo's network
@@ -28,7 +29,7 @@ const t = translator(language);
       <h1 class="mt-6 text-4xl/[1.35] font-bold tracking-tight text-ink sm:text-5xl/[1.35] lg:text-6xl/[1.35]">{t('home.title')}</h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{t('home.lead')}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href={localizedPath('/register/', language)} class="inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-semibold text-ink-inverted shadow-md transition-colors hover:bg-primary-hover">
+        <a href={DESKTOP_DOWNLOAD} download class="inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-semibold text-ink-inverted shadow-md transition-colors hover:bg-primary-hover">
           {t('nav.startTrial')}
         </a>
         <a href={localizedPath('/pricing/', language)} class="inline-flex h-12 items-center rounded-full border border-primary px-7 text-base font-semibold text-primary-text transition-colors hover:bg-arodoo-soft">
